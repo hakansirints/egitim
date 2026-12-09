@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./assets/themes.css" />
   <script src="./assets/theme-switcher.js"></script>
   <script src="./assets/touch-drag.js"></script>
+  <script src="./assets/topic-vectors.js"></script>
   <style>
     :root {
       --ink: #1F2421;
@@ -612,8 +613,13 @@
 
       <!-- Right: B Zarfı 3 Temel İpucu Kilidi -->
       <div class="panel-card">
-        <h2>🔐 B Zarfı: 3 Temel İpucu Kilidi</h2>
-        <p class="sub">Aşağıdaki 8 ipucu kartından zorbalığın <strong>3 temel özelliğini</strong> seçerek dedektif kilidini açın.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;">
+          <div>
+            <h2>B Zarfı: 3 Temel İpucu Kilidi</h2>
+            <p class="sub" style="margin-bottom:0;">8 ipucu kartından zorbalığın <strong>3 temel özelliğini</strong> seçerek kilidi aç.</p>
+          </div>
+          <div data-vector="detective" style="width:92px;flex-shrink:0;"></div>
+        </div>
 
         <div class="clue-grid" id="clueGrid"></div>
 

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./assets/themes.css" />
   <script src="./assets/theme-switcher.js"></script>
   <script src="./assets/touch-drag.js"></script>
+  <script src="./assets/topic-vectors.js"></script>
   <style>
     :root {
       --ink: #1F2421;
@@ -410,7 +411,10 @@
         </div>
 
         <div class="panel-card">
-          <h3 style="font-size:15px;color:var(--navy);margin-bottom:10px;">🧭 4 Güvenli Müdahale Adımı</h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+            <h3 style="font-size:15px;color:var(--navy);margin:0;">4 Güvenli Müdahale Adımı</h3>
+            <div data-vector="shield" style="width:68px;flex-shrink:0;"></div>
+          </div>
           <div class="four-steps">
             <div class="step-mini"><strong>1. DUR DE</strong>Güvenliyse net sınır koy. Fiziksel karşılık vermek zorunda değilsin.</div>
             <div class="step-mini"><strong>2. UZAKLAŞ</strong>Güvenli bir ortama, arkadaşlarının veya yetişkinin yanına geç.</div>
@@ -428,9 +432,12 @@
   <!-- ==================== VIEW 2: YARDIM HARİTAMIZ ==================== -->
   <section class="view" id="view-help">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
-      <div>
-        <h2 style="font-size:20px;color:var(--navy);">🗺️ Yardım Haritamız — 3 Katmanlı Destek Ağı</h2>
-        <p style="font-size:13.5px;color:var(--muted);">Yardım kartlarını doğru alanlara sürükleyin veya tek tıkla yerleştirin. <strong>İlk kişi yardımcı olmazsa başka bir güvenilir yetişkine başvurulur!</strong></p>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div data-vector="help-rings" style="width:76px;flex-shrink:0;"></div>
+        <div>
+          <h2 style="font-size:20px;color:var(--navy);">Yardım Haritamız — 3 Katmanlı Destek Ağı</h2>
+          <p style="font-size:13.5px;color:var(--muted);">Yardım kartlarını doğru alanlara sürükle veya tek tıkla yerleştir. <strong>İlk kişi yardımcı olmazsa başka bir güvenilir yetişkine başvurulur!</strong></p>
+        </div>
       </div>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-teal" onclick="checkHelp()">✓ Haritayı Kontrol Et</button>

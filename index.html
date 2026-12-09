@@ -6,6 +6,7 @@
   <title>Güvenli Alan — Akran Zorbalığı Farkındalık ve Destek Portalı</title>
   <link rel="stylesheet" href="./assets/themes.css" />
   <script src="./assets/theme-switcher.js"></script>
+  <script src="./assets/topic-vectors.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -243,18 +244,41 @@
       color: var(--tile-accent, var(--sage));
     }
 
+    .tile-art {
+      width: 100%;
+      height: 76px;
+      border-radius: 12px;
+      background: var(--bg-canvas, #FAF7F2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    html[data-theme="dark"] .tile-art {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tile-art svg {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+    }
+
     .tile h2 {
       font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
-      font-size: 16.5px;
+      font-size: 15.5px;
       font-weight: 700;
-      line-height: 1.28;
+      line-height: 1.25;
       color: var(--text-primary, #1F2421);
     }
 
     .tile p {
-      font-size: 12.5px;
-      line-height: 1.45;
+      font-size: 12px;
+      line-height: 1.4;
       color: var(--text-secondary, #59615C);
+      margin-top: 3px;
     }
 
     /* Kind Kingdom Wide Strip */
@@ -407,22 +431,26 @@
       .tile {
         flex-direction: row;
         align-items: center;
-        padding: 13px 14px;
+        padding: 11px 13px;
         border-radius: 14px;
-        min-height: 60px;
+        min-height: 64px;
+        gap: 11px;
+      }
+
+      .tile-art {
+        width: 58px;
+        height: 44px;
+        border-radius: 10px;
+        flex-shrink: 0;
+        padding: 3px;
       }
 
       .tile-top {
-        flex-direction: row;
-        gap: 10px;
-        flex: 1;
-        justify-content: flex-start;
+        display: none;
       }
 
-      .tile-text-mobile { display: block; }
       .tile h2 { font-size: 14.5px; }
       .tile p { display: none; }
-      .tile-open { font-size: 16px; }
 
       .kind-strip {
         flex-direction: column;
@@ -508,6 +536,7 @@
               <span class="tile-num">01</span>
               <span class="tile-open">Aç →</span>
             </div>
+            <div class="tile-art" data-vector="boundary"></div>
             <div>
               <h2>Şaka mı, Anlaşmazlık mı, Zorbalık mı?</h2>
               <p>9 olay kartını sürükleyerek sınıflandır ve sınırın nerede bittiğini tartış.</p>
@@ -519,6 +548,7 @@
               <span class="tile-num">02</span>
               <span class="tile-open">Aç →</span>
             </div>
+            <div class="tile-art" data-vector="iceberg"></div>
             <div>
               <h2>Görünmeyen Buzdağı &amp; Dedektif</h2>
               <p>Görünen davranışların altındaki duyguları ayır, 3 temel ipucunu keşfet.</p>
@@ -530,6 +560,7 @@
               <span class="tile-num">03</span>
               <span class="tile-open">Aç →</span>
             </div>
+            <div class="tile-art" data-vector="shield"></div>
             <div>
               <h2>Hamleni Seç! &amp; Yardım Haritam</h2>
               <p>Güvenli 3 hamleni planla, Almanca sınır cümlelerini ve destek yollarını tanı.</p>
@@ -541,6 +572,7 @@
               <span class="tile-num">04</span>
               <span class="tile-open">Aç →</span>
             </div>
+            <div class="tile-art" data-vector="detective"></div>
             <div>
               <h2>Konu Özeti &amp; Slaytlar</h2>
               <p>10 slaytlık hızlı görsel özet, buzdağı modeli ve sınır cümleleri.</p>
@@ -552,6 +584,7 @@
               <span class="tile-num">05</span>
               <span class="tile-open">Aç →</span>
             </div>
+            <div class="tile-art" data-vector="cyber"></div>
             <div>
               <h2>5 Görevlik Pratik Oyunu</h2>
               <p>Kendi hızında tüm kartlarla pratik yap ve anında geri bildirim al.</p>
@@ -563,6 +596,7 @@
               <span class="tile-num">06</span>
               <span class="tile-open">Aç →</span>
             </div>
+            <div class="tile-art" data-vector="help-rings"></div>
             <div>
               <h2>Cep Rehberi &amp; Afiş (PDF)</h2>
               <p>Yazdırılabilir afiş, kişisel yardım haritası ve sessiz görüşme kuponu.</p>
