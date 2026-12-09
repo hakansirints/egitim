@@ -74,8 +74,11 @@
       document.body.prepend(bg);
     }
 
-    // 2. Insert slim top theme switcher bar
-    if (!document.querySelector(".ga-theme-bar")) {
+    // 2. Insert slim top theme switcher bar ONLY on homepage (index.html or root /)
+    const path = (window.location.pathname || "").toLowerCase();
+    const isHomePage = path === "/" || path.endsWith("/") || path.endsWith("/index.html") || path.endsWith("index.html");
+
+    if (isHomePage && !document.querySelector(".ga-theme-bar")) {
       const bar = document.createElement("div");
       bar.className = "ga-theme-bar";
       bar.innerHTML = `
