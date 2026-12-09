@@ -84,7 +84,10 @@
       document.body.prepend(bg);
     }
 
-    if (!document.querySelector(".ga-utility-bar")) {
+    const path = (window.location.pathname || "").toLowerCase();
+    const isHomePage = path === "/" || path.endsWith("/") || path.endsWith("/index.html") || path.endsWith("index.html");
+
+    if (isHomePage && !document.querySelector(".ga-utility-bar")) {
       const bar = document.createElement("div");
       bar.className = "ga-utility-bar";
       bar.innerHTML = `
