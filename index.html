@@ -2,707 +2,600 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Güvenli Alan — Akran Zorbalığı Farkındalık ve Destek Portalı</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/themes.css" />
   <script src="./assets/theme-switcher.js"></script>
   <style>
-    /* Design Tokens synced with Figma: "Güvenli Alan — Renk Sistemi" */
-    :root {
-      --bg-canvas: #FAF7F2;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F2ECE1;
-      --border-warm: #E5DDD0;
-      --text-primary: #1F2421;
-      --text-secondary: #59615C;
-
-      --sage: #2D6A4F;
-      --sage-soft: #E8F3ED;
-      --ochre: #C87D1A;
-      --ochre-soft: #FDF3E1;
-      --terracotta: #C04A3A;
-      --terracotta-soft: #FBECE9;
-      --sea: #256B8A;
-      --sea-soft: #E7F2F7;
-      --plum: #6B4E8E;
-      --plum-soft: #F2ECF8;
-
-      --font-display: "Fraunces", Georgia, serif;
-      --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
 
     body {
-      font-family: var(--font-sans);
-      background: var(--bg-canvas);
-      color: var(--text-primary);
-      line-height: 1.6;
+      font-family: var(--font-sans, "Inter", sans-serif);
+      background: var(--bg-canvas, #FAF7F2);
+      color: var(--text-primary, #1F2421);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ===== NAVBAR ===== */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(250, 247, 242, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-warm);
+    /* ===== MAIN APP SHELL (NO-SCROLL ON DESKTOP) ===== */
+    .hub-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .nav-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 18px 28px;
+    /* Brand Header Strip */
+    .hub-header {
+      background: var(--bg-surface, #FFFFFF);
+      border: 1.5px solid var(--border-warm, #E5DDD0);
+      border-radius: 16px;
+      padding: 11px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 12px;
+      flex-shrink: 0;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
-      color: var(--text-primary);
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 21px;
-      letter-spacing: -0.3px;
+      color: var(--text-primary, #1F2421);
     }
 
     .brand-dot {
-      width: 13px;
-      height: 13px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      background: var(--sage);
-      display: inline-block;
+      background: var(--sage, #2D6A4F);
+      flex-shrink: 0;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 600;
-      transition: color 0.16s ease;
-    }
-
-    .nav-links a:hover { color: var(--sage); }
-
-    /* ===== LAYOUT CONTAINER ===== */
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    /* ===== HERO ===== */
-    .hero {
-      padding: 58px 0 52px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.92fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .eyebrow-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--sage-soft);
-      color: var(--sage);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(36px, 4.6vw, 56px);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.8px;
-      color: var(--text-primary);
-      margin-bottom: 20px;
-    }
-
-    .hero-copy {
+    .brand-name {
+      font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+      font-weight: 800;
       font-size: 17px;
-      color: var(--text-secondary);
-      max-width: 580px;
-      margin-bottom: 28px;
-      line-height: 1.65;
+      letter-spacing: -0.025em;
     }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-secondary, #59615C);
+      font-weight: 500;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 13px 22px;
-      border-radius: var(--radius-md);
-      font-size: 14.5px;
+    .age-tag {
+      background: var(--sage-soft, #E8F3ED);
+      color: var(--sage, #2D6A4F);
+      font-size: 12px;
       font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-sage {
-      background: var(--sage);
-      color: #fff;
-    }
-    .btn-sage:hover { background: #23553f; }
-
-    .btn-paper {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1.5px solid var(--border-warm);
-    }
-    .btn-paper:hover { border-color: var(--sage); color: var(--sage); }
-
-    /* Hero Right Card: Golden Principles */
-    .principles-card {
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-warm);
-      border-radius: var(--radius-xl);
-      padding: 28px;
-      box-shadow: 0 12px 32px rgba(31, 36, 33, 0.04);
+    /* Main 2-Column Bento Body */
+    .hub-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 14px;
+      min-height: 0;
     }
 
-    .kicker {
-      display: block;
-      font-size: 11.5px;
+    /* Left Column: Hero + 4 Golden Principles */
+    .hub-left {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .hero-card {
+      background: var(--sage, #2D6A4F);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    html[data-theme="dark"] .hero-card {
+      background: #1B3B36;
+      border: 1.5px solid #2E5F57;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.9px;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      color: #B9E3CD;
     }
 
-    .principles-card h2 {
-      font-family: var(--font-display);
-      font-size: 23px;
-      line-height: 1.28;
-      margin-bottom: 18px;
-      color: var(--text-primary);
+    .hero-card h1 {
+      font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: #FFFFFF !important;
+    }
+
+    .hero-card p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #E2F2EA;
+    }
+
+    .principles-card {
+      flex: 1;
+      background: var(--bg-surface, #FFFFFF);
+      border: 1.5px solid var(--border-warm, #E5DDD0);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--terracotta, #C04A3A);
     }
 
     .principle-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .principle-item {
-      background: var(--bg-canvas);
-      border-radius: var(--radius-md);
-      padding: 11px 14px;
-      font-size: 13.5px;
+      background: var(--bg-canvas, #FAF7F2);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
       font-weight: 500;
-      color: var(--text-primary);
+      color: var(--text-primary, #1F2421);
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
+      line-height: 1.4;
     }
 
     .principle-item svg {
       flex-shrink: 0;
       margin-top: 2px;
-      color: var(--sage);
+      color: var(--sage, #2D6A4F);
     }
 
-    /* ===== SECTIONS ===== */
-    .section {
-      padding: 34px 0 46px;
+    /* Right Column: 6 Bento Tiles + Kind Kingdom Wide Banner */
+    .hub-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
     }
 
-    .section-head {
-      margin-bottom: 24px;
-    }
-
-    .section-head h2 {
-      font-family: var(--font-display);
-      font-size: clamp(26px, 3vw, 34px);
-      font-weight: 700;
-      letter-spacing: -0.4px;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .section-head p {
-      color: var(--text-secondary);
-      font-size: 15px;
-      max-width: 620px;
-    }
-
-    /* ===== ACTIVITY CARDS (3 COLUMNS) ===== */
-    .cards-3 {
+    .tiles-grid {
+      flex: 1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 12px;
+      min-height: 0;
     }
 
-    .activity-card {
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-warm);
-      border-radius: 22px;
-      padding: 26px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .activity-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--card-accent, var(--sage));
-      box-shadow: 0 16px 34px rgba(31, 36, 33, 0.07);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .num-badge {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 10px;
-      background: var(--card-soft, var(--sage-soft));
-      color: var(--card-accent, var(--sage));
-    }
-
-    .card-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--card-accent, var(--sage));
-    }
-
-    .activity-card h3 {
-      font-family: var(--font-display);
-      font-size: 21px;
-      line-height: 1.28;
-      color: var(--text-primary);
-      margin-bottom: 10px;
-    }
-
-    .activity-card p {
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      line-height: 1.58;
-    }
-
-    .card-foot {
-      padding-top: 14px;
-      border-top: 1px solid var(--border-warm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--card-accent, var(--sage));
-    }
-
-    /* ===== KIND KINGDOM FEATURED BANNER ===== */
-    .kind-banner {
-      background: var(--sea-soft);
-      border: 1.5px solid #C8DFEB;
-      border-radius: 26px;
-      padding: 34px 36px;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 34px;
-      align-items: center;
-    }
-
-    .kind-banner h2 {
-      font-family: var(--font-display);
-      font-size: clamp(26px, 3vw, 34px);
-      line-height: 1.2;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .kind-banner p {
-      font-size: 15.5px;
-      color: var(--text-secondary);
-      margin-bottom: 22px;
-      line-height: 1.6;
-    }
-
-    .btn-sea {
-      background: var(--sea);
-      color: #fff;
-    }
-    .btn-sea:hover { background: #1d556f; }
-
-    .kind-visual {
-      display: block;
+    .tile {
+      background: var(--bg-surface, #FFFFFF);
+      border: 1.5px solid var(--border-warm, #E5DDD0);
       border-radius: 18px;
-      overflow: hidden;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 14px 32px rgba(37, 107, 138, 0.18);
-      background: #77c2ff;
-      transition: transform 0.2s ease;
-    }
-
-    .kind-visual:hover { transform: scale(1.015); }
-
-    .kind-visual img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
-
-    /* ===== EXTRA RESOURCES (SUBTLE STRIP CARDS) ===== */
-    .extra-card {
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-warm);
-      border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 16px 18px;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: border-color 0.16s ease, transform 0.16s ease;
+      gap: 8px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .extra-card:hover {
-      border-color: var(--ochre);
-      transform: translateY(-2px);
+    .tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--tile-accent, var(--sage));
+      box-shadow: 0 12px 26px rgba(31, 36, 33, 0.08);
     }
 
-    .extra-card h3 {
-      font-family: var(--font-display);
-      font-size: 18px;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .extra-card p {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    .extra-link {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--sage);
-      display: inline-flex;
+    .tile-top {
+      display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* ===== SUPPORT / HELP LINES ===== */
-    .help-panel {
-      background: var(--bg-surface);
-      border: 1.5px solid var(--border-warm);
-      border-radius: var(--radius-xl);
-      padding: 30px 32px;
-    }
-
-    .help-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .help-item {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-warm);
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .help-item strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 20px;
-      color: var(--terracotta);
-      margin-bottom: 4px;
-    }
-
-    .help-item span {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .help-item small {
-      display: block;
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 4px;
-      line-height: 1.45;
-    }
-
-    /* ===== FOOTER ===== */
-    footer {
-      border-top: 1px solid var(--border-warm);
-      margin-top: 28px;
-      padding: 28px 20px;
-      text-align: center;
+    .tile-num {
+      font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
       font-size: 13px;
-      color: var(--text-secondary);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--tile-soft, var(--sage-soft));
+      color: var(--tile-accent, var(--sage));
     }
 
-    @media (max-width: 980px) {
-      .hero, .cards-3, .kind-banner, .help-grid {
-        grid-template-columns: 1fr;
+    .tile-open {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tile-accent, var(--sage));
+    }
+
+    .tile h2 {
+      font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--text-primary, #1F2421);
+    }
+
+    .tile p {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary, #59615C);
+    }
+
+    /* Kind Kingdom Wide Strip */
+    .kind-strip {
+      background: var(--sea-soft, #E7F2F7);
+      border: 1.5px solid #C5DCE8;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .kind-strip:hover {
+      transform: translateY(-2px);
+      border-color: var(--sea, #256B8A);
+    }
+
+    html[data-theme="dark"] .kind-strip {
+      background: #172A35;
+      border-color: #2D4A5C;
+    }
+
+    .kind-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .kind-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--sea, #256B8A);
+    }
+
+    .kind-copy strong {
+      font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+      font-size: 16px;
+      color: var(--text-primary, #1F2421);
+    }
+
+    .kind-copy span {
+      font-size: 12.5px;
+      color: var(--text-secondary, #59615C);
+    }
+
+    .kind-thumb-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .kind-thumb {
+      width: 132px;
+      height: 70px;
+      border-radius: 11px;
+      object-fit: cover;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(37, 107, 138, 0.18);
+      display: block;
+    }
+
+    .kind-pill {
+      background: var(--sea, #256B8A);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* Bottom Fixed Support Strip */
+    .support-strip {
+      background: var(--bg-surface, #FFFFFF);
+      border: 1.5px solid var(--border-warm, #E5DDD0);
+      border-radius: 14px;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .support-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--terracotta, #C04A3A);
+    }
+
+    .support-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary, #1F2421);
+    }
+
+    .support-items span strong {
+      color: var(--terracotta, #C04A3A);
+    }
+
+    /* ===== DESKTOP NO-SCROLL LOCK (>= 1080px & >= 700px height) ===== */
+    @media (min-width: 1080px) and (min-height: 700px) {
+      body {
+        height: 100dvh;
+        overflow: hidden;
       }
-      .hero { padding: 38px 0 32px; gap: 28px; }
-      .kind-banner { padding: 24px; }
+      .hub-shell {
+        height: calc(100dvh - 38px);
+        overflow: hidden;
+      }
     }
 
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .container { padding: 0 18px; }
+    /* ===== TABLET ===== */
+    @media (max-width: 1079px) {
+      .hub-body { grid-template-columns: 1fr; }
+      .tiles-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .principles-card { display: none; }
+    }
+
+    /* ===== MOBILE APP-LIKE UI (<= 680px) ===== */
+    @media (max-width: 680px) {
+      .hub-shell { padding: 10px 14px 18px; gap: 10px; }
+      .hub-header { padding: 10px 14px; border-radius: 14px; }
+      .brand-sub { display: none; }
+      .hero-card { padding: 16px 18px; border-radius: 16px; gap: 6px; }
+      .hero-card h1 { font-size: 21px; }
+      .hero-card p { font-size: 12.5px; }
+
+      .tiles-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+      }
+
+      .tile {
+        flex-direction: row;
+        align-items: center;
+        padding: 13px 14px;
+        border-radius: 14px;
+        min-height: 60px;
+      }
+
+      .tile-top {
+        flex-direction: row;
+        gap: 10px;
+        flex: 1;
+        justify-content: flex-start;
+      }
+
+      .tile-text-mobile { display: block; }
+      .tile h2 { font-size: 14.5px; }
+      .tile p { display: none; }
+      .tile-open { font-size: 16px; }
+
+      .kind-strip {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+        gap: 10px;
+      }
+
+      .kind-thumb-wrap {
+        justify-content: space-between;
+      }
+
+      .kind-thumb {
+        width: 112px;
+        height: 62px;
+      }
+
+      .support-strip {
+        padding: 12px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .support-items {
+        gap: 8px;
+        font-size: 12px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-inner">
+  <main class="hub-shell">
+    <!-- Top Brand Strip -->
+    <header class="hub-header">
       <a class="brand" href="./index.html">
         <span class="brand-dot"></span>
-        <span>Güvenli Alan</span>
+        <span class="brand-name">Güvenli Alan</span>
+        <span class="brand-sub">• Akran Zorbalığı Farkındalık ve Destek Portalı</span>
       </a>
-      <div class="nav-links">
-        <a href="#etkinlikler">Etkinlikler</a>
-        <a href="#kaynaklar">Ek Kaynaklar</a>
-        <a href="#nezaket-kralligi">Nezaket Krallığı</a>
-        <a href="#yardim">Yardım Hatları</a>
-      </div>
-    </div>
-  </nav>
+      <span class="age-tag">12–16 Yaş</span>
+    </header>
 
-  <main class="container">
+    <!-- Main Bento Grid -->
+    <div class="hub-body">
+      <!-- Left: Hero + 4 Principles -->
+      <aside class="hub-left">
+        <section class="hero-card">
+          <span class="hero-kicker">Akran Zorbalığı</span>
+          <h1>Fark et, sınırını koru, harekete geç.</h1>
+          <p>Bir etkinlik seçip doğrudan başla; dilediğin an tek dokunuşla ana sayfaya dön.</p>
+        </section>
 
-    <!-- Hero -->
-    <section class="hero">
-      <div>
-        <span class="eyebrow-pill">12–16 Yaş • Akran Zorbalığı Farkındalık Alanı</span>
-        <h1>Fark et, sınırını koru,<br>harekete geç.</h1>
-        <p class="hero-copy">
-          Şaka ne zaman incitici olur? Bir arkadaşın zorlandığında yanında nasıl durabilirsin? Kendi hızında keşfedebileceğin etkileşimli etkinlikler, gerçek senaryolar ve güvenilir destek yolları burada.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-sage" href="#etkinlikler">Etkinliklere Başla →</a>
-          <a class="btn btn-paper" href="https://beinternetawesome.withgoogle.com/tr_all/interland/acilis/kind-kingdom" target="_blank" rel="noopener noreferrer">Nezaket Krallığı Oyunu ↗</a>
-        </div>
-      </div>
-
-      <aside class="principles-card">
-        <span class="kicker" style="color:var(--terracotta);">Aklında Bulunsun</span>
-        <h2>Herkes güvende olma hakkına sahiptir.</h2>
-        <div class="principle-list">
-          <div class="principle-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Yardım istemek ispiyonculuk değildir.</span>
+        <section class="principles-card">
+          <span class="kicker">4 Altın İlke</span>
+          <div class="principle-list">
+            <div class="principle-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Yardım istemek ispiyonculuk değildir.</span>
+            </div>
+            <div class="principle-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Zorbalığın sorumluluğu maruz kalan kişiye ait değildir.</span>
+            </div>
+            <div class="principle-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Herkes güvende olma hakkına sahiptir; kişisel paylaşım zorunlu değildir.</span>
+            </div>
+            <div class="principle-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>İlk kişi yardımcı olmazsa başka bir güvenilir yetişkine başvur.</span>
+            </div>
           </div>
-          <div class="principle-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Zorbalığın sorumluluğu maruz kalan kişiye ait değildir.</span>
-          </div>
-          <div class="principle-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Kendi yaşadıklarını anlatmak zorunda değilsin; istersen bireysel görüşebilirsin.</span>
-          </div>
-          <div class="principle-item">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>İlk başvurduğun kişi yardımcı olmazsa başka bir güvenilir yetişkine git.</span>
-          </div>
-        </div>
+        </section>
       </aside>
-    </section>
 
-    <!-- Section 1: Etkileşimli Keşif -->
-    <section class="section" id="etkinlikler">
-      <div class="section-head">
-        <span class="kicker" style="color:var(--sage);">Etkileşimli Keşif</span>
-        <h2>Adım Adım Kendini ve Arkadaşlarını Koru</h2>
-        <p>Kartları sürükleyerek, senaryolara karar vererek ve ipuçlarını eşleştirerek konuyu birlikte keşfedelim.</p>
-      </div>
-
-      <div class="cards-3">
-        <a class="activity-card" href="./online_01_surukle_birak_tahtasi.html" style="--card-accent:var(--sage); --card-soft:var(--sage-soft);">
-          <div>
-            <div class="card-top">
-              <span class="num-badge">01</span>
-              <span class="card-tag">Sınırı Tanı</span>
+      <!-- Right: 6 Activity Tiles + Kind Kingdom -->
+      <section class="hub-right">
+        <div class="tiles-grid">
+          <a class="tile" href="./online_01_surukle_birak_tahtasi.html" style="--tile-accent:var(--sage); --tile-soft:var(--sage-soft);">
+            <div class="tile-top">
+              <span class="tile-num">01</span>
+              <span class="tile-open">Aç →</span>
             </div>
-            <h3>Şaka mı, Anlaşmazlık mı, Zorbalık mı?</h3>
-            <p>Gerçekçi olay kartlarını incele, sürükleyerek doğru sütuna yerleştir ve şakanın sınırının nerede bittiğini tartış.</p>
-          </div>
-          <div class="card-foot">
-            <span>Etkinliği Aç</span>
-            <span>→</span>
-          </div>
-        </a>
-
-        <a class="activity-card" href="./online_02_buzdagi_ve_dedektif_studyosu.html" style="--card-accent:var(--sea); --card-soft:var(--sea-soft);">
-          <div>
-            <div class="card-top">
-              <span class="num-badge">02</span>
-              <span class="card-tag">Derine Bak</span>
+            <div>
+              <h2>Şaka mı, Anlaşmazlık mı, Zorbalık mı?</h2>
+              <p>9 olay kartını sürükleyerek sınıflandır ve sınırın nerede bittiğini tartış.</p>
             </div>
-            <h3>Görünmeyen Buzdağı &amp; Dedektif Panosu</h3>
-            <p>Dışarıdan görünen davranışların altındaki duyguları buzdağına yerleştir, 5 zorbalık türünü ve 3 temel ipucunu bul.</p>
-          </div>
-          <div class="card-foot">
-            <span>Etkinliği Aç</span>
-            <span>→</span>
-          </div>
-        </a>
+          </a>
 
-        <a class="activity-card" href="./online_03_hamleni_sec_ve_yardim_haritasi.html" style="--card-accent:var(--plum); --card-soft:var(--plum-soft);">
-          <div>
-            <div class="card-top">
-              <span class="num-badge">03</span>
-              <span class="card-tag">Harekete Geç</span>
+          <a class="tile" href="./online_02_buzdagi_ve_dedektif_studyosu.html" style="--tile-accent:var(--sea); --tile-soft:var(--sea-soft);">
+            <div class="tile-top">
+              <span class="tile-num">02</span>
+              <span class="tile-open">Aç →</span>
             </div>
-            <h3>Hamleni Seç! &amp; Yardım Haritam</h3>
-            <p>Gerçek senaryolarda güvenli 3 hamleni planla, okulda kullanabileceğin Almanca sınır cümlelerini ve destek yollarını tanı.</p>
-          </div>
-          <div class="card-foot">
-            <span>Etkinliği Aç</span>
-            <span>→</span>
-          </div>
-        </a>
-      </div>
-    </section>
+            <div>
+              <h2>Görünmeyen Buzdağı &amp; Dedektif</h2>
+              <p>Görünen davranışların altındaki duyguları ayır, 3 temel ipucunu keşfet.</p>
+            </div>
+          </a>
 
-    <!-- Section 2: Ek Kaynaklar -->
-    <section class="section" id="kaynaklar">
-      <div class="section-head">
-        <span class="kicker" style="color:var(--ochre);">Tekrar &amp; Cep Rehberi</span>
-        <h2>Kendin Pratik Yap veya Yanında Taşı</h2>
-        <p>Oturumda öğrendiklerini hızlıca gözden geçirebileceğin özet slaytlar, 5 görevlik pratik oyunu ve yazdırılabilir cep rehberi.</p>
-      </div>
+          <a class="tile" href="./online_03_hamleni_sec_ve_yardim_haritasi.html" style="--tile-accent:var(--plum); --tile-soft:var(--plum-soft);">
+            <div class="tile-top">
+              <span class="tile-num">03</span>
+              <span class="tile-open">Aç →</span>
+            </div>
+            <div>
+              <h2>Hamleni Seç! &amp; Yardım Haritam</h2>
+              <p>Güvenli 3 hamleni planla, Almanca sınır cümlelerini ve destek yollarını tanı.</p>
+            </div>
+          </a>
 
-      <div class="cards-3">
-        <a class="extra-card" href="./01_interaktif_sinif_sunumu.html">
-          <div>
-            <h3>Konu Özeti &amp; Slaytlar</h3>
-            <p>Akran zorbalığı türleri, buzdağı modeli, 4 güvenli adım ve Almanca sınır cümlelerinin adım adım görsel özeti.</p>
-          </div>
-          <span class="extra-link">Özeti İncele →</span>
-        </a>
+          <a class="tile" href="./01_interaktif_sinif_sunumu.html" style="--tile-accent:var(--sage); --tile-soft:var(--sage-soft);">
+            <div class="tile-top">
+              <span class="tile-num">04</span>
+              <span class="tile-open">Aç →</span>
+            </div>
+            <div>
+              <h2>Konu Özeti &amp; Slaytlar</h2>
+              <p>10 slaytlık hızlı görsel özet, buzdağı modeli ve sınır cümleleri.</p>
+            </div>
+          </a>
 
-        <a class="extra-card" href="./02_etkilesimli_ogrenci_oyunu.html">
-          <div>
-            <h3>5 Görevlik Pratik Oyunu</h3>
-            <p>Tüm kartlarla kendi hızında pratik yap, her soruda anında gerekçeli geri bildirim al ve bilgini pekiştir.</p>
-          </div>
-          <span class="extra-link">Pratiğe Başla →</span>
-        </a>
+          <a class="tile" href="./02_etkilesimli_ogrenci_oyunu.html" style="--tile-accent:var(--ochre); --tile-soft:var(--ochre-soft);">
+            <div class="tile-top">
+              <span class="tile-num">05</span>
+              <span class="tile-open">Aç →</span>
+            </div>
+            <div>
+              <h2>5 Görevlik Pratik Oyunu</h2>
+              <p>Kendi hızında tüm kartlarla pratik yap ve anında geri bildirim al.</p>
+            </div>
+          </a>
 
-        <a class="extra-card" href="./03_yazdirilabilir_cep_rehberi_ve_afis.html">
-          <div>
-            <h3>Cep Rehberi &amp; Afiş (PDF)</h3>
-            <p>Almanca–Türkçe sınır cümleleri, kişisel yardım haritanı yazabileceğin alan ve sessiz bireysel görüşme kuponu.</p>
-          </div>
-          <span class="extra-link">Rehberi Aç / Yazdır →</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Section 3: Google Interland — Nezaket Krallığı (Kind Kingdom) -->
-    <section class="section" id="nezaket-kralligi">
-      <div class="kind-banner">
-        <div>
-          <span class="kicker" style="color:var(--sea);">İnteraktif Oyun • Google Interland</span>
-          <h2>Nezaket Krallığı (Kind Kingdom)</h2>
-          <p>
-            İnternette olumlu bir ortam yaratmak senin elinde! Siber zorbalığa karşı nazik ama kararlı adımlar at, kaba davranışları engelle ve Nezaket Krallığı'nda huzuru yeniden kur.
-          </p>
-          <a class="btn btn-sea" href="https://beinternetawesome.withgoogle.com/tr_all/interland/acilis/kind-kingdom" target="_blank" rel="noopener noreferrer">
-            Nezaket Krallığı'na Git ↗
+          <a class="tile" href="./03_yazdirilabilir_cep_rehberi_ve_afis.html" style="--tile-accent:var(--terracotta); --tile-soft:var(--terracotta-soft);">
+            <div class="tile-top">
+              <span class="tile-num">06</span>
+              <span class="tile-open">Aç →</span>
+            </div>
+            <div>
+              <h2>Cep Rehberi &amp; Afiş (PDF)</h2>
+              <p>Yazdırılabilir afiş, kişisel yardım haritası ve sessiz görüşme kuponu.</p>
+            </div>
           </a>
         </div>
 
-        <a class="kind-visual" href="https://beinternetawesome.withgoogle.com/tr_all/interland/acilis/kind-kingdom" target="_blank" rel="noopener noreferrer" aria-label="Google Interland Nezaket Krallığı oyununu aç">
-          <img src="./assets/kind-kingdom.png" alt="Google Interland Nezaket Krallığı (Kind Kingdom) oyun sahnesi" loading="lazy" />
+        <!-- Google Interland: Nezaket Krallığı (Kind Kingdom) -->
+        <a class="kind-strip" href="https://beinternetawesome.withgoogle.com/tr_all/interland/acilis/kind-kingdom" target="_blank" rel="noopener noreferrer">
+          <div class="kind-copy">
+            <span class="kind-kicker">Google Interland • İnteraktif Oyun</span>
+            <strong>Nezaket Krallığı (Kind Kingdom)</strong>
+            <span>Siber zorbalığa karşı nazik ama kararlı adımlar at, internette olumlu bir ortam yarat.</span>
+          </div>
+          <div class="kind-thumb-wrap">
+            <img class="kind-thumb" src="./assets/kind-kingdom.png" alt="Google Interland Nezaket Krallığı" />
+            <span class="kind-pill">Oyna ↗</span>
+          </div>
         </a>
+      </section>
+    </div>
+
+    <!-- Bottom Always-Visible Support Bar -->
+    <footer class="support-strip">
+      <span class="support-label">Yalnız Değilsin — Destek Hatları</span>
+      <div class="support-items">
+        <span><strong>116 111</strong> Nummer gegen Kummer</span>
+        <span><strong>juuport.de</strong> Siber Destek</span>
+        <span><strong>SIBUZ</strong> &amp; Schulsozialarbeit</span>
+        <span><strong>110</strong> Polis • <strong>112</strong> Sağlık</span>
       </div>
-    </section>
-
-    <!-- Section 4: Yardım Hatları -->
-    <section class="section" id="yardim">
-      <div class="help-panel">
-        <span class="kicker" style="color:var(--terracotta);">Yalnız Değilsin</span>
-        <h2 style="font-family:var(--font-display);font-size:26px;margin-bottom:4px;">Destek Alabileceğin Yerler</h2>
-        <p style="font-size:14.5px;color:var(--text-secondary);">Okulda <strong>Klassenleitung</strong>, <strong>Vertrauenslehrkraft</strong>, <strong>Schulsozialarbeit</strong> veya <strong>Schulleitung</strong> ile konuşabilir; okul dışında ailen, güvendiğin bir yetişkin veya aşağıdaki uzman kurumlardan ücretsiz destek alabilirsin.</p>
-
-        <div class="help-grid">
-          <div class="help-item">
-            <strong>116 111</strong>
-            <span>Nummer gegen Kummer</span>
-            <small>Çocuk ve gençler için ücretsiz ve anonim danışma hattı</small>
-          </div>
-          <div class="help-item">
-            <strong>juuport.de</strong>
-            <span>JUUUPORT</span>
-            <small>Siber zorbalık ve internet güvenliği için gençlere özel destek</small>
-          </div>
-          <div class="help-item">
-            <strong>SIBUZ</strong>
-            <span>&amp; Schulaufsicht</span>
-            <small>Okul psikolojisi ve uzman rehberlik destek merkezleri</small>
-          </div>
-          <div class="help-item">
-            <strong>110 / 112</strong>
-            <span>Acil Durumlar</span>
-            <small>110: Acil tehlikede polis • 112: Acil sağlık yardımı</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    </footer>
   </main>
-
-  <footer>
-    <strong>Güvenli Alan</strong> • Akran Zorbalığı Farkındalık ve Destek Portalı (12–16 Yaş)
-  </footer>
 
 </body>
 </html>

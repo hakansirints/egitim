@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/themes.css" />
   <script src="./assets/theme-switcher.js"></script>
+  <script src="./assets/touch-drag.js"></script>
   <style>
     :root {
       --ink: #1F2421;
@@ -312,6 +313,7 @@
       font-weight: 700;
       color: var(--ink);
       cursor: grab;
+      touch-action: none;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
     .help-card.ok { border-color: #16a34a; background: #ecfdf5; color: #14532d; }
@@ -437,17 +439,17 @@
     </div>
 
     <div class="help-board">
-      <div class="help-col c-school" ondragover="hOver(event)" ondragleave="hLeave(event)" ondrop="hDrop(event,'school')">
+      <div class="help-col c-school" data-help-zone="school" ondragover="hOver(event)" ondragleave="hLeave(event)" ondrop="hDrop(event,'school')">
         <h3>🏫 Okulda</h3>
         <div id="h-school" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
 
-      <div class="help-col c-out" ondragover="hOver(event)" ondragleave="hLeave(event)" ondrop="hDrop(event,'out')">
+      <div class="help-col c-out" data-help-zone="out" ondragover="hOver(event)" ondragleave="hLeave(event)" ondrop="hDrop(event,'out')">
         <h3>🏠 Okul Dışında</h3>
         <div id="h-out" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
 
-      <div class="help-col c-expert" ondragover="hOver(event)" ondragleave="hLeave(event)" ondrop="hDrop(event,'expert')">
+      <div class="help-col c-expert" data-help-zone="expert" ondragover="hOver(event)" ondragleave="hLeave(event)" ondrop="hDrop(event,'expert')">
         <h3>📞 Uzman Kurumlar</h3>
         <div id="h-expert" style="display:flex;flex-direction:column;gap:8px;"></div>
       </div>
@@ -655,6 +657,7 @@
         const loc = hLoc[c.id];
         const el = document.createElement("div");
         el.className = "help-card";
+        el.dataset.helpId = c.id;
         if (hChecked && loc !== "deck") el.classList.add(loc === c.ans ? "ok" : "bad");
         el.draggable = true;
         el.ondragstart = (e) => { hDragId = c.id; e.dataTransfer.setData("text/plain", c.id); };
@@ -685,6 +688,17 @@
     // Init
     renderMovesView();
     resetHelp();
+
+    if (window.enableTouchDrag) {
+      window.enableTouchDrag({
+        itemSelector: "[data-help-id]",
+        dropSelector: "[data-help-zone]",
+        getItemId: (el) => el.dataset.helpId,
+        getDropKey: (zone) => zone.dataset.helpZone,
+        onDrop: (id, dest) => moveHelp(id, dest),
+        activeClass: "over"
+      });
+    }
   </script>
 </body>
 </html>

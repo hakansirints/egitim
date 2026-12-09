@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/themes.css" />
   <script src="./assets/theme-switcher.js"></script>
+  <script src="./assets/touch-drag.js"></script>
   <style>
     :root {
       --bg: #FAF7F2;
@@ -560,13 +561,94 @@
 
     .spotlight-bar.show { display: flex; }
 
+    /* ===== MOBILE TOUCH DRAG STAGE (<= 900px) ===== */
+    .mobile-stage { display: none; }
+
     @media (max-width: 1120px) {
       .board { grid-template-columns: repeat(2, 1fr); }
       .deck { max-height: none; }
     }
 
-    @media (max-width: 680px) {
-      .board { grid-template-columns: 1fr; padding: 14px; }
+    @media (max-width: 900px) {
+      .board { display: none; }
+      .prompt-bar { padding: 10px 14px; }
+      .mobile-stage {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 14px 28px;
+        flex: 1;
+      }
+      .m-drop-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        position: sticky;
+        top: 6px;
+        z-index: 20;
+      }
+      .m-drop-box {
+        border-radius: 14px;
+        padding: 12px 6px;
+        text-align: center;
+        border: 2px solid var(--border);
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
+      }
+      .m-drop-box.col-joke { background: var(--joke-bg); border-color: var(--joke-border); color: var(--joke-accent); }
+      .m-drop-box.col-conf { background: var(--conf-bg); border-color: var(--conf-border); color: var(--conf-accent); }
+      .m-drop-box.col-bull { background: var(--bull-bg); border-color: var(--bull-border); color: var(--bull-accent); }
+      .m-drop-box.drag-over {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.35);
+      }
+      .m-drop-title { font-size: 11px; font-weight: 800; letter-spacing: 0.3px; display: block; }
+      .m-drop-cnt { font-size: 11px; font-weight: 600; opacity: 0.85; display: block; margin-top: 2px; }
+
+      .m-active-zone {
+        background: var(--bg-subtle, #F2ECE1);
+        border: 1.5px dashed var(--border);
+        border-radius: 18px;
+        padding: 18px 14px;
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .m-active-zone .event-card {
+        width: 100%;
+        touch-action: none;
+        padding: 16px;
+      }
+      .m-drag-tip {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        text-align: center;
+      }
+      .m-tap-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .m-tap-btn {
+        padding: 14px 6px;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        border: 1.5px solid var(--border);
+      }
+      .m-tap-btn.joke { background: var(--joke-bg); border-color: var(--joke-border); color: var(--joke-accent); }
+      .m-tap-btn.conf { background: var(--conf-bg); border-color: var(--conf-border); color: var(--conf-accent); }
+      .m-tap-btn.bull { background: var(--bull-bg); border-color: var(--bull-border); color: var(--bull-accent); }
+      .m-placed-summary {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 6px;
+      }
     }
   </style>
 </head>
@@ -663,6 +745,29 @@
       <div class="deck-list" id="zone-deck"></div>
     </aside>
   </main>
+
+  <!-- MOBILE TOUCH DRAG & DROP STAGE (Approved Screen 3 UX) -->
+  <section class="mobile-stage" id="mobileStage" aria-label="Mobil parmakla sürükle bırak alanı">
+    <div class="m-drag-tip">Kartı parmağınla yukarıdaki kutulara sürükle veya alttan dokun</div>
+    <div class="m-drop-row">
+      <div class="m-drop-box col-joke" data-col="joke">
+        <span class="m-drop-title">ŞAKA</span>
+        <span class="m-drop-cnt" id="m-cnt-joke">0 kart</span>
+      </div>
+      <div class="m-drop-box col-conf" data-col="conf">
+        <span class="m-drop-title">ANLAŞMAZLIK</span>
+        <span class="m-drop-cnt" id="m-cnt-conf">0 kart</span>
+      </div>
+      <div class="m-drop-box col-bull" data-col="bull">
+        <span class="m-drop-title">ZORBALIK</span>
+        <span class="m-drop-cnt" id="m-cnt-bull">0 kart</span>
+      </div>
+    </div>
+
+    <div class="m-active-zone" id="mActiveZone"></div>
+    <div class="m-tap-row" id="mTapRow"></div>
+    <div class="m-placed-summary" id="mPlacedSummary"></div>
+  </section>
 
   <!-- Spotlight Prompt when a card is placed -->
   <div class="spotlight-bar" id="spotlightBar">
@@ -773,6 +878,69 @@
       const placed = 9 - counts.deck;
       document.getElementById("placedCounter").textContent = `Yerleştirilen: ${placed} / 9`;
       document.getElementById("progressBar").style.width = `${(placed / 9) * 100}%`;
+
+      renderMobileStage(counts);
+    }
+
+    function renderMobileStage(counts) {
+      const mcJoke = document.getElementById("m-cnt-joke");
+      if (!mcJoke) return;
+      mcJoke.textContent = `${counts.joke} kart`;
+      document.getElementById("m-cnt-conf").textContent = `${counts.conf} kart`;
+      document.getElementById("m-cnt-bull").textContent = `${counts.bull} kart`;
+
+      const activeZone = document.getElementById("mActiveZone");
+      const tapRow = document.getElementById("mTapRow");
+      const summary = document.getElementById("mPlacedSummary");
+
+      const remaining = DECKS[currentDeckKey].filter(c => locations[c.id] === "deck");
+      if (remaining.length > 0) {
+        const card = remaining[0];
+        activeZone.innerHTML = `
+          <div class="event-card" data-id="${card.id}">
+            <div class="card-top">
+              <span class="card-num">#${card.id}</span>
+              <span class="drag-dots">⋮⋮ Parmağınla Sürükle</span>
+            </div>
+            <div class="card-body" style="font-size:15px;">${card.text}</div>
+          </div>
+          <div class="m-drag-tip">↑ Hedef kutunun üstüne bırak (${remaining.length} kart kaldı)</div>
+        `;
+        tapRow.innerHTML = `
+          <button class="m-tap-btn joke" onclick="moveCard('${card.id}','joke')">Şaka</button>
+          <button class="m-tap-btn conf" onclick="moveCard('${card.id}','conf')">Anlaşmazlık</button>
+          <button class="m-tap-btn bull" onclick="moveCard('${card.id}','bull')">Zorbalık</button>
+        `;
+      } else {
+        activeZone.innerHTML = `
+          <div style="text-align:center;padding:12px;">
+            <strong style="font-size:16px;color:var(--teal);display:block;margin-bottom:6px;">Tüm 9 kart yerleştirildi!</strong>
+            <span style="font-size:13px;color:var(--muted);">Üstteki "Cevapları Kontrol Et" butonuna basarak gerekçeleri görebilirsin.</span>
+          </div>
+        `;
+        tapRow.innerHTML = "";
+      }
+
+      const placedCards = DECKS[currentDeckKey].filter(c => locations[c.id] !== "deck");
+      summary.innerHTML = placedCards.map(c => {
+        const loc = locations[c.id];
+        const status = checkedMode
+          ? (loc === c.ans ? `<strong style="color:#15803d;">✓ Doğru</strong>` : `<strong style="color:#b91c1c;">→ ${COL_LABELS[c.ans]}</strong>`)
+          : `<span>${COL_LABELS[loc]}</span>`;
+        return `
+          <div class="event-card ${checkedMode ? (loc === c.ans ? 'state-correct' : 'state-wrong') : ''}" style="padding:10px 12px;cursor:default;">
+            <div class="card-top">
+              <span class="card-num">#${c.id}</span>
+              <div style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;">
+                ${status}
+                <button class="qa-btn to-deck" onclick="moveCard('${c.id}','deck')">↩</button>
+              </div>
+            </div>
+            <div class="card-body" style="font-size:13px;">${c.text}</div>
+            ${checkedMode ? `<div class="card-reason show">${c.why}</div>` : ''}
+          </div>
+        `;
+      }).join("");
     }
 
     function createCardEl(card, loc) {
@@ -918,6 +1086,17 @@
     // Init
     initLocations();
     updateTimerUI();
+
+    if (window.enableTouchDrag) {
+      window.enableTouchDrag({
+        itemSelector: ".event-card[data-id]",
+        dropSelector: "[data-col]",
+        getItemId: (el) => el.dataset.id,
+        getDropKey: (zone) => zone.dataset.col,
+        onDrop: (id, col) => moveCard(id, col),
+        activeClass: "drag-over"
+      });
+    }
   </script>
 </body>
 </html>
