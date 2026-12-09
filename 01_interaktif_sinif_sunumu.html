@@ -3,27 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akran Zorbalığı — İnteraktif Sınıf Sunumu (12–16 Yaş)</title>
+  <title>Konu Özeti &amp; Slaytlar — Güvenli Alan (12–16 Yaş)</title>
+  <link rel="stylesheet" href="./assets/themes.css" />
+  <script src="./assets/theme-switcher.js"></script>
   <style>
     :root {
-      --navy: #1b365d;
-      --navy-dark: #10233f;
-      --teal: #208a80;
-      --teal-soft: #e6f4f2;
-      --amber: #d98a1c;
-      --amber-soft: #fef6e4;
-      --coral: #c94a4a;
-      --coral-soft: #fcecec;
-      --purple: #6b4fa1;
-      --purple-soft: #f2eef9;
-      --blue-soft: #e9f2fc;
-      --bg: #f4f7fa;
+      --navy: #1F2421;
+      --navy-dark: #1F2421;
+      --teal: #2D6A4F;
+      --teal-soft: #E8F3ED;
+      --amber: #C87D1A;
+      --amber-soft: #FDF3E1;
+      --coral: #C04A3A;
+      --coral-soft: #FBECE9;
+      --purple: #6B4E8E;
+      --purple-soft: #F2ECF8;
+      --blue-soft: #E7F2F7;
+      --bg: #FAF7F2;
       --surface: #ffffff;
-      --text: #1f2937;
-      --muted: #5b6676;
-      --border: #dce3ec;
-      --shadow: 0 12px 32px rgba(16, 35, 63, 0.10);
-      --radius: 18px;
+      --text: #1F2421;
+      --muted: #59615C;
+      --border: #E5DDD0;
+      --shadow: 0 12px 32px rgba(31, 36, 33, 0.06);
+      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,8 +43,9 @@
     /* Top Control Bar */
     .topbar {
       height: 60px;
-      background: var(--navy-dark);
-      color: #fff;
+      background: var(--bg-canvas, #FAF7F2);
+      color: var(--text-primary, #1F2421);
+      border-bottom: 1.5px solid var(--border-warm, #E5DDD0);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -56,17 +59,19 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      font-family: var(--font-display, "Fraunces", serif);
       font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.2px;
+      font-size: 16px;
+      letter-spacing: -0.2px;
     }
 
     .brand-badge {
-      background: var(--teal);
-      color: #fff;
+      background: var(--sage-soft, #E8F3ED);
+      color: var(--sage, #2D6A4F);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif);
+      font-size: 11.5px;
       font-weight: 700;
     }
 
@@ -80,32 +85,33 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 6px 12px;
+      background: var(--bg-surface, #FFFFFF);
+      border: 1px solid var(--border-warm, #E5DDD0);
+      padding: 5px 11px;
       border-radius: 10px;
       font-variant-numeric: tabular-nums;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14px;
     }
 
-    .timer-box.warning { background: var(--amber); color: #111; }
-    .timer-box.done { background: var(--coral); color: #fff; }
+    .timer-box.warning { background: var(--ochre, #C87D1A); color: #fff; }
+    .timer-box.done { background: var(--terracotta, #C04A3A); color: #fff; }
 
     .btn {
-      border: none;
-      background: rgba(255, 255, 255, 0.15);
-      color: #fff;
-      padding: 7px 13px;
+      border: 1px solid var(--border-warm, #E5DDD0);
+      background: var(--bg-surface, #FFFFFF);
+      color: var(--text-primary, #1F2421);
+      padding: 6px 12px;
       border-radius: 9px;
       cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       transition: background 0.18s ease, transform 0.1s ease;
     }
 
-    .btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .btn:hover { background: var(--bg-subtle, #F2ECE1); }
     .btn:active { transform: scale(0.97); }
-    .btn.active { background: var(--teal); }
+    .btn.active { background: var(--sage, #2D6A4F); color: #fff; border-color: transparent; }
     .btn-sm { padding: 4px 9px; font-size: 12px; }
 
     /* Progress Bar */
@@ -185,10 +191,11 @@
     }
 
     .slide-title {
+      font-family: var(--font-display, "Fraunces", serif);
       font-size: 32px;
       line-height: 1.2;
-      color: var(--navy);
-      font-weight: 800;
+      color: var(--text-primary, #1F2421);
+      font-weight: 700;
     }
 
     .slide-duration {
@@ -211,7 +218,7 @@
 
     /* Hero Slide */
     .hero-slide {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #23537a 100%);
+      background: linear-gradient(135deg, #2D6A4F 0%, #1F4E3A 100%);
       color: #fff;
       justify-content: center;
       text-align: left;
@@ -550,16 +557,15 @@
     <div class="brand">
       <a href="./index.html" class="btn" style="text-decoration:none;">← Ana Sayfa</a>
       <span class="brand-badge">12–16 YAŞ • 35 DK</span>
-      <span>Akran Zorbalığı — İnteraktif Sınıf Sunumu</span>
+      <span>Konu Özeti &amp; Slaytlar</span>
     </div>
     <div class="topbar-controls">
       <div class="timer-box" id="timerBox" title="Bu bölüm için önerilen süre">
-        <span>⏱</span>
         <span id="timerDisplay">05:00</span>
         <button class="btn btn-sm" id="timerToggle">Başlat</button>
         <button class="btn btn-sm" id="timerReset">Sıfırla</button>
       </div>
-      <button class="btn" id="notesToggle">📋 Öğretmen Notları</button>
+      <button class="btn" id="notesToggle">Rehber Notları</button>
     </div>
   </header>
 

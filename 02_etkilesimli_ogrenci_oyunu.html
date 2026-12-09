@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akran Zorbalığı — Etkileşimli Öğrenci Oyunu (12–16 Yaş)</title>
+  <title>5 Görevlik Pratik Oyunu — Güvenli Alan (12–16 Yaş)</title>
+  <link rel="stylesheet" href="./assets/themes.css" />
+  <script src="./assets/theme-switcher.js"></script>
   <style>
     :root {
-      --navy: #1b365d;
-      --navy-dark: #10233f;
-      --teal: #1d8a7e;
-      --teal-soft: #e6f5f3;
-      --amber: #d98a1c;
-      --amber-soft: #fef6e4;
-      --coral: #c94a4a;
-      --coral-soft: #fdecec;
-      --purple: #6b4fa1;
-      --purple-soft: #f2eef9;
-      --blue-soft: #eaf3fd;
-      --bg: #f3f6fa;
+      --navy: #1F2421;
+      --navy-dark: #1F2421;
+      --teal: #2D6A4F;
+      --teal-soft: #E8F3ED;
+      --amber: #C87D1A;
+      --amber-soft: #FDF3E1;
+      --coral: #C04A3A;
+      --coral-soft: #FBECE9;
+      --purple: #6B4E8E;
+      --purple-soft: #F2ECF8;
+      --blue-soft: #E7F2F7;
+      --bg: #FAF7F2;
       --surface: #ffffff;
-      --text: #1f2937;
-      --muted: #5a6577;
-      --border: #d9e2ec;
-      --radius: 16px;
+      --text: #1F2421;
+      --muted: #59615C;
+      --border: #E5DDD0;
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,10 +38,10 @@
     }
 
     header {
-      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
-      color: #fff;
-      padding: 24px 20px 20px;
-      box-shadow: 0 4px 18px rgba(16, 35, 63, 0.16);
+      background: var(--bg-canvas, #FAF7F2);
+      color: var(--text-primary, #1F2421);
+      padding: 20px 20px 18px;
+      border-bottom: 1.5px solid var(--border-warm, #E5DDD0);
     }
 
     .header-inner {
@@ -52,16 +54,16 @@
       gap: 14px;
     }
 
-    .header-title h1 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
-    .header-title p { color: #cfe3f5; font-size: 14px; }
+    .header-title h1 { font-family: var(--font-display, "Fraunces", serif); font-size: 25px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary, #1F2421); }
+    .header-title p { color: var(--text-secondary, #59615C); font-size: 13.5px; }
 
     .score-pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 10px 16px;
+      background: var(--bg-surface, #FFFFFF);
+      border: 1.5px solid var(--border-warm, #E5DDD0);
+      padding: 8px 14px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -345,8 +347,8 @@
   <header>
     <div class="header-inner">
       <div class="header-title">
-        <h1>🕵️ Akran Zorbalığı — Etkileşimli Öğrenci Oyunu</h1>
-        <p>Fark et, kendini koru, harekete geç! • 12–16 Yaş • Sınıf İçi veya Bireysel Uygulama</p>
+        <h1>5 Görevlik Pratik Oyunu</h1>
+        <p>Fark et, sınırını koru, harekete geç • 12–16 Yaş</p>
       </div>
       <div class="score-pill">
         <a href="./index.html" class="btn secondary" style="padding:6px 12px;font-size:12px;text-decoration:none;">← Ana Sayfa</a>
