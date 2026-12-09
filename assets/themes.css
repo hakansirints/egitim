@@ -1,76 +1,53 @@
 /* ==========================================================================
-   Güvenli Alan — 3 Selectable Design Systems (Synced with Figma)
-   01: Sıcak Defter (defter) | 02: Gençlik Zine (zine) | 03: Sakin Gece (gece)
+   Güvenli Alan — Sıcak Defter (Light & Dark) + Modern Typography
+   Display: Plus Jakarta Sans | Body: Inter
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
-/* Top Mini Theme Switcher Bar */
-.ga-theme-bar {
+/* Compact Floating / Top Utility Controls (Light/Dark + Fullscreen) */
+.ga-utility-bar {
   position: relative;
   z-index: 60;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 8px;
   padding: 6px 24px;
   font-size: 12px;
   border-bottom: 1px solid var(--border-warm, #E5DDD0);
   background: var(--bg-subtle, #F2ECE1);
   color: var(--text-secondary, #59615C);
-  font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif);
+  font-family: var(--font-sans, "Inter", sans-serif);
 }
 
-.ga-theme-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 600;
-  letter-spacing: 0.2px;
-}
-
-.ga-theme-pills {
+.ga-util-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
-}
-
-.ga-theme-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: inherit;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.ga-theme-btn:hover {
-  background: rgba(127, 127, 127, 0.12);
-}
-
-.ga-theme-btn.active {
+  border: 1px solid var(--border-warm, #E5DDD0);
   background: var(--bg-surface, #FFFFFF);
   color: var(--text-primary, #1F2421);
-  border-color: var(--border-warm, #E5DDD0);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
 }
 
-.ga-swatch {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  display: inline-block;
+.ga-util-btn:hover {
+  border-color: var(--sage, #2D6A4F);
+  color: var(--sage, #2D6A4F);
+}
+
+.ga-util-btn svg {
+  width: 13px;
+  height: 13px;
   flex-shrink: 0;
 }
 
-/* Decorative Vector Background Layer (Pointer-events none) */
+/* Decorative Vector Background Layer */
 .ga-bg-vectors {
   position: fixed;
   inset: 0;
@@ -82,7 +59,6 @@
 .ga-bg-vectors svg {
   position: absolute;
   opacity: 0.55;
-  transition: opacity 0.25s ease;
 }
 
 body > *:not(.ga-bg-vectors) {
@@ -91,9 +67,9 @@ body > *:not(.ga-bg-vectors) {
 }
 
 /* ==========================================================================
-   THEME 1: SICAK DEFTER (Default — Editorial & Warm Paper)
+   LIGHT MODE — SICAK DEFTER (Modern Typography)
    ========================================================================== */
-html[data-theme="defter"] {
+html[data-theme="light"] {
   --bg-canvas: #FAF7F2;
   --bg: #FAF7F2;
   --bg-surface: #FFFFFF;
@@ -129,11 +105,11 @@ html[data-theme="defter"] {
   --purple: #6B4E8E;
   --purple-soft: #F2ECF8;
 
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-html[data-theme="defter"] body {
+html[data-theme="light"] body {
   font-family: var(--font-sans) !important;
   background-color: #FAF7F2 !important;
   background-image: radial-gradient(rgba(165, 148, 124, 0.22) 1px, transparent 1px) !important;
@@ -141,134 +117,56 @@ html[data-theme="defter"] body {
   color: #1F2421 !important;
 }
 
-/* ==========================================================================
-   THEME 2: GENÇLİK ZİNE (Modern Magazine, Grid Paper & Offset Shadows)
-   ========================================================================== */
-html[data-theme="zine"] {
-  --bg-canvas: #FFFDF5;
-  --bg: #FFFDF5;
-  --bg-surface: #FFFFFF;
-  --surface: #FFFFFF;
-  --bg-subtle: #F7F2E2;
-  --border-warm: #141414;
-  --border: #141414;
-  --text-primary: #141414;
-  --ink: #141414;
-  --text: #141414;
-  --text-secondary: #434B54;
-  --muted: #434B54;
-
-  --sage: #15803D;
-  --sage-soft: #DCFCE7;
-  --teal: #1E3A8A;
-  --teal-soft: #DBEAFE;
-  --navy: #141414;
-  --navy-dark: #141414;
-  --ochre: #D97706;
-  --ochre-soft: #FEF3C7;
-  --amber: #D97706;
-  --amber-soft: #FEF3C7;
-  --terracotta: #E1523D;
-  --terracotta-soft: #FEE2E2;
-  --coral: #E1523D;
-  --coral-soft: #FEE2E2;
-  --sea: #1E3A8A;
-  --sea-soft: #DBEAFE;
-  --blue-soft: #DBEAFE;
-  --plum: #7C3AED;
-  --plum-soft: #EDE9FE;
-  --purple: #7C3AED;
-  --purple-soft: #EDE9FE;
-
-  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
-  --font-sans: "DM Sans", "Segoe UI", sans-serif;
-}
-
-html[data-theme="zine"] body {
-  font-family: var(--font-sans) !important;
-  background-color: #FFFDF5 !important;
-  background-image:
-    linear-gradient(to right, rgba(20, 20, 20, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 20, 20, 0.055) 1px, transparent 1px) !important;
-  background-size: 28px 28px !important;
-  color: #141414 !important;
-}
-
-html[data-theme="zine"] h1,
-html[data-theme="zine"] h2,
-html[data-theme="zine"] h3,
-html[data-theme="zine"] .brand {
+html h1,
+html h2,
+html h3,
+html .brand,
+html .num-badge,
+html .slide-title,
+html .logo-badge,
+html .brand-icon {
   font-family: var(--font-display) !important;
-  letter-spacing: -0.4px;
-}
-
-html[data-theme="zine"] .activity-card,
-html[data-theme="zine"] .principles-card,
-html[data-theme="zine"] .extra-card,
-html[data-theme="zine"] .help-panel,
-html[data-theme="zine"] .kind-banner,
-html[data-theme="zine"] .panel-card,
-html[data-theme="zine"] .panel,
-html[data-theme="zine"] .slide,
-html[data-theme="zine"] .column,
-html[data-theme="zine"] .deck {
-  border-color: #141414 !important;
-  border-width: 2px !important;
-  border-radius: 14px !important;
-  box-shadow: 5px 5px 0 #141414 !important;
-}
-
-html[data-theme="zine"] .btn-sage,
-html[data-theme="zine"] .btn-sea,
-html[data-theme="zine"] .btn-teal {
-  border: 2px solid #141414 !important;
-  box-shadow: 3px 3px 0 #141414 !important;
-}
-
-html[data-theme="zine"] .navbar,
-html[data-theme="zine"] .topbar {
-  background: #FFFDF5 !important;
-  border-bottom: 2px solid #141414 !important;
+  letter-spacing: -0.025em;
 }
 
 /* ==========================================================================
-   THEME 3: SAKİN GECE (Calm Ocean Dark Mode — Eye-Friendly & Focused)
+   DARK MODE — SICAK DEFTER GECE
    ========================================================================== */
-html[data-theme="gece"] {
-  --bg-canvas: #0F1B24;
-  --bg: #0F1B24;
-  --bg-surface: #172734;
-  --surface: #172734;
-  --bg-subtle: #12212C;
-  --border-warm: #2A4254;
-  --border: #2A4254;
-  --text-primary: #F1F5F3;
-  --ink: #F1F5F3;
-  --text: #F1F5F3;
-  --text-secondary: #A6BAC8;
-  --muted: #A6BAC8;
+html[data-theme="dark"] {
+  --bg-canvas: #12191E;
+  --bg: #12191E;
+  --bg-surface: #1A242B;
+  --surface: #1A242B;
+  --bg-subtle: #151F26;
+  --border-warm: #2B3B46;
+  --border: #2B3B46;
+  --text-primary: #F2F4F3;
+  --ink: #F2F4F3;
+  --text: #F2F4F3;
+  --text-secondary: #A6B5BF;
+  --muted: #A6B5BF;
 
   --sage: #5EC2B7;
-  --sage-soft: rgba(94, 194, 183, 0.16);
+  --sage-soft: rgba(94, 194, 183, 0.15);
   --teal: #5EC2B7;
-  --teal-soft: rgba(94, 194, 183, 0.16);
-  --navy: #E6F1F5;
-  --navy-dark: #12212C;
+  --teal-soft: rgba(94, 194, 183, 0.15);
+  --navy: #E8F0F2;
+  --navy-dark: #151F26;
   --ochre: #F4B886;
-  --ochre-soft: rgba(244, 184, 134, 0.16);
+  --ochre-soft: rgba(244, 184, 134, 0.15);
   --amber: #F4B886;
-  --amber-soft: rgba(244, 184, 134, 0.16);
+  --amber-soft: rgba(244, 184, 134, 0.15);
   --terracotta: #E88282;
-  --terracotta-soft: rgba(232, 130, 130, 0.16);
+  --terracotta-soft: rgba(232, 130, 130, 0.15);
   --coral: #E88282;
-  --coral-soft: rgba(232, 130, 130, 0.16);
+  --coral-soft: rgba(232, 130, 130, 0.15);
   --sea: #7CC2EB;
   --sea-soft: rgba(124, 194, 235, 0.14);
   --blue-soft: rgba(124, 194, 235, 0.14);
   --plum: #BCA3E8;
-  --plum-soft: rgba(188, 163, 232, 0.16);
+  --plum-soft: rgba(188, 163, 232, 0.15);
   --purple: #BCA3E8;
-  --purple-soft: rgba(188, 163, 232, 0.16);
+  --purple-soft: rgba(188, 163, 232, 0.15);
 
   --joke-bg: rgba(94, 194, 183, 0.12);
   --joke-border: rgba(94, 194, 183, 0.45);
@@ -285,136 +183,131 @@ html[data-theme="gece"] {
   --bull-accent: #F29B9B;
   --bull-pill: rgba(232, 130, 130, 0.22);
 
-  --font-display: "Outfit", "Segoe UI", sans-serif;
-  --font-sans: "Manrope", "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-html[data-theme="gece"] body {
+html[data-theme="dark"] body {
   font-family: var(--font-sans) !important;
-  background-color: #0F1B24 !important;
-  background-image: radial-gradient(circle at 18% 12%, rgba(94, 194, 183, 0.08), transparent 40%),
-                    radial-gradient(circle at 85% 80%, rgba(124, 194, 235, 0.07), transparent 45%) !important;
-  color: #F1F5F3 !important;
+  background-color: #12191E !important;
+  background-image: radial-gradient(rgba(166, 181, 191, 0.11) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+  color: #F2F4F3 !important;
 }
 
-html[data-theme="gece"] h1,
-html[data-theme="gece"] h2,
-html[data-theme="gece"] h3,
-html[data-theme="gece"] .brand {
-  font-family: var(--font-display) !important;
-  color: #F1F5F3 !important;
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] .brand {
+  color: #F2F4F3 !important;
 }
 
-html[data-theme="gece"] .navbar,
-html[data-theme="gece"] .topbar,
-html[data-theme="gece"] .bottombar {
-  background: rgba(18, 33, 44, 0.94) !important;
-  color: #F1F5F3 !important;
-  border-color: #2A4254 !important;
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .bottombar {
+  background: rgba(21, 31, 38, 0.94) !important;
+  color: #F2F4F3 !important;
+  border-color: #2B3B46 !important;
 }
 
-html[data-theme="gece"] .prompt-bar,
-html[data-theme="gece"] .safe-strip {
-  background: #14232F !important;
-  border-color: #2A4254 !important;
-  color: #A6BAC8 !important;
+html[data-theme="dark"] .prompt-bar,
+html[data-theme="dark"] .safe-strip {
+  background: #162028 !important;
+  border-color: #2B3B46 !important;
+  color: #A6B5BF !important;
 }
 
-html[data-theme="gece"] .activity-card,
-html[data-theme="gece"] .principles-card,
-html[data-theme="gece"] .extra-card,
-html[data-theme="gece"] .help-panel,
-html[data-theme="gece"] .panel-card,
-html[data-theme="gece"] .panel,
-html[data-theme="gece"] .slide,
-html[data-theme="gece"] .deck,
-html[data-theme="gece"] .iceberg-deck,
-html[data-theme="gece"] .event-card,
-html[data-theme="gece"] .ice-card,
-html[data-theme="gece"] .help-card,
-html[data-theme="gece"] .scen-card,
-html[data-theme="gece"] .move-chip,
-html[data-theme="gece"] .clue-btn,
-html[data-theme="gece"] .type-pill,
-html[data-theme="gece"] .choice-btn,
-html[data-theme="gece"] .tab-btn,
-html[data-theme="gece"] .quiz-card,
-html[data-theme="gece"] .case-box,
-html[data-theme="gece"] .card,
-html[data-theme="gece"] .reveal-btn,
-html[data-theme="gece"] .phrase-card,
-html[data-theme="gece"] .agenda-item,
-html[data-theme="gece"] .insight-card,
-html[data-theme="gece"] .teacher-contact,
-html[data-theme="gece"] .modal {
-  background: #172734 !important;
-  border-color: #2A4254 !important;
-  color: #F1F5F3 !important;
+html[data-theme="dark"] .activity-card,
+html[data-theme="dark"] .principles-card,
+html[data-theme="dark"] .extra-card,
+html[data-theme="dark"] .help-panel,
+html[data-theme="dark"] .panel-card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .slide,
+html[data-theme="dark"] .deck,
+html[data-theme="dark"] .iceberg-deck,
+html[data-theme="dark"] .event-card,
+html[data-theme="dark"] .ice-card,
+html[data-theme="dark"] .help-card,
+html[data-theme="dark"] .scen-card,
+html[data-theme="dark"] .move-chip,
+html[data-theme="dark"] .clue-btn,
+html[data-theme="dark"] .type-pill,
+html[data-theme="dark"] .choice-btn,
+html[data-theme="dark"] .tab-btn,
+html[data-theme="dark"] .quiz-card,
+html[data-theme="dark"] .case-box,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .reveal-btn,
+html[data-theme="dark"] .phrase-card,
+html[data-theme="dark"] .agenda-item,
+html[data-theme="dark"] .insight-card,
+html[data-theme="dark"] .teacher-contact,
+html[data-theme="dark"] .modal {
+  background: #1A242B !important;
+  border-color: #2B3B46 !important;
+  color: #F2F4F3 !important;
 }
 
-html[data-theme="gece"] .principle-item,
-html[data-theme="gece"] .help-item,
-html[data-theme="gece"] .col-hint,
-html[data-theme="gece"] .step-mini,
-html[data-theme="gece"] .editable-box,
-html[data-theme="gece"] .seg-control,
-html[data-theme="gece"] .mode-switch,
-html[data-theme="gece"] .timer-chip,
-html[data-theme="gece"] .btn-paper,
-html[data-theme="gece"] .btn-ghost,
-html[data-theme="gece"] .btn-outline,
-html[data-theme="gece"] .qa-btn,
-html[data-theme="gece"] .qa,
-html[data-theme="gece"] .mini-btn {
-  background: #1E3242 !important;
-  border-color: #2E485C !important;
-  color: #E6F1F5 !important;
+html[data-theme="dark"] .principle-item,
+html[data-theme="dark"] .help-item,
+html[data-theme="dark"] .col-hint,
+html[data-theme="dark"] .step-mini,
+html[data-theme="dark"] .editable-box,
+html[data-theme="dark"] .seg-control,
+html[data-theme="dark"] .mode-switch,
+html[data-theme="dark"] .timer-chip,
+html[data-theme="dark"] .btn-paper,
+html[data-theme="dark"] .btn-ghost,
+html[data-theme="dark"] .btn-outline,
+html[data-theme="dark"] .qa-btn,
+html[data-theme="dark"] .qa,
+html[data-theme="dark"] .mini-btn {
+  background: #212E37 !important;
+  border-color: #324450 !important;
+  color: #E8F0F2 !important;
 }
 
-html[data-theme="gece"] .btn-sage,
-html[data-theme="gece"] .btn-sea,
-html[data-theme="gece"] .btn-teal,
-html[data-theme="gece"] .mode-btn.active,
-html[data-theme="gece"] .seg-btn.active,
-html[data-theme="gece"] .tab-btn.active {
+html[data-theme="dark"] .btn-sage,
+html[data-theme="dark"] .btn-sea,
+html[data-theme="dark"] .btn-teal,
+html[data-theme="dark"] .mode-btn.active,
+html[data-theme="dark"] .seg-btn.active,
+html[data-theme="dark"] .tab-btn.active {
   background: #5EC2B7 !important;
-  color: #0B1922 !important;
+  color: #0E171C !important;
 }
 
-html[data-theme="gece"] .kind-banner {
-  background: #152B3A !important;
-  border-color: #2E4D63 !important;
+html[data-theme="dark"] .kind-banner {
+  background: #172A35 !important;
+  border-color: #2D4A5C !important;
 }
 
-html[data-theme="gece"] .title-stack h1,
-html[data-theme="gece"] .brand h1,
-html[data-theme="gece"] .card-body,
-html[data-theme="gece"] .case-text,
-html[data-theme="gece"] .quiz-prompt,
-html[data-theme="gece"] .scen-card p {
-  color: #F1F5F3 !important;
+html[data-theme="dark"] .title-stack h1,
+html[data-theme="dark"] .brand h1,
+html[data-theme="dark"] .card-body,
+html[data-theme="dark"] .case-text,
+html[data-theme="dark"] .quiz-prompt,
+html[data-theme="dark"] .scen-card p {
+  color: #F2F4F3 !important;
 }
 
-html[data-theme="gece"] .title-stack p,
-html[data-theme="gece"] .brand p,
-html[data-theme="gece"] .card p,
-html[data-theme="gece"] .card li {
-  color: #B4C6D4 !important;
+html[data-theme="dark"] .title-stack p,
+html[data-theme="dark"] .brand p,
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .card li {
+  color: #A6B5BF !important;
 }
 
 @media print {
-  .ga-theme-bar,
+  .ga-utility-bar,
   .ga-bg-vectors {
     display: none !important;
   }
 }
 
 @media (max-width: 640px) {
-  .ga-theme-bar {
-    padding: 6px 12px;
-    justify-content: center;
-  }
-  .ga-theme-label {
-    display: none;
+  .ga-utility-bar {
+    padding: 6px 14px;
   }
 }
