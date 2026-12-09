@@ -3,34 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Ders Tahtası — Şaka mı, Anlaşmazlık mı, Zorbalık mı? (12–16 Yaş)</title>
+  <title>Şaka mı, Anlaşmazlık mı, Zorbalık mı? — Güvenli Alan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f3f6fa;
+      --bg: #FAF7F2;
       --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #526071;
-      --border: #dde5ef;
+      --ink: #1F2421;
+      --muted: #59615C;
+      --border: #E5DDD0;
 
-      /* Column Palettes (Refined from reference image) */
-      --joke-bg: #eef7f2;
-      --joke-border: #8bc7a8;
-      --joke-accent: #16794f;
-      --joke-pill: #d6efe2;
+      /* Column Palettes (Synced with Figma Güvenli Alan) */
+      --joke-bg: #E8F3ED;
+      --joke-border: #9CC7B0;
+      --joke-accent: #2D6A4F;
+      --joke-pill: #D3E9DC;
 
-      --conf-bg: #fef8ea;
-      --conf-border: #e9c46a;
-      --conf-accent: #9c6508;
-      --conf-pill: #fae8be;
+      --conf-bg: #FDF3E1;
+      --conf-border: #E6C17A;
+      --conf-accent: #A0610F;
+      --conf-pill: #F8E3BC;
 
-      --bull-bg: #fdf0f1;
-      --bull-border: #e5989b;
-      --bull-accent: #b4232c;
-      --bull-pill: #f9d8da;
+      --bull-bg: #FBECE9;
+      --bull-border: #E4A69D;
+      --bull-accent: #B83D2D;
+      --bull-pill: #F6D6D1;
 
-      --brand: #1d3557;
-      --brand-light: #e8eef7;
-      --teal: #0f766e;
+      --brand: #1F2421;
+      --brand-light: #F2ECE1;
+      --teal: #2D6A4F;
       --radius-lg: 18px;
       --radius-md: 13px;
       --shadow-card: 0 3px 10px rgba(15, 23, 42, 0.06);
@@ -40,7 +43,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
@@ -50,15 +53,15 @@
 
     /* ===== TOP STUDIO BAR ===== */
     .topbar {
-      background: #0f1f38;
-      color: #fff;
-      padding: 12px 24px;
+      background: #FAF7F2;
+      color: #1F2421;
+      padding: 13px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: 0 4px 18px rgba(15, 31, 56, 0.18);
+      border-bottom: 1.5px solid #E5DDD0;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -71,27 +74,31 @@
     }
 
     .logo-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #E8F3ED;
+      color: #2D6A4F;
       display: grid;
       place-items: center;
-      font-size: 18px;
-      font-weight: 900;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
     .title-stack h1 {
-      font-size: 17px;
-      font-weight: 800;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
       letter-spacing: -0.2px;
       line-height: 1.2;
+      color: #1F2421;
     }
 
     .title-stack p {
       font-size: 12.5px;
-      color: #b7c8de;
+      color: #59615C;
       margin-top: 2px;
     }
 
@@ -104,16 +111,16 @@
 
     .seg-control {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.1);
+      background: #F2ECE1;
       padding: 3px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid #E5DDD0;
     }
 
     .seg-btn {
       border: none;
       background: transparent;
-      color: #cbd5e1;
+      color: #59615C;
       padding: 6px 11px;
       border-radius: 7px;
       font-size: 12px;
@@ -124,15 +131,17 @@
 
     .seg-btn.active {
       background: #fff;
-      color: #0f1f38;
+      color: #1F2421;
+      box-shadow: 0 1px 3px rgba(31, 36, 33, 0.08);
     }
 
     .timer-chip {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #FFFFFF;
+      border: 1px solid #E5DDD0;
+      color: #1F2421;
       padding: 5px 11px;
       border-radius: 10px;
       font-size: 13px;
@@ -140,8 +149,8 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .timer-chip.warn { background: #d97706; color: #fff; border-color: transparent; }
-    .timer-chip.done { background: #dc2626; color: #fff; border-color: transparent; }
+    .timer-chip.warn { background: #C87D1A; color: #fff; border-color: transparent; }
+    .timer-chip.done { background: #C04A3A; color: #fff; border-color: transparent; }
 
     .btn {
       border: none;
@@ -157,11 +166,11 @@
     }
 
     .btn:active { transform: scale(0.97); }
-    .btn-ghost { background: rgba(255, 255, 255, 0.13); color: #fff; }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
-    .btn-teal { background: #14b8a6; color: #052e2b; }
-    .btn-teal:hover { background: #2dd4bf; }
-    .btn-amber { background: #f59e0b; color: #1f1402; }
+    .btn-ghost { background: #FFFFFF; color: #1F2421; border: 1px solid #E5DDD0; }
+    .btn-ghost:hover { background: #F2ECE1; }
+    .btn-teal { background: #2D6A4F; color: #FFFFFF; }
+    .btn-teal:hover { background: #23553f; }
+    .btn-amber { background: #FDF3E1; color: #A0610F; border: 1px solid #E6C17A; }
     .btn-sm { padding: 4px 8px; font-size: 11.5px; }
 
     /* ===== INSTRUCTION BANNER ===== */
@@ -568,25 +577,24 @@
       <div class="logo-badge">01</div>
       <div class="title-stack">
         <h1>Şaka mı, Anlaşmazlık mı, Zorbalık mı?</h1>
-        <p>Online Ders Etkileşimli Karar Tahtası • 12–16 Yaş</p>
+        <p>Etkileşimli Karar Tahtası • 12–16 Yaş</p>
       </div>
     </div>
 
     <div class="toolbar">
       <div class="seg-control" title="Kart seti seçin">
-        <button class="seg-btn active" id="setImgBtn" onclick="switchDeck('image')">Görseldeki 9 Kart</button>
-        <button class="seg-btn" id="setPdfBtn" onclick="switchDeck('pdf')">Rehberdeki 9 Kart</button>
+        <button class="seg-btn active" id="setImgBtn" onclick="switchDeck('image')">Set 1 (9 Kart)</button>
+        <button class="seg-btn" id="setPdfBtn" onclick="switchDeck('pdf')">Set 2 (9 Kart)</button>
       </div>
 
       <div class="timer-chip" id="timerChip">
-        <span>⏱</span>
         <span id="timerText">05:00</span>
         <button class="btn btn-ghost btn-sm" id="timerBtn" onclick="toggleTimer()">Başlat</button>
         <button class="btn btn-ghost btn-sm" onclick="resetTimer()">↺</button>
       </div>
 
-      <button class="btn btn-teal" onclick="checkAnswers()">✓ Cevapları Kontrol Et</button>
-      <button class="btn btn-amber" onclick="openDiscuss()">💬 Tartışma Soruları</button>
+      <button class="btn btn-teal" onclick="checkAnswers()">Cevapları Kontrol Et</button>
+      <button class="btn btn-amber" onclick="openDiscuss()">Tartışma Soruları</button>
       <button class="btn btn-ghost" onclick="resetBoard()">Tümünü Geri Al</button>
     </div>
   </header>
@@ -594,8 +602,8 @@
   <!-- Instruction Bar -->
   <div class="prompt-bar">
     <div class="prompt-text">
-      <span class="prompt-pill">Canlı Ders Yönergesi</span>
-      <span>Söz sırası gelen öğrenci bir kart numarası seçsin; kartı sürükleyerek (veya tek tıkla) ilgili sütuna taşıyıp kararının nedenini açıklasın.</span>
+      <span class="prompt-pill">Nasıl Oynanır?</span>
+      <span>Bir olay kartı seç; sürükleyerek (veya tek tıkla) uygun sütuna taşı ve kararının nedenini açıkla.</span>
     </div>
     <div class="status-strip">
       <span id="placedCounter">Yerleştirilen: 0 / 9</span>

@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Online Ders Simülatörü — Hamleni Seç! &amp; Yardım Haritamız (12–16 Yaş)</title>
+  <title>Hamleni Seç! &amp; Yardım Haritamız — Güvenli Alan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #0f172a;
-      --muted: #526071;
-      --bg: #f3f6fb;
+      --ink: #1F2421;
+      --muted: #59615C;
+      --bg: #FAF7F2;
       --surface: #ffffff;
-      --border: #dce4ee;
-      --navy: #0f2544;
-      --teal: #0d9488;
-      --teal-soft: #e6f7f5;
-      --amber: #d97706;
-      --amber-soft: #fef6e4;
-      --coral: #dc2626;
-      --coral-soft: #fef2f2;
-      --purple: #6d28d9;
-      --purple-soft: #f3e8ff;
-      --blue-soft: #eaf3fd;
+      --border: #E5DDD0;
+      --navy: #1F2421;
+      --teal: #2D6A4F;
+      --teal-soft: #E8F3ED;
+      --amber: #C87D1A;
+      --amber-soft: #FDF3E1;
+      --coral: #C04A3A;
+      --coral-soft: #FBECE9;
+      --purple: #6B4E8E;
+      --purple-soft: #F2ECF8;
+      --blue-soft: #E7F2F7;
       --radius: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
@@ -37,15 +40,15 @@
 
     /* Top Bar */
     .topbar {
-      background: var(--navy);
-      color: #fff;
+      background: #FAF7F2;
+      color: #1F2421;
       padding: 13px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: 0 4px 18px rgba(15, 37, 68, 0.2);
+      border-bottom: 1.5px solid #E5DDD0;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -53,27 +56,29 @@
 
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: linear-gradient(135deg, #14b8a6, #0f766e);
-      display: grid; place-items: center; font-size: 18px;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #F2ECF8; color: #6B4E8E;
+      font-family: "Fraunces", Georgia, serif; font-weight: 700;
+      display: grid; place-items: center; font-size: 16px;
     }
-    .brand h1 { font-size: 17px; font-weight: 800; }
-    .brand p { font-size: 12.5px; color: #b9cde4; margin-top: 2px; }
+    .brand h1 { font-family: "Fraunces", Georgia, serif; font-size: 19px; font-weight: 700; color: #1F2421; }
+    .brand p { font-size: 12.5px; color: #59615C; margin-top: 2px; }
 
     .mode-switch {
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.12);
+      background: #F2ECE1;
+      border: 1px solid #E5DDD0;
       padding: 4px;
       border-radius: 12px;
       gap: 4px;
     }
 
     .mode-btn {
-      border: none; background: transparent; color: #d6e4f2;
+      border: none; background: transparent; color: #59615C;
       padding: 8px 15px; border-radius: 9px;
       font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .mode-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+    .mode-btn.active { background: #fff; color: #1F2421; box-shadow: 0 2px 6px rgba(31, 36, 33, 0.08); }
 
     .safe-strip {
       background: #fff;
@@ -99,7 +104,7 @@
     }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .btn-teal { background: #14b8a6; color: #042f2e; }
+    .btn-teal { background: #2D6A4F; color: #FFFFFF; }
     .btn-navy { background: var(--navy); color: #fff; }
     .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
 
@@ -348,23 +353,23 @@
 
   <header class="topbar">
     <div class="brand">
-      <a href="./index.html" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;text-decoration:none;">← Ana Sayfa</a>
-      <div class="brand-icon">🛡️</div>
+      <a href="./index.html" class="btn" style="background:#FFFFFF;color:#1F2421;border:1px solid #E5DDD0;text-decoration:none;">← Ana Sayfa</a>
+      <div class="brand-icon">03</div>
       <div>
         <h1>Hamleni Seç! &amp; Yardım Haritamız</h1>
-        <p>Online Canlı Ders Karar Simülatörü • 12–16 Yaş</p>
+        <p>Güvenli Adımlar ve Destek Ağı • 12–16 Yaş</p>
       </div>
     </div>
 
     <div class="mode-switch">
-      <button class="mode-btn active" id="tabMoves" onclick="switchView('moves')">🎯 1. Hamleni Seç! (8 dk)</button>
-      <button class="mode-btn" id="tabHelp" onclick="switchView('help')">🗺️ 2. Yardım Haritamız (5 dk)</button>
+      <button class="mode-btn active" id="tabMoves" onclick="switchView('moves')">1. Hamleni Seç!</button>
+      <button class="mode-btn" id="tabHelp" onclick="switchView('help')">2. Yardım Haritamız</button>
     </div>
   </header>
 
   <div class="safe-strip">
-    <div><strong>Online Ders Katılımı:</strong> Öğrenciler chat'e 3 hamle numarası yazarak (ör. <em>"#01, #02, #09"</em>) ortak güvenlik planı oluşturabilir.</div>
-    <div>💡 <strong>İlke:</strong> Tek bir doğru sıra yoktur; <strong>güvenlik önceliklidir.</strong></div>
+    <div><strong>Nasıl Oynanır?</strong> Bir senaryo seç ve aşağıdan güvenli bulduğun 3 hamleyi sırayla belirle.</div>
+    <div><strong>Unutma:</strong> Tek bir doğru sıra yoktur; <strong>güvenlik önceliklidir.</strong></div>
   </div>
 
   <!-- ==================== VIEW 1: HAMLENİ SEÇ ==================== -->
