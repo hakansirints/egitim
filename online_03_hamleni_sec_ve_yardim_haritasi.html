@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Ders Simülatörü — Hamleni Seç! &amp; Yardım Haritamız (12–16 Yaş)</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #526071;
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --border: #dce4ee;
+      --navy: #0f2544;
+      --teal: #0d9488;
+      --teal-soft: #e6f7f5;
+      --amber: #d97706;
+      --amber-soft: #fef6e4;
+      --coral: #dc2626;
+      --coral-soft: #fef2f2;
+      --purple: #6d28d9;
+      --purple-soft: #f3e8ff;
+      --blue-soft: #eaf3fd;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 18px rgba(15, 37, 68, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .brand h1 { font-size: 17px; font-weight: 800; }
+    .brand p { font-size: 12.5px; color: #b9cde4; margin-top: 2px; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none; background: transparent; color: #d6e4f2;
+      padding: 8px 15px; border-radius: 9px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .mode-btn.active { background: #fff; color: var(--navy); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+
+    .safe-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .view { display: none; padding: 20px 24px 36px; max-width: 1360px; width: 100%; margin: 0 auto; }
+    .view.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 16px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-teal { background: #14b8a6; color: #042f2e; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+
+    /* ================= VIEW 1: HAMLENİ SEÇ ================= */
+    .scen-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .scen-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .scen-card:hover { border-color: var(--navy); transform: translateY(-2px); }
+    .scen-card.active { border-color: var(--teal); background: var(--teal-soft); box-shadow: 0 8px 20px rgba(13, 148, 136, 0.14); }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      margin-bottom: 7px;
+    }
+
+    .scen-card p { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    /* 3 Move Slots */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .move-slot {
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px dashed #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .move-slot.s1 { background: #eef7f2; border-color: #8bc7a8; }
+    .move-slot.s2 { background: #fef8ea; border-color: #e9c46a; }
+    .move-slot.s3 { background: #fdf0f1; border-color: #e5989b; }
+    .move-slot.filled { border-style: solid; }
+
+    .slot-title { font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; color: var(--navy); }
+    .slot-content { font-size: 14px; font-weight: 800; color: var(--ink); margin: 8px 0; }
+    .slot-placeholder { font-size: 12px; color: var(--muted); font-style: italic; }
+
+    .moves-pool {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .move-chip {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 11px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      transition: all 0.14s ease;
+      text-align: left;
+    }
+    .move-chip:hover { border-color: var(--navy); background: var(--blue-soft); }
+    .move-chip.used { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .num-pill {
+      background: #e2e8f0;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .move-chip.used .num-pill { background: #14b8a6; color: #042f2e; }
+
+    .fb-box {
+      display: none;
+      margin-top: 14px;
+      padding: 15px 16px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .fb-box.show { display: block; }
+    .fb-box.ok { background: var(--teal-soft); border-left: 5px solid var(--teal); color: #0f4c45; }
+    .fb-box.warn { background: var(--amber-soft); border-left: 5px solid var(--amber); color: #5b3b06; }
+
+    /* German Phrases Panel */
+    .german-card {
+      background: linear-gradient(135deg, #0f2544, #1b3d6d);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .german-card h3 { font-size: 15px; margin-bottom: 10px; color: #99f6e4; }
+
+    .de-item {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .de-item:last-child { margin-bottom: 0; }
+    .de-item.highlight { background: rgba(20, 184, 166, 0.28); border-color: #2dd4bf; }
+    .de-main { font-weight: 800; font-size: 13.5px; }
+    .de-tr { font-size: 12px; color: #cbd5e1; text-align: right; }
+
+    .four-steps {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .step-mini {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .step-mini strong { display: block; color: var(--navy); margin-bottom: 2px; }
+
+    /* ================= VIEW 2: YARDIM HARİTASI ================= */
+    .help-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) 310px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .help-col {
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid var(--border);
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .help-col.c-school { background: #eef7f2; border-color: #8bc7a8; }
+    .help-col.c-out { background: #fef8ea; border-color: #e9c46a; }
+    .help-col.c-expert { background: #fdf0f1; border-color: #e5989b; }
+    .help-col.over { box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.28); }
+
+    .help-col h3 { font-size: 15px; font-weight: 900; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .help-card {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: grab;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    .help-card.ok { border-color: #16a34a; background: #ecfdf5; color: #14532d; }
+    .help-card.bad { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+
+    .qa-row { display: flex; gap: 4px; margin-top: 7px; }
+    .qa { flex: 1; border: 1px solid var(--border); background: #f8fafc; font-size: 10.5px; font-weight: 700; padding: 4px; border-radius: 6px; cursor: pointer; }
+    .qa:hover { background: var(--navy); color: #fff; }
+
+    .teacher-contact {
+      margin-top: 18px;
+      background: #fff;
+      border: 2px solid var(--teal);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .editable-box {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--navy);
+      background: #f8fafc;
+      min-height: 68px;
+      outline: none;
+    }
+    .editable-box:focus { border-color: var(--teal); background: #fff; }
+
+    @media (max-width: 1080px) {
+      .scen-grid, .sim-layout, .help-board, .teacher-contact { grid-template-columns: 1fr; }
+      .slots-grid, .moves-pool { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <a href="./index.html" class="btn" style="background:rgba(255,255,255,0.14);color:#fff;text-decoration:none;">← Ana Sayfa</a>
+      <div class="brand-icon">🛡️</div>
+      <div>
+        <h1>Hamleni Seç! &amp; Yardım Haritamız</h1>
+        <p>Online Canlı Ders Karar Simülatörü • 12–16 Yaş</p>
+      </div>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" id="tabMoves" onclick="switchView('moves')">🎯 1. Hamleni Seç! (8 dk)</button>
+      <button class="mode-btn" id="tabHelp" onclick="switchView('help')">🗺️ 2. Yardım Haritamız (5 dk)</button>
+    </div>
+  </header>
+
+  <div class="safe-strip">
+    <div><strong>Online Ders Katılımı:</strong> Öğrenciler chat'e 3 hamle numarası yazarak (ör. <em>"#01, #02, #09"</em>) ortak güvenlik planı oluşturabilir.</div>
+    <div>💡 <strong>İlke:</strong> Tek bir doğru sıra yoktur; <strong>güvenlik önceliklidir.</strong></div>
+  </div>
+
+  <!-- ==================== VIEW 1: HAMLENİ SEÇ ==================== -->
+  <section class="view active" id="view-moves">
+    <div class="scen-grid" id="scenGrid"></div>
+
+    <div class="sim-layout">
+      <!-- Left: 3 Slots + 10 Move Cards -->
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <h2 style="font-size:18px;color:var(--navy);">3 Adımlı Güvenlik Planımız</h2>
+            <p style="font-size:13px;color:var(--muted);">Aşağıdaki 10 hamleden sırayla <strong>3 güvenli hamle</strong> seçin.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-teal" id="evalBtn" onclick="evalPlan()" disabled>✓ Planı Değerlendir</button>
+            <button class="btn btn-outline" onclick="clearPlan()">Temizle</button>
+          </div>
+        </div>
+
+        <div class="slots-grid" id="slotsGrid"></div>
+
+        <div style="font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Hamle Kartları (Seçmek için tıkla)</div>
+        <div class="moves-pool" id="movesPool"></div>
+
+        <div class="fb-box" id="planFb"></div>
+      </div>
+
+      <!-- Right: German Boundary Sentences + 4 Steps -->
+      <div>
+        <div class="german-card">
+          <h3>🇩🇪 Okulda Kullanabileceğin Almanca Sınır Cümleleri</h3>
+          <div id="germanList"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="font-size:15px;color:var(--navy);margin-bottom:10px;">🧭 4 Güvenli Müdahale Adımı</h3>
+          <div class="four-steps">
+            <div class="step-mini"><strong>1. DUR DE</strong>Güvenliyse net sınır koy. Fiziksel karşılık vermek zorunda değilsin.</div>
+            <div class="step-mini"><strong>2. UZAKLAŞ</strong>Güvenli bir ortama, arkadaşlarının veya yetişkinin yanına geç.</div>
+            <div class="step-mini"><strong>3. KAYDET</strong>Tarih, olay ve tanıkları not et; siberde kanıtı sakla, yayma.</div>
+            <div class="step-mini"><strong>4. ANLAT</strong>Güvenilir yetişkine başvur. Yardım istemek ispiyonculuk değildir.</div>
+          </div>
+          <div style="margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.45;">
+            <strong>Tanık Olarak:</strong> Alaya katılma, görüntüleri paylaşma, arkadaşının yanında ol ve yetişkine haber ver. Tehlikeli olaya fiziksel müdahale gerekmez.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: YARDIM HARİTAMIZ ==================== -->
+  <section class="view" id="view-help">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+      <div>
+        <h2 style="font-size:20px;color:var(--navy);">🗺️ Yardım Haritamız — 3 Katmanlı Destek Ağı</h2>
+        <p style="font-size:13.5px;color:var(--muted);">Yardım kartlarını doğru alanlara sürükleyin veya tek tıkla yerleştirin. <strong>İlk kişi yardımcı olmazsa başka bir güvenilir yetişkine başvurulur!</strong></p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-teal" onclick="checkHelp()">✓ Haritayı Kontrol Et</button>
+        <button class="btn btn-outline" onclick="resetHelp()">Tümünü Geri Al</button>
+      </div>
+    </div>
+
+    <div class="help-board">
+      <div class="help-col c-school" ondragover="hOver(event)" ondragleave="hLeave(event)" ondrop="hDrop(event,'school')">
+        <h3>🏫 Okulda</h3>
+        <div id="h-school" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <div class="help-col c-out" ondragover="hOver(event)" ondragleave="hLeave(event)" ondrop="hDrop(event,'out')">
+        <h3>🏠 Okul Dışında</h3>
+        <div id="h-out" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <div class="help-col c-expert" ondragover="hOver(event)" ondragleave="hLeave(event)" ondrop="hDrop(event,'expert')">
+        <h3>📞 Uzman Kurumlar</h3>
+        <div id="h-expert" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <aside class="panel-card" style="padding:14px;">
+        <h3 style="font-size:14px;color:var(--navy);margin-bottom:10px;">🗂️ Yardım Kartları</h3>
+        <div id="h-deck" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </aside>
+    </div>
+
+    <!-- Online Safe Private Contact Box + Golden Principles -->
+    <div class="teacher-contact">
+      <div>
+        <h3 style="font-size:15px;color:var(--navy);margin-bottom:6px;">🌟 Kapanışın 4 Altın İlkesi</h3>
+        <p style="font-size:13px;line-height:1.6;color:var(--ink);">
+          • <strong>Yardım istemek ispiyonculuk değildir.</strong><br>
+          • <strong>Zorbalığın sorumluluğu maruz kalan kişiye ait değildir.</strong><br>
+          • <strong>Herkes güvende olma hakkına sahiptir.</strong><br>
+          • <strong>Zorbalığı durdurmak yetişkinlerin de sorumluluğudur.</strong>
+        </p>
+      </div>
+      <div>
+        <h3 style="font-size:14px;color:var(--teal);margin-bottom:6px;">📩 Bireysel Görüşme &amp; Okul İletişim Alanı (Düzenlenebilir)</h3>
+        <div class="editable-box" contenteditable="true">
+          Ders sonrası bireysel konuşmak istersen özel mesajla veya e-posta ile ulaşabilirsin:
+          • Sınıf Öğretmeni / Rehberlik: [Buraya yazın]
+          • Vertrauenslehrkraft / Schulsozialarbeit: [Buraya yazın]
+          • Acil / Anonim: 116 111 • juuport.de • Polis 110 • Sağlık 112
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function switchView(v) {
+      document.getElementById("view-moves").classList.toggle("active", v === "moves");
+      document.getElementById("view-help").classList.toggle("active", v === "help");
+      document.getElementById("tabMoves").classList.toggle("active", v === "moves");
+      document.getElementById("tabHelp").classList.toggle("active", v === "help");
+    }
+
+    /* ================= VIEW 1: HAMLENİ SEÇ ================= */
+    const GERMAN = [
+      { id: "g1", de: "„Stopp, das möchte ich nicht.“", tr: "Dur, bunu istemiyorum." },
+      { id: "g2", de: "„Das ist nicht lustig.“", tr: "Bu komik değil." },
+      { id: "g3", de: "„Fass mich nicht an.“", tr: "Bana dokunma." },
+      { id: "g4", de: "„Ich brauche Hilfe.“", tr: "Yardıma ihtiyacım var." },
+      { id: "g5", de: "„Das passiert nicht zum ersten Mal.“", tr: "Bu ilk kez olmuyor." }
+    ];
+
+    const SCENARIOS = [
+      {
+        role: "Senin Başına Geliyor",
+        text: "Bir grup her teneffüs seninle alay ediyor.",
+        germanIds: ["g1", "g2", "g5"],
+        summary: "Güvenliyse kısa ve net bir sınır koy, güvenli bir alana uzaklaş, tarih/tanıkları kaydet ve güvenilir bir yetişkine anlat."
+      },
+      {
+        role: "Siber Zorbalık • Tanıksın",
+        text: "WhatsApp grubunda bir arkadaşının küçük düşürücü fotoğrafları paylaşılıyor.",
+        germanIds: ["g2", "g4"],
+        summary: "Fotoğrafı kesinlikle yayma! Kanıtı güvenle sakla, paylaşımı bildir ve engelle, arkadaşının yanında ol ve bir yetişkine (veya JUUUPORT'a) haber ver."
+      },
+      {
+        role: "Acil Risk • Tanıksın",
+        text: "Bir arkadaşının okul çıkışında tehdit edildiğini görüyorsun.",
+        germanIds: ["g4"],
+        summary: "Tehlikeli olaya fiziksel olarak müdahale etmek zorunda değilsin! Önce güvenlik: hemen bir yetişkine haber ver (acil tehlikede 110 Polis) ve güvenli olduğunda arkadaşının yanında dur."
+      },
+      {
+        role: "Güven & Sır İkilemi",
+        text: "Bir arkadaşın zorbalığa uğradığını anlatıyor ama kimseye söylememeni istiyor.",
+        germanIds: ["g4", "g5"],
+        summary: "Arkadaşını dinle ve yanında ol; ama süren bir zorbalığı tek başına taşımak zorunda değilsin. 'Senin güvende olman benim için önemli, birlikte güvendiğin bir yetişkine gidelim' diyerek destek ol."
+      }
+    ];
+
+    const MOVES = [
+      { num: "01", id: "dur", label: "Güvenliyse dur de", safe: true },
+      { num: "02", id: "uzaklas", label: "Güvenli bir yere uzaklaş", safe: true },
+      { num: "03", id: "yardim", label: "Yardım iste", safe: true },
+      { num: "04", id: "kanit", label: "Kanıtları güvenle sakla", safe: true },
+      { num: "05", id: "karsilik", label: "Karşılık ver", safe: false, why: "Fiziksel veya sert karşılık vermek olayı tırmandırabilir ve seni güvensiz bir duruma sokabilir." },
+      { num: "06", id: "gormezden", label: "Görmezden gel", safe: false, why: "Sürekli devam eden zorbalıkta yalnızca görmezden gelmek genellikle sorunu çözmez ve yalnız hissettirir." },
+      { num: "07", id: "yaninda", label: "Arkadaşının yanında ol", safe: true },
+      { num: "08", id: "gulerek", label: "Gülerek geçiştir", safe: false, why: "Gülerek geçiştirmek karşı tarafa bunun şaka olarak kabul edildiği mesajını verebilir." },
+      { num: "09", id: "yetiskin", label: "Bir yetişkine bildir", safe: true },
+      { num: "10", id: "engelle", label: "Paylaşımı bildir ve engelle", safe: true }
+    ];
+
+    let activeScen = 0;
+    let plan = [];
+
+    function renderMovesView() {
+      document.getElementById("scenGrid").innerHTML = SCENARIOS.map((s, i) => `
+        <button class="scen-card ${i === activeScen ? 'active' : ''}" onclick="pickScen(${i})">
+          <span class="role-tag">${s.role}</span>
+          <p>${s.text}</p>
+        </button>
+      `).join("");
+
+      const slotTitles = ["1. İlk Hamlemiz", "2. İkinci Hamlemiz", "3. Üçüncü Hamlemiz"];
+      const slotCls = ["s1", "s2", "s3"];
+      document.getElementById("slotsGrid").innerHTML = [0, 1, 2].map(i => {
+        const m = plan[i] ? MOVES.find(x => x.id === plan[i]) : null;
+        return `
+          <div class="move-slot ${slotCls[i]} ${m ? 'filled' : ''}">
+            <div class="slot-title">${slotTitles[i]}</div>
+            ${m
+              ? `<div class="slot-content">#${m.num} ${m.label}</div><button class="btn btn-outline" style="padding:4px 8px;font-size:11px;width:fit-content;" onclick="removePlan(${i})">Kaldır</button>`
+              : `<div class="slot-placeholder">Aşağıdan bir hamle seçin</div>`}
+          </div>`;
+      }).join("");
+
+      document.getElementById("movesPool").innerHTML = MOVES.map(m => {
+        const used = plan.includes(m.id);
+        return `
+          <button class="move-chip ${used ? 'used' : ''}" onclick="togglePlan('${m.id}')">
+            <span>${m.label}</span>
+            <span class="num-pill">#${m.num}</span>
+          </button>`;
+      }).join("");
+
+      document.getElementById("evalBtn").disabled = plan.length !== 3;
+
+      const s = SCENARIOS[activeScen];
+      document.getElementById("germanList").innerHTML = GERMAN.map(g => `
+        <div class="de-item ${s.germanIds.includes(g.id) ? 'highlight' : ''}">
+          <span class="de-main">${g.de}</span>
+          <span class="de-tr">${g.tr}</span>
+        </div>
+      `).join("");
+    }
+
+    function pickScen(i) {
+      activeScen = i;
+      plan = [];
+      document.getElementById("planFb").className = "fb-box";
+      renderMovesView();
+    }
+
+    function togglePlan(id) {
+      document.getElementById("planFb").className = "fb-box";
+      const idx = plan.indexOf(id);
+      if (idx > -1) plan.splice(idx, 1);
+      else if (plan.length < 3) plan.push(id);
+      renderMovesView();
+    }
+
+    function removePlan(slotIdx) {
+      plan.splice(slotIdx, 1);
+      document.getElementById("planFb").className = "fb-box";
+      renderMovesView();
+    }
+
+    function clearPlan() {
+      plan = [];
+      document.getElementById("planFb").className = "fb-box";
+      renderMovesView();
+    }
+
+    function evalPlan() {
+      const fb = document.getElementById("planFb");
+      const risky = plan.map(id => MOVES.find(m => m.id === id)).filter(m => !m.safe);
+      const s = SCENARIOS[activeScen];
+      if (risky.length === 0) {
+        fb.className = "fb-box show ok";
+        fb.innerHTML = `<strong>✓ Güvenli ve güçlü bir plan!</strong> Seçtiğiniz 3 hamlenin tamamı güvenliği önceliklendiriyor. Unutmayın, tek bir doğru sıra yoktur.<br><br><strong>Bu senaryo için özet:</strong> ${s.summary}`;
+      } else {
+        fb.className = "fb-box show warn";
+        fb.innerHTML = `<strong>⚠️ Planınızda riskli veya tek başına yetersiz hamle var:</strong>
+          <ul style="margin:6px 0 8px 18px;">${risky.map(r => `<li><strong>${r.label}:</strong> ${r.why}</li>`).join("")}</ul>
+          Bu hamleyi kaldırıp daha güvenli bir seçenekle planınızı güncelleyin!`;
+      }
+    }
+
+    /* ================= VIEW 2: YARDIM HARİTASI ================= */
+    const HELP_CARDS = [
+      { id: "h1", text: "Sınıf öğretmeni (Klassenleitung)", ans: "school" },
+      { id: "h2", text: "Vertrauenslehrkraft", ans: "school" },
+      { id: "h3", text: "Schulsozialarbeit", ans: "school" },
+      { id: "h4", text: "Okul yönetimi (Schulleitung)", ans: "school" },
+      { id: "h5", text: "Anne / baba", ans: "out" },
+      { id: "h6", text: "Güvenilen bir yetişkin", ans: "out" },
+      { id: "h7", text: "SIBUZ & Schulaufsicht", ans: "expert" },
+      { id: "h8", text: "116 111 – Nummer gegen Kummer", ans: "expert" },
+      { id: "h9", text: "JUUUPORT (juuport.de) – Siber destek", ans: "expert" },
+      { id: "h10", text: "110 Polis / 112 Acil Sağlık", ans: "expert" }
+    ];
+
+    let hLoc = {};
+    let hChecked = false;
+    let hDragId = null;
+
+    function resetHelp() {
+      hLoc = {};
+      HELP_CARDS.forEach(c => hLoc[c.id] = "deck");
+      hChecked = false;
+      renderHelp();
+    }
+
+    function renderHelp() {
+      ["school", "out", "expert", "deck"].forEach(k => document.getElementById(`h-${k}`).innerHTML = "");
+      HELP_CARDS.forEach(c => {
+        const loc = hLoc[c.id];
+        const el = document.createElement("div");
+        el.className = "help-card";
+        if (hChecked && loc !== "deck") el.classList.add(loc === c.ans ? "ok" : "bad");
+        el.draggable = true;
+        el.ondragstart = (e) => { hDragId = c.id; e.dataTransfer.setData("text/plain", c.id); };
+        el.innerHTML = `
+          <div>${c.text} ${hChecked && loc !== "deck" ? (loc === c.ans ? "✓" : "✕") : ""}</div>
+          <div class="qa-row">
+            ${loc !== "school" ? `<button class="qa" onclick="moveHelp('${c.id}','school')">Okulda</button>` : ""}
+            ${loc !== "out" ? `<button class="qa" onclick="moveHelp('${c.id}','out')">Okul Dışı</button>` : ""}
+            ${loc !== "expert" ? `<button class="qa" onclick="moveHelp('${c.id}','expert')">Uzman</button>` : ""}
+            ${loc !== "deck" ? `<button class="qa" style="flex:0 0 28px;" onclick="moveHelp('${c.id}','deck')">↩</button>` : ""}
+          </div>
+        `;
+        document.getElementById(`h-${loc}`).appendChild(el);
+      });
+    }
+
+    function moveHelp(id, dest) { hLoc[id] = dest; hChecked = false; renderHelp(); }
+    function hOver(e) { e.preventDefault(); e.currentTarget.classList.add("over"); }
+    function hLeave(e) { e.currentTarget.classList.remove("over"); }
+    function hDrop(e, dest) {
+      e.preventDefault();
+      e.currentTarget.classList.remove("over");
+      const id = e.dataTransfer.getData("text/plain") || hDragId;
+      if (id && hLoc[id] !== undefined) moveHelp(id, dest);
+    }
+    function checkHelp() { hChecked = true; renderHelp(); }
+
+    // Init
+    renderMovesView();
+    resetHelp();
+  </script>
+</body>
+</html>

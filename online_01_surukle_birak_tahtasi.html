@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Ders Tahtası — Şaka mı, Anlaşmazlık mı, Zorbalık mı? (12–16 Yaş)</title>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #526071;
+      --border: #dde5ef;
+
+      /* Column Palettes (Refined from reference image) */
+      --joke-bg: #eef7f2;
+      --joke-border: #8bc7a8;
+      --joke-accent: #16794f;
+      --joke-pill: #d6efe2;
+
+      --conf-bg: #fef8ea;
+      --conf-border: #e9c46a;
+      --conf-accent: #9c6508;
+      --conf-pill: #fae8be;
+
+      --bull-bg: #fdf0f1;
+      --bull-border: #e5989b;
+      --bull-accent: #b4232c;
+      --bull-pill: #f9d8da;
+
+      --brand: #1d3557;
+      --brand-light: #e8eef7;
+      --teal: #0f766e;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --shadow-card: 0 3px 10px rgba(15, 23, 42, 0.06);
+      --shadow-lift: 0 12px 26px rgba(15, 23, 42, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== TOP STUDIO BAR ===== */
+    .topbar {
+      background: #0f1f38;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 18px rgba(15, 31, 56, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .title-stack h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .title-stack p {
+      font-size: 12.5px;
+      color: #b7c8de;
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: #fff;
+      color: #0f1f38;
+    }
+
+    .timer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-chip.warn { background: #d97706; color: #fff; border-color: transparent; }
+    .timer-chip.done { background: #dc2626; color: #fff; border-color: transparent; }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.16s ease, opacity 0.16s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.13); color: #fff; }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-teal { background: #14b8a6; color: #052e2b; }
+    .btn-teal:hover { background: #2dd4bf; }
+    .btn-amber { background: #f59e0b; color: #1f1402; }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+
+    /* ===== INSTRUCTION BANNER ===== */
+    .prompt-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prompt-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brand);
+    }
+
+    .prompt-pill {
+      background: var(--brand-light);
+      color: var(--brand);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .progress-mini {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-mini > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #14b8a6, #0d9488);
+      transition: width 0.25s ease;
+    }
+
+    /* ===== WORKSPACE BOARD ===== */
+    .board {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(230px, 1fr)) minmax(300px, 360px);
+      gap: 16px;
+      padding: 18px 24px 24px;
+      align-items: stretch;
+    }
+
+    .column {
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 560px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .column.col-joke { background: var(--joke-bg); border-color: var(--joke-border); }
+    .column.col-conf { background: var(--conf-bg); border-color: var(--conf-border); }
+    .column.col-bull { background: var(--bull-bg); border-color: var(--bull-border); }
+
+    .column.drag-over {
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .col-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .col-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .col-joke .col-title { color: var(--joke-accent); }
+    .col-conf .col-title { color: var(--conf-accent); }
+    .col-bull .col-title { color: var(--bull-accent); }
+
+    .col-count {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .col-joke .col-count { background: var(--joke-pill); color: var(--joke-accent); }
+    .col-conf .col-count { background: var(--conf-pill); color: var(--conf-accent); }
+    .col-bull .col-count { background: var(--bull-pill); color: var(--bull-accent); }
+
+    .col-hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      background: rgba(255, 255, 255, 0.65);
+      padding: 8px 10px;
+      border-radius: 9px;
+    }
+
+    .drop-zone {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 180px;
+    }
+
+    .empty-placeholder {
+      border: 2px dashed rgba(15, 23, 42, 0.16);
+      border-radius: 12px;
+      padding: 22px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 6px;
+      pointer-events: none;
+    }
+
+    /* ===== RIGHT DECK (OLAY KARTLARI) ===== */
+    .deck {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: calc(100vh - 155px);
+    }
+
+    .deck-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--bg);
+    }
+
+    .deck-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--brand);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .deck-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    /* ===== EVENT CARD ===== */
+    .event-card {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      box-shadow: var(--shadow-card);
+      cursor: grab;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .event-card:hover {
+      border-color: #64748b;
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-2px);
+    }
+
+    .event-card.dragging {
+      opacity: 0.55;
+      cursor: grabbing;
+      transform: scale(0.98);
+    }
+
+    .event-card.state-correct {
+      border-color: #16a34a;
+      border-width: 2px;
+      background: #f0fdf4;
+    }
+
+    .event-card.state-wrong {
+      border-color: #dc2626;
+      border-width: 2px;
+      background: #fef2f2;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f1f38;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .drag-dots {
+      font-size: 13px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+    }
+
+    .card-body {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Quick Move Bar (Essential for Online Class / Screen Share) */
+    .quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .qa-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 5px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .qa-btn.to-joke:hover { background: var(--joke-pill); color: var(--joke-accent); border-color: var(--joke-border); }
+    .qa-btn.to-conf:hover { background: var(--conf-pill); color: var(--conf-accent); border-color: var(--conf-border); }
+    .qa-btn.to-bull:hover { background: var(--bull-pill); color: var(--bull-accent); border-color: var(--bull-border); }
+    .qa-btn.to-deck { flex: 0 0 auto; padding: 4px 8px; }
+    .qa-btn.to-deck:hover { background: #e2e8f0; color: var(--ink); }
+
+    .card-reason {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+      background: rgba(255, 255, 255, 0.85);
+      border-left: 3px solid var(--brand);
+      color: #334155;
+    }
+
+    .card-reason.show { display: block; }
+
+    /* ===== DISCUSSION & REFLECTION MODAL / DRAWER ===== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+      backdrop-filter: blur(2px);
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 620px;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal h2 { font-size: 20px; color: var(--brand); margin-bottom: 10px; }
+    .modal p { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+
+    .discuss-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .discuss-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pedagogy-note {
+      background: #fef8ea;
+      border: 1px solid #f0d48f;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #6b4506;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    /* Turn Spotlight Toast */
+    .spotlight-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f1f38;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(15, 31, 56, 0.35);
+      display: none;
+      align-items: center;
+      gap: 14px;
+      z-index: 50;
+      max-width: 92vw;
+      font-size: 13.5px;
+    }
+
+    .spotlight-bar.show { display: flex; }
+
+    @media (max-width: 1120px) {
+      .board { grid-template-columns: repeat(2, 1fr); }
+      .deck { max-height: none; }
+    }
+
+    @media (max-width: 680px) {
+      .board { grid-template-columns: 1fr; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand-group">
+      <a href="./index.html" class="btn btn-ghost" style="text-decoration:none;">← Ana Sayfa</a>
+      <div class="logo-badge">01</div>
+      <div class="title-stack">
+        <h1>Şaka mı, Anlaşmazlık mı, Zorbalık mı?</h1>
+        <p>Online Ders Etkileşimli Karar Tahtası • 12–16 Yaş</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg-control" title="Kart seti seçin">
+        <button class="seg-btn active" id="setImgBtn" onclick="switchDeck('image')">Görseldeki 9 Kart</button>
+        <button class="seg-btn" id="setPdfBtn" onclick="switchDeck('pdf')">Rehberdeki 9 Kart</button>
+      </div>
+
+      <div class="timer-chip" id="timerChip">
+        <span>⏱</span>
+        <span id="timerText">05:00</span>
+        <button class="btn btn-ghost btn-sm" id="timerBtn" onclick="toggleTimer()">Başlat</button>
+        <button class="btn btn-ghost btn-sm" onclick="resetTimer()">↺</button>
+      </div>
+
+      <button class="btn btn-teal" onclick="checkAnswers()">✓ Cevapları Kontrol Et</button>
+      <button class="btn btn-amber" onclick="openDiscuss()">💬 Tartışma Soruları</button>
+      <button class="btn btn-ghost" onclick="resetBoard()">Tümünü Geri Al</button>
+    </div>
+  </header>
+
+  <!-- Instruction Bar -->
+  <div class="prompt-bar">
+    <div class="prompt-text">
+      <span class="prompt-pill">Canlı Ders Yönergesi</span>
+      <span>Söz sırası gelen öğrenci bir kart numarası seçsin; kartı sürükleyerek (veya tek tıkla) ilgili sütuna taşıyıp kararının nedenini açıklasın.</span>
+    </div>
+    <div class="status-strip">
+      <span id="placedCounter">Yerleştirilen: 0 / 9</span>
+      <div class="progress-mini"><div id="progressBar"></div></div>
+    </div>
+  </div>
+
+  <!-- Main Board -->
+  <main class="board">
+    <!-- ŞAKA -->
+    <section class="column col-joke" data-col="joke" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event, 'joke')">
+      <div class="col-header">
+        <div class="col-title-wrap">
+          <span style="font-size:18px;">😊</span>
+          <h2 class="col-title">Şaka</h2>
+        </div>
+        <span class="col-count" id="count-joke">0</span>
+      </div>
+      <div class="col-hint">Karşılıklı rıza vardır; iki taraf da eğlenir ve biri rahatsız olunca hemen durulur.</div>
+      <div class="drop-zone" id="zone-joke"></div>
+    </section>
+
+    <!-- ANLAŞMAZLIK -->
+    <section class="column col-conf" data-col="conf" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event, 'conf')">
+      <div class="col-header">
+        <div class="col-title-wrap">
+          <span style="font-size:18px;">⚖️</span>
+          <h2 class="col-title">Anlaşmazlık</h2>
+        </div>
+        <span class="col-count" id="count-conf">0</span>
+      </div>
+      <div class="col-hint">Eşit güçteki kişiler arasında kural, eşya veya fikir konusunda yaşanan normal çatışmadır.</div>
+      <div class="drop-zone" id="zone-conf"></div>
+    </section>
+
+    <!-- ZORBALIK -->
+    <section class="column col-bull" data-col="bull" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event, 'bull')">
+      <div class="col-header">
+        <div class="col-title-wrap">
+          <span style="font-size:18px;">🚫</span>
+          <h2 class="col-title">Zorbalık</h2>
+        </div>
+        <span class="col-count" id="count-bull">0</span>
+      </div>
+      <div class="col-hint">Güç dengesizliği olan ilişkide tekrarlanan (veya tekrarlanma olasılığı olan), kasıtlı zarar verici davranış.</div>
+      <div class="drop-zone" id="zone-bull"></div>
+    </section>
+
+    <!-- OLAY KARTLARI HAVUZU -->
+    <aside class="deck" data-col="deck" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event, 'deck')">
+      <div class="deck-header">
+        <h2 class="deck-title">🗂️ Olay Kartları</h2>
+        <span style="font-size:12px;font-weight:700;color:var(--muted);" id="count-deck">9 kart bekliyor</span>
+      </div>
+      <div class="deck-list" id="zone-deck"></div>
+    </aside>
+  </main>
+
+  <!-- Spotlight Prompt when a card is placed -->
+  <div class="spotlight-bar" id="spotlightBar">
+    <span id="spotlightText"></span>
+    <button class="btn btn-ghost btn-sm" onclick="hideSpotlight()">Tamam</button>
+  </div>
+
+  <!-- Discussion Modal -->
+  <div class="drawer-backdrop" id="discussModal" onclick="if(event.target===this) closeDiscuss()">
+    <div class="modal">
+      <h2>💬 Değerlendirme &amp; Tartışma Soruları (2 dk)</h2>
+      <p>Kartlar yerleştirildikten sonra öğrencilerle gerekçeler üzerine kısa ve yargısız bir paylaşım yapın:</p>
+      <div class="discuss-list">
+        <div class="discuss-item">1. Bir şakanın sınırı nerede biter?</div>
+        <div class="discuss-item">2. Herkesin gülmesi bir davranışı eğlenceli yapar mı?</div>
+        <div class="discuss-item">3. Bir kişi rahatsız olduğunu söylediğinde ne değişir?</div>
+      </div>
+      <div class="pedagogy-note">
+        <strong>🛡️ Rehberlik Pedagojisi Notu (12–16 Yaş):</strong><br>
+        • Kartların dağılımını önceden açıklamayın; öğrencilerin gerekçe üretmesine fırsat tanıyın.<br>
+        • <strong>Tek seferlik zarar verici davranışlar da ciddiye alınır!</strong><br>
+        • Kişisel deneyim paylaşımı zorunlu değildir; isteyen öğrenciler ders sonrası bireysel görüşebilir.
+      </div>
+      <div style="text-align:right;">
+        <button class="btn btn-teal" onclick="closeDiscuss()">Tahtaya Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DECKS = {
+      image: [
+        { id: "01", text: "İki arkadaş birbirine komik lakaplar takıyor. İkisi de bundan hoşlanıyor.", ans: "joke", why: "Karşılıklı rıza ve memnuniyet var. Biri rahatsız olursa durulması gerekir." },
+        { id: "02", text: "İki öğrenci hangi oyunu oynayacakları konusunda tartışıyor.", ans: "conf", why: "Eşit güçteki iki öğrenci arasında normal bir tercih/fikir ayrılığıdır." },
+        { id: "03", text: "Bir grup, bir öğrenciye her gün aşağılayıcı bir lakap takıyor. Öğrenci durmalarını istiyor ama devam ediyorlar.", ans: "bull", why: "Tekrarlanıyor (her gün), güç dengesizliği var (grup vs. tek kişi) ve sınır konmasına rağmen sürüyor." },
+        { id: "04", text: "İki arkadaş aynı kitabı almak istiyor. Bir süre tartışıp sırayla almaya karar veriyorlar.", ans: "conf", why: "Paylaşım konusunda yaşanan ve uzlaşmayla çözülen olağan bir anlaşmazlıktır." },
+        { id: "05", text: "Bir öğrenci sürekli sınıf grubundan dışlanıyor. Grup, başkalarının da onunla konuşmasını engelliyor.", ans: "bull", why: "Sürekli sosyal dışlama, grup gücüyle izole etme ve kasıtlı zarar verme amacı taşır." },
+        { id: "06", text: "İki arkadaş birbirlerine komik bir video gönderiyor. İkisi de gülüyor.", ans: "joke", why: "Karşılıklı eğlence ve rıza vardır; kimse küçük düşürülmüyor." },
+        { id: "07", text: "Bir grup öğrenci, bir arkadaşının fotoğrafını tekrar tekrar alay etmek için paylaşıyor.", ans: "bull", why: "Tekrarlanan siber zorbalık, güç dengesizliği ve küçük düşürme/zarar verme amacı vardır." },
+        { id: "08", text: "İki öğrenci grup çalışmasında farklı fikirleri savunuyor. İkisi de kendi fikrinin seçilmesini istiyor.", ans: "conf", why: "Grup çalışmasında farklı görüşlerin savunulması doğal bir fikir ayrılığıdır." },
+        { id: "09", text: "Bir öğrenci şaka yapıyor. Arkadaşı rahatsız olduğunu söyleyince özür diliyor ve duruyor.", ans: "joke", why: "Sınır ihlali fark edildiği anda özür dilenip durulmuş; tekrarlanma ve zarar verme amacı yok." }
+      ],
+      pdf: [
+        { id: "01", text: "İki arkadaş birbirine takılıyor; ikisi de eğleniyor.", ans: "joke", why: "Karşılıklı rıza ve eğlence vardır." },
+        { id: "02", text: "İki öğrenci maçta kural konusunda tartışıyor.", ans: "conf", why: "Oyun kuralları üzerine eşit güçte yaşanan olağan bir tartışmadır." },
+        { id: "03", text: "Bir grup, bir öğrencinin aksanıyla her gün alay ediyor.", ans: "bull", why: "Tekrarlanan (her gün), güç dengesizliği içeren sözel ve ayrımcı zorbalıktır." },
+        { id: "04", text: "İki arkadaş komik bir anı anlatıp birlikte gülüyor.", ans: "joke", why: "Birlikte paylaşım ve karşılıklı neşe vardır." },
+        { id: "05", text: "İki öğrenci aynı kalemi kullanmak istiyor ve tartışıyor.", ans: "conf", why: "Eşya paylaşımı üzerine anlık bir anlaşmazlıktır." },
+        { id: "06", text: "Bir grup, bir öğrenciyi sürekli sohbet grubundan çıkarıyor.", ans: "bull", why: "Sürekli dijital/sosyal dışlama ve güç dengesizliği içerir." },
+        { id: "07", text: "Arkadaşlar karşılıklı rızayla komik lakaplar kullanıyor.", ans: "joke", why: "Karşılıklı rıza vardır; biri istemediğinde hemen bırakılır." },
+        { id: "08", text: "İki arkadaş hangi oyunu oynayacaklarına karar veremiyor.", ans: "conf", why: "Normal bir karar/fikir ayrılığıdır." },
+        { id: "09", text: "Bir öğrenci, kendini savunamayan arkadaşını her gün itiyor.", ans: "bull", why: "Tekrarlanan, güç dengesizliği içeren fiziksel zorbalıktır." }
+      ]
+    };
+
+    const COL_LABELS = { joke: "Şaka", conf: "Anlaşmazlık", bull: "Zorbalık", deck: "Olay Kartları" };
+
+    let currentDeckKey = "image";
+    let locations = {}; // cardId -> 'deck' | 'joke' | 'conf' | 'bull'
+    let checkedMode = false;
+    let draggedId = null;
+
+    // Timer
+    let seconds = 300;
+    let timerInt = null;
+
+    function initLocations() {
+      locations = {};
+      DECKS[currentDeckKey].forEach(c => locations[c.id] = "deck");
+      checkedMode = false;
+      renderBoard();
+    }
+
+    function switchDeck(key) {
+      currentDeckKey = key;
+      document.getElementById("setImgBtn").classList.toggle("active", key === "image");
+      document.getElementById("setPdfBtn").classList.toggle("active", key === "pdf");
+      hideSpotlight();
+      initLocations();
+    }
+
+    function renderBoard() {
+      const zones = {
+        joke: document.getElementById("zone-joke"),
+        conf: document.getElementById("zone-conf"),
+        bull: document.getElementById("zone-bull"),
+        deck: document.getElementById("zone-deck")
+      };
+
+      Object.values(zones).forEach(z => z.innerHTML = "");
+
+      const counts = { joke: 0, conf: 0, bull: 0, deck: 0 };
+
+      DECKS[currentDeckKey].forEach(card => {
+        const loc = locations[card.id];
+        counts[loc]++;
+        zones[loc].appendChild(createCardEl(card, loc));
+      });
+
+      ["joke", "conf", "bull"].forEach(col => {
+        document.getElementById(`count-${col}`).textContent = counts[col];
+        if (counts[col] === 0) {
+          zones[col].innerHTML = `<div class="empty-placeholder">Kartı buraya sürükleyin veya kart üzerindeki <strong>${COL_LABELS[col]}</strong> butonuna tıklayın</div>`;
+        }
+      });
+
+      document.getElementById("count-deck").textContent = counts.deck === 0 ? "Tüm kartlar yerleştirildi!" : `${counts.deck} kart bekliyor`;
+      const placed = 9 - counts.deck;
+      document.getElementById("placedCounter").textContent = `Yerleştirilen: ${placed} / 9`;
+      document.getElementById("progressBar").style.width = `${(placed / 9) * 100}%`;
+    }
+
+    function createCardEl(card, loc) {
+      const el = document.createElement("div");
+      el.className = "event-card";
+      el.draggable = true;
+      el.dataset.id = card.id;
+
+      if (checkedMode && loc !== "deck") {
+        el.classList.add(loc === card.ans ? "state-correct" : "state-wrong");
+      }
+
+      el.addEventListener("dragstart", (e) => {
+        draggedId = card.id;
+        el.classList.add("dragging");
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", card.id);
+      });
+
+      el.addEventListener("dragend", () => {
+        el.classList.remove("dragging");
+        draggedId = null;
+      });
+
+      const statusBadge = checkedMode && loc !== "deck"
+        ? (loc === card.ans
+            ? `<span style="font-size:11px;font-weight:800;color:#15803d;">✓ Doğru</span>`
+            : `<span style="font-size:11px;font-weight:800;color:#b91c1c;">→ ${COL_LABELS[card.ans]}</span>`)
+        : `<span class="drag-dots" title="Sürükle">⋮⋮</span>`;
+
+      el.innerHTML = `
+        <div class="card-top">
+          <span class="card-num">#${card.id}</span>
+          ${statusBadge}
+        </div>
+        <div class="card-body">${card.text}</div>
+        <div class="card-reason ${checkedMode && loc !== 'deck' ? 'show' : ''}">${card.why}</div>
+        <div class="quick-actions">
+          ${loc !== 'joke' ? `<button class="qa-btn to-joke" onclick="moveCard('${card.id}','joke')">Şaka</button>` : ''}
+          ${loc !== 'conf' ? `<button class="qa-btn to-conf" onclick="moveCard('${card.id}','conf')">Anlaşmazlık</button>` : ''}
+          ${loc !== 'bull' ? `<button class="qa-btn to-bull" onclick="moveCard('${card.id}','bull')">Zorbalık</button>` : ''}
+          ${loc !== 'deck' ? `<button class="qa-btn to-deck" title="Havuza geri gönder" onclick="moveCard('${card.id}','deck')">↩</button>` : ''}
+        </div>
+      `;
+      return el;
+    }
+
+    function moveCard(id, targetCol) {
+      locations[id] = targetCol;
+      checkedMode = false;
+      renderBoard();
+      if (targetCol !== "deck") {
+        showSpotlight(`#${id} numaralı kart <strong>${COL_LABELS[targetCol]}</strong> sütununa taşındı — Şimdi öğrenci kararının nedenini açıklayabilir!`);
+      }
+    }
+
+    function onDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add("drag-over");
+    }
+
+    function onDragLeave(e) {
+      e.currentTarget.classList.remove("drag-over");
+    }
+
+    function onDrop(e, targetCol) {
+      e.preventDefault();
+      e.currentTarget.classList.remove("drag-over");
+      const id = e.dataTransfer.getData("text/plain") || draggedId;
+      if (id && locations[id] !== undefined) {
+        moveCard(id, targetCol);
+      }
+    }
+
+    function checkAnswers() {
+      const placed = Object.values(locations).filter(v => v !== "deck").length;
+      if (placed === 0) {
+        showSpotlight("Önce en az bir kartı sütunlara yerleştirin.");
+        return;
+      }
+      checkedMode = true;
+      renderBoard();
+      let correct = 0;
+      DECKS[currentDeckKey].forEach(c => {
+        if (locations[c.id] === c.ans) correct++;
+      });
+      showSpotlight(`Kontrol tamamlandı: Yerleştirilen ${placed} karttan <strong>${correct}</strong> tanesi doğru sütunda! Kartların altındaki gerekçeleri birlikte inceleyebilirsiniz.`);
+    }
+
+    function resetBoard() {
+      hideSpotlight();
+      initLocations();
+    }
+
+    function showSpotlight(html) {
+      const bar = document.getElementById("spotlightBar");
+      document.getElementById("spotlightText").innerHTML = html;
+      bar.classList.add("show");
+    }
+
+    function hideSpotlight() {
+      document.getElementById("spotlightBar").classList.remove("show");
+    }
+
+    function openDiscuss() { document.getElementById("discussModal").classList.add("open"); }
+    function closeDiscuss() { document.getElementById("discussModal").classList.remove("open"); }
+
+    // Timer controls
+    function updateTimerUI() {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      document.getElementById("timerText").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      const chip = document.getElementById("timerChip");
+      chip.classList.remove("warn", "done");
+      if (seconds === 0) chip.classList.add("done");
+      else if (seconds <= 60) chip.classList.add("warn");
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timerBtn");
+      if (timerInt) {
+        clearInterval(timerInt);
+        timerInt = null;
+        btn.textContent = "Başlat";
+      } else {
+        if (seconds === 0) seconds = 300;
+        btn.textContent = "Duraklat";
+        timerInt = setInterval(() => {
+          if (seconds > 0) { seconds--; updateTimerUI(); }
+          else { clearInterval(timerInt); timerInt = null; btn.textContent = "Başlat"; }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInt);
+      timerInt = null;
+      document.getElementById("timerBtn").textContent = "Başlat";
+      seconds = 300;
+      updateTimerUI();
+    }
+
+    // Init
+    initLocations();
+    updateTimerUI();
+  </script>
+</body>
+</html>

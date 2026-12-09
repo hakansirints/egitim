@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Ders Stüdyosu — Görünmeyen Buzdağı &amp; Zorbalık Dedektifi (12–16 Yaş)</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #526071;
+      --bg: #f2f6fb;
+      --surface: #ffffff;
+      --border: #dce4ee;
+      --navy: #0f2544;
+      --teal: #0d9488;
+      --teal-soft: #e6f7f5;
+      --amber: #d97706;
+      --amber-soft: #fef6e4;
+      --coral: #dc2626;
+      --coral-soft: #fef2f2;
+      --purple: #6d28d9;
+      --purple-soft: #f3e8ff;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 18px rgba(15, 37, 68, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .brand h1 { font-size: 17px; font-weight: 800; }
+    .brand p { font-size: 12.5px; color: #b9cde4; margin-top: 2px; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #d6e4f2;
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, opacity 0.16s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-teal { background: #14b8a6; color: #042f2e; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--navy); }
+
+    /* Safe Space Strip */
+    .safe-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .safe-strip strong { color: var(--navy); }
+
+    /* Views */
+    .view { display: none; padding: 20px 24px 32px; max-width: 1360px; width: 100%; margin: 0 auto; }
+    .view.active { display: block; animation: fadeIn 0.22s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= VIEW 1: ICEBERG STUDIO ================= */
+    .iceberg-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 360px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .ocean-canvas {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid #93c5fd;
+      box-shadow: 0 14px 36px rgba(15, 37, 68, 0.12);
+      position: relative;
+      background: #fff;
+    }
+
+    .sky-zone {
+      background: linear-gradient(180deg, #dff1ff 0%, #c2e5fe 100%);
+      padding: 20px 22px 24px;
+      min-height: 245px;
+      position: relative;
+      transition: box-shadow 0.18s ease;
+    }
+
+    .waterline {
+      height: 16px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #0284c7,
+        #0284c7 14px,
+        #38bdf8 14px,
+        #38bdf8 28px
+      );
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .waterline-label {
+      background: #0369a1;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .deep-zone {
+      background: linear-gradient(180deg, #164e7a 0%, #0d2e50 60%, #071b33 100%);
+      color: #fff;
+      padding: 24px 22px 26px;
+      min-height: 280px;
+      position: relative;
+      transition: box-shadow 0.18s ease;
+    }
+
+    .zone-drag-over {
+      box-shadow: inset 0 0 0 4px #2dd4bf !important;
+    }
+
+    .zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .zone-title {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .sky-zone .zone-title { color: #0c4a6e; }
+    .deep-zone .zone-title { color: #bae6fd; }
+
+    .zone-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .sky-zone .zone-badge { background: rgba(255, 255, 255, 0.8); color: #0c4a6e; }
+    .deep-zone .zone-badge { background: rgba(255, 255, 255, 0.14); color: #e0f2fe; }
+
+    .iceberg-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.24;
+      z-index: 1;
+    }
+
+    .chip-drop {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+      min-height: 140px;
+      align-content: flex-start;
+    }
+
+    .placed-chip {
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      cursor: grab;
+    }
+
+    .deep-zone .placed-chip {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: #7dd3fc;
+    }
+
+    .placed-chip.ok { border-color: #16a34a; background: #ecfdf5; color: #14532d; }
+    .placed-chip.bad { border-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+
+    .chip-x {
+      border: none;
+      background: #e2e8f0;
+      color: #334155;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .iceberg-deck {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .deck-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--bg);
+    }
+
+    .ice-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      cursor: grab;
+      transition: all 0.14s ease;
+    }
+
+    .ice-card:hover { border-color: var(--navy); background: #fff; transform: translateY(-1px); }
+
+    .ice-card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .num-tag {
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .mini-btns { display: flex; gap: 5px; margin-top: 8px; }
+    .mini-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 5px 7px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn.up:hover { background: #dff1ff; border-color: #38bdf8; color: #0c4a6e; }
+    .mini-btn.down:hover { background: #164e7a; border-color: #164e7a; color: #fff; }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .insight-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .insight-card h4 { font-size: 13.5px; color: var(--navy); margin-bottom: 6px; }
+    .insight-card.amber { background: var(--amber-soft); border-color: #f0d394; color: #5b3b06; }
+
+    /* ================= VIEW 2: DETECTIVE STUDIO ================= */
+    .detective-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .panel-card h2 { font-size: 19px; color: var(--navy); margin-bottom: 4px; }
+    .panel-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+    .case-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef4fb 100%);
+      border: 2px solid #c7d7ea;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .case-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .case-text {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .type-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .type-pill {
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .type-pill:hover { border-color: var(--navy); }
+    .type-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .fb-box {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .fb-box.show { display: block; }
+    .fb-box.ok { background: var(--teal-soft); border-left: 4px solid var(--teal); color: #0f4c45; }
+    .fb-box.warn { background: var(--amber-soft); border-left: 4px solid var(--amber); color: #5b3b06; }
+
+    /* Clue Radar Lock */
+    .clue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin: 14px 0;
+    }
+
+    .clue-btn {
+      padding: 12px 10px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+
+    .clue-btn:hover { border-color: var(--navy); background: #fff; }
+    .clue-btn.picked { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .clue-btn.good { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .clue-btn.bad { background: var(--coral-soft); color: var(--coral); border-color: var(--coral); }
+
+    @media (max-width: 980px) {
+      .iceberg-layout, .detective-grid, .insight-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <a href="./index.html" class="btn btn-ghost" style="text-decoration:none;">← Ana Sayfa</a>
+      <div class="brand-icon">🧊</div>
+      <div>
+        <h1>Görünmeyen Buzdağı &amp; Zorbalık Dedektifi</h1>
+        <p>Online Canlı Ders İnteraktif Stüdyosu • 12–16 Yaş</p>
+      </div>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" id="tabIce" onclick="switchView('ice')">🧊 1. Görünmeyen Buzdağı</button>
+      <button class="mode-btn" id="tabDet" onclick="switchView('det')">🔎 2. Zorbalık Dedektifi</button>
+    </div>
+  </header>
+
+  <div class="safe-strip">
+    <div><strong>Online Katılım İpucu:</strong> Öğrenciler chat'e kart numarası yazarak (ör. <em>"#02 Alt"</em> veya <em>"#04 Sözel + Ayrımcı"</em>) veya söz alıp ekran kontrolüyle katılabilir.</div>
+    <div>🛡️ <strong>Güvenli Alan:</strong> Kişisel deneyim paylaşımı zorunlu değildir.</div>
+  </div>
+
+  <!-- ==================== VIEW 1: GÖRÜNMEYEN BUZDAĞI ==================== -->
+  <section class="view active" id="view-ice">
+    <div class="iceberg-layout">
+      <div>
+        <div class="ocean-canvas">
+          <!-- SUYUN ÜSTÜ -->
+          <div class="sky-zone" id="zoneTop" ondragover="iceOver(event)" ondragleave="iceLeave(event)" ondrop="iceDrop(event, 'top')">
+            <svg class="iceberg-bg-svg" viewBox="0 0 600 220" preserveAspectRatio="none">
+              <polygon points="300,25 390,220 210,220" fill="#ffffff" />
+              <polygon points="300,25 390,220 315,220" fill="#bae6fd" />
+            </svg>
+            <div class="zone-header">
+              <span class="zone-title">▲ Suyun Üstü — Gözlenebilen Davranışlar</span>
+              <span class="zone-badge" id="cntTop">0 kart</span>
+            </div>
+            <div class="chip-drop" id="dropTop"></div>
+          </div>
+
+          <div class="waterline">
+            <span class="waterline-label">Su Yüzeyi • Dışarıdan Görünmeyenler Aşağıda</span>
+          </div>
+
+          <!-- SUYUN ALTI -->
+          <div class="deep-zone" id="zoneBot" ondragover="iceOver(event)" ondragleave="iceLeave(event)" ondrop="iceDrop(event, 'bot')">
+            <svg class="iceberg-bg-svg" viewBox="0 0 600 260" preserveAspectRatio="none">
+              <polygon points="210,0 390,0 455,110 370,245 230,245 145,110" fill="#38bdf8" />
+              <polygon points="315,0 390,0 455,110 370,245 305,245" fill="#0284c7" />
+            </svg>
+            <div class="zone-header">
+              <span class="zone-title">▼ Suyun Altı — İç Dünyada Yaşanabilecek Duygular</span>
+              <span class="zone-badge" id="cntBot">0 kart</span>
+            </div>
+            <div class="chip-drop" id="dropBot"></div>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <div class="insight-card amber">
+            <h4>⚠️ Kritik Pedagojik Hatırlatma</h4>
+            Baş veya karın ağrısı, eşyaların kaybolması ya da mesajlardan sonra huzursuzluk da belirti olabilir; ancak <strong>bu belirtiler tek başına zorbalığın kesin kanıtı değildir.</strong>
+          </div>
+          <div class="insight-card">
+            <h4>💬 Canlı Ders Tartışma Soruları</h4>
+            • Bir arkadaşımızın gülmesi rahatsız olmadığı anlamına gelir mi?<br>
+            • Zorbalığa uğrayan biri neden bunu anlatmak istemeyebilir?
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Deck -->
+      <aside class="iceberg-deck">
+        <div class="deck-head">
+          <div>
+            <strong style="color:var(--navy);font-size:15px;">Buzdağı Kartları</strong>
+            <div style="font-size:12px;color:var(--muted);" id="iceRemaining">10 kart bekliyor</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-teal" style="padding:6px 10px;font-size:12px;" onclick="checkIce()">Kontrol Et</button>
+            <button class="btn btn-outline" style="padding:6px 10px;font-size:12px;" onclick="resetIce()">↺</button>
+          </div>
+        </div>
+        <div id="iceDeckList"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: ZORBALIK DEDEKTİFİ ==================== -->
+  <section class="view" id="view-det">
+    <div class="detective-grid">
+      <!-- Left: A Zarfı Vaka Etiketleme -->
+      <div class="panel-card">
+        <h2>🗂️ A Zarfı: Vaka Türü Etiketleme</h2>
+        <p class="sub">Bir olay birden fazla zorbalık türüne girebilir! Öğrencilerle tartışıp uygun tüm etiketleri seçin (ör. Sözel + Ayrımcı).</p>
+
+        <div class="case-box">
+          <div class="case-meta">
+            <span id="caseCounter">Vaka 1 / 10</span>
+            <span>Birden fazla tür seçilebilir</span>
+          </div>
+          <div class="case-text" id="caseText"></div>
+
+          <div class="type-pills" id="typePills"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+            <button class="btn btn-teal" onclick="checkCase()">✓ Etiketleri Değerlendir</button>
+            <button class="btn btn-outline" onclick="prevCase()">← Önceki Vaka</button>
+            <button class="btn btn-outline" onclick="nextCase()">Sonraki Vaka →</button>
+          </div>
+        </div>
+
+        <div class="fb-box" id="caseFb"></div>
+
+        <div style="margin-top:14px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--muted);line-height:1.5;">
+          <strong style="color:var(--navy);">Tartışma Soruları:</strong> Olayların ortak özellikleri neler? Kişi neden kendisini savunmakta zorlanabilir? Hangi davranışlar dışarıdan kolay fark edilmez?
+        </div>
+      </div>
+
+      <!-- Right: B Zarfı 3 Temel İpucu Kilidi -->
+      <div class="panel-card">
+        <h2>🔐 B Zarfı: 3 Temel İpucu Kilidi</h2>
+        <p class="sub">Aşağıdaki 8 ipucu kartından zorbalığın <strong>3 temel özelliğini</strong> seçerek dedektif kilidini açın.</p>
+
+        <div class="clue-grid" id="clueGrid"></div>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-teal" id="clueCheckBtn" onclick="checkClues()" disabled>Kilidi Aç (0/3)</button>
+          <button class="btn btn-outline" onclick="resetClues()">Temizle</button>
+        </div>
+
+        <div class="fb-box" id="clueFb"></div>
+
+        <div style="margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--purple-soft);color:#4c1d95;font-size:12.5px;line-height:1.5;">
+          <strong>Tanım Özeti:</strong> Akran zorbalığı; <strong>güç dengesizliği</strong> bulunan bir ilişkide, <strong>tekrarlanan</strong> (veya tekrarlanma olasılığı olan), <strong>kasıtlı zarar verici</strong> davranışlardır.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function switchView(key) {
+      document.getElementById("view-ice").classList.toggle("active", key === "ice");
+      document.getElementById("view-det").classList.toggle("active", key === "det");
+      document.getElementById("tabIce").classList.toggle("active", key === "ice");
+      document.getElementById("tabDet").classList.toggle("active", key === "det");
+    }
+
+    /* ================= ICEBERG LOGIC ================= */
+    const ICE_CARDS = [
+      { id: "01", text: "Ağlama", ans: "top" },
+      { id: "02", text: "Korku", ans: "bot" },
+      { id: "03", text: "Utanma", ans: "bot" },
+      { id: "04", text: "Teneffüste yalnız kalma", ans: "top" },
+      { id: "05", text: "Okula gitmek istememe", ans: "top" },
+      { id: "06", text: "Çaresizlik", ans: "bot" },
+      { id: "07", text: "Güvensizlik", ans: "bot" },
+      { id: "08", text: "Etkinliklerden uzaklaşma", ans: "top" },
+      { id: "09", text: "Yalnızlık hissi", ans: "bot" },
+      { id: "10", text: "Eşyaların sık kaybolması", ans: "top" }
+    ];
+
+    let iceLoc = {};
+    let iceChecked = false;
+    let iceDragId = null;
+
+    function resetIce() {
+      iceLoc = {};
+      ICE_CARDS.forEach(c => iceLoc[c.id] = "deck");
+      iceChecked = false;
+      renderIce();
+    }
+
+    function renderIce() {
+      const dropTop = document.getElementById("dropTop");
+      const dropBot = document.getElementById("dropBot");
+      const deckList = document.getElementById("iceDeckList");
+      dropTop.innerHTML = "";
+      dropBot.innerHTML = "";
+      deckList.innerHTML = "";
+
+      let cTop = 0, cBot = 0, cDeck = 0;
+
+      ICE_CARDS.forEach(card => {
+        const loc = iceLoc[card.id];
+        if (loc === "deck") {
+          cDeck++;
+          const div = document.createElement("div");
+          div.className = "ice-card";
+          div.draggable = true;
+          div.ondragstart = (e) => { iceDragId = card.id; e.dataTransfer.setData("text/plain", card.id); };
+          div.innerHTML = `
+            <div class="ice-card-row">
+              <span style="font-size:13.5px;font-weight:700;color:var(--navy);">${card.text}</span>
+              <span class="num-tag">#${card.id}</span>
+            </div>
+            <div class="mini-btns">
+              <button class="mini-btn up" onclick="moveIce('${card.id}','top')">▲ Suyun Üstü</button>
+              <button class="mini-btn down" onclick="moveIce('${card.id}','bot')">▼ Suyun Altı</button>
+            </div>
+          `;
+          deckList.appendChild(div);
+        } else {
+          if (loc === "top") cTop++; else cBot++;
+          const chip = document.createElement("div");
+          chip.className = "placed-chip";
+          if (iceChecked) chip.classList.add(loc === card.ans ? "ok" : "bad");
+          chip.draggable = true;
+          chip.ondragstart = (e) => { iceDragId = card.id; e.dataTransfer.setData("text/plain", card.id); };
+          chip.innerHTML = `
+            <span class="num-tag">#${card.id}</span>
+            <span>${card.text}</span>
+            ${iceChecked ? (loc === card.ans ? "<span>✓</span>" : "<span>✕</span>") : ""}
+            <button class="chip-x" title="Geri al" onclick="moveIce('${card.id}','deck')">×</button>
+          `;
+          (loc === "top" ? dropTop : dropBot).appendChild(chip);
+        }
+      });
+
+      document.getElementById("cntTop").textContent = `${cTop} kart`;
+      document.getElementById("cntBot").textContent = `${cBot} kart`;
+      document.getElementById("iceRemaining").textContent = cDeck === 0 ? "Tüm kartlar buzdağına yerleşti!" : `${cDeck} kart bekliyor`;
+    }
+
+    function moveIce(id, dest) {
+      iceLoc[id] = dest;
+      iceChecked = false;
+      renderIce();
+    }
+
+    function iceOver(e) { e.preventDefault(); e.currentTarget.classList.add("zone-drag-over"); }
+    function iceLeave(e) { e.currentTarget.classList.remove("zone-drag-over"); }
+    function iceDrop(e, dest) {
+      e.preventDefault();
+      e.currentTarget.classList.remove("zone-drag-over");
+      const id = e.dataTransfer.getData("text/plain") || iceDragId;
+      if (id && iceLoc[id] !== undefined) moveIce(id, dest);
+    }
+
+    function checkIce() {
+      iceChecked = true;
+      renderIce();
+    }
+
+    /* ================= DETECTIVE LOGIC ================= */
+    const TYPES = ["Fiziksel", "Sözel", "Sosyal", "Siber", "Ayrımcı"];
+    const CASES = [
+      { id: "01", text: "Bir öğrencinin çantasını her teneffüs saklamak.", expected: ["Fiziksel"], note: "Eşyalara zarar verme veya saklama fiziksel zorbalıktır." },
+      { id: "02", text: "Bir arkadaşının aksanıyla sürekli alay etmek.", expected: ["Sözel", "Ayrımcı"], note: "Örtüşen tür! Alay etmek Sözel, dil/aksan nedeniyle hedef almak Ayrımcı zorbalıktır." },
+      { id: "03", text: "Diğer öğrencilerin bir kişiyle arkadaş olmasını engellemek.", expected: ["Sosyal"], note: "Kişiyi ilişkilerden izole etmek Sosyal zorbalıktır." },
+      { id: "04", text: "Bir öğrencinin küçük düşürücü fotoğrafını gruplarda tekrar tekrar paylaşmak.", expected: ["Siber"], also: ["Sosyal"], note: "Dijital ortamda izinsiz görüntü yayma Siber zorbalıktır (sosyal itibar zedeleme boyutuyla da örtüşebilir)." },
+      { id: "05", text: "Bir öğrenciyi sürekli koridorda itmek.", expected: ["Fiziksel"], note: "Bedene yönelik tekrarlanan itme/vurma Fiziksel zorbalıktır." },
+      { id: "06", text: "İstemediği bir lakapla sürekli seslenmek.", expected: ["Sözel"], note: "İstenmeyen lakap ve hakaret Sözel zorbalıktır." },
+      { id: "07", text: "Bir öğrenciyi kökeni nedeniyle sürekli dışlamak.", expected: ["Sosyal", "Ayrımcı"], note: "Örtüşen tür! Dışlama Sosyal, köken nedeniyle hedef alma Ayrımcı zorbalıktır." },
+      { id: "08", text: "Bir öğrenci hakkında sürekli asılsız söylentiler yaymak.", expected: ["Sosyal"], also: ["Sözel"], note: "Söylenti yayarak dışlama/itibar zedeleme Sosyal zorbalıktır." },
+      { id: "09", text: "Sahte hesapla bir öğrenciyi sürekli rahatsız etmek.", expected: ["Siber"], note: "Çevrim içi sahte hesapla sürekli rahatsız etme Siber zorbalıktır." },
+      { id: "10", text: "Bir öğrencinin eşyalarına sürekli zarar vermek.", expected: ["Fiziksel"], note: "Eşyalara kasıtlı zarar vermek Fiziksel zorbalıktır." }
+    ];
+
+    let caseIdx = 0;
+    let pickedTypes = new Set();
+
+    function renderCase() {
+      const c = CASES[caseIdx];
+      document.getElementById("caseCounter").textContent = `Vaka #${c.id} / ${CASES.length}`;
+      document.getElementById("caseText").textContent = `“${c.text}”`;
+      document.getElementById("caseFb").className = "fb-box";
+      document.getElementById("typePills").innerHTML = TYPES.map(t => `
+        <button class="type-pill ${pickedTypes.has(t) ? 'active' : ''}" onclick="toggleType('${t}')">${t}</button>
+      `).join("");
+    }
+
+    function toggleType(t) {
+      if (pickedTypes.has(t)) pickedTypes.delete(t);
+      else pickedTypes.add(t);
+      renderCase();
+    }
+
+    function checkCase() {
+      const c = CASES[caseIdx];
+      const fb = document.getElementById("caseFb");
+      if (pickedTypes.size === 0) {
+        fb.className = "fb-box show warn";
+        fb.innerHTML = "Lütfen en az bir zorbalık türü seçin.";
+        return;
+      }
+      const allExpectedPicked = c.expected.every(e => pickedTypes.has(e));
+      const allowed = new Set([...c.expected, ...(c.also || [])]);
+      const noWrongPicked = Array.from(pickedTypes).every(p => allowed.has(p));
+
+      if (allExpectedPicked && noWrongPicked) {
+        fb.className = "fb-box show ok";
+        fb.innerHTML = `<strong>Harika tespit! (${c.expected.join(" + ")})</strong><br>${c.note}`;
+      } else {
+        fb.className = "fb-box show warn";
+        fb.innerHTML = `<strong>Önerilen sınıflandırma: ${c.expected.join(" + ")}</strong><br>${c.note}`;
+      }
+    }
+
+    function nextCase() { caseIdx = (caseIdx + 1) % CASES.length; pickedTypes.clear(); renderCase(); }
+    function prevCase() { caseIdx = (caseIdx - 1 + CASES.length) % CASES.length; pickedTypes.clear(); renderCase(); }
+
+    /* ================= CLUES LOCK ================= */
+    const CLUES = [
+      { id: "A", text: "Tekrarlanma", core: true },
+      { id: "B", text: "Fiziksel temas", core: false },
+      { id: "C", text: "Güç dengesizliği", core: true },
+      { id: "D", text: "Kalabalık ortam", core: false },
+      { id: "E", text: "Zarar verme amacı", core: true },
+      { id: "F", text: "Yüksek sesle konuşma", core: false },
+      { id: "G", text: "İnternet kullanımı", core: false },
+      { id: "H", text: "Fikir ayrılığı", core: false }
+    ];
+
+    let pickedClues = new Set();
+    let clueChecked = false;
+
+    function renderClues() {
+      const grid = document.getElementById("clueGrid");
+      grid.innerHTML = CLUES.map((c, idx) => {
+        let cls = "clue-btn";
+        if (clueChecked && pickedClues.has(idx)) {
+          cls += c.core ? " good" : " bad";
+        } else if (pickedClues.has(idx)) {
+          cls += " picked";
+        }
+        return `<button class="${cls}" onclick="toggleClue(${idx})"><span class="num-tag">${c.id}</span><span>${c.text}</span></button>`;
+      }).join("");
+
+      const btn = document.getElementById("clueCheckBtn");
+      btn.disabled = pickedClues.size !== 3;
+      btn.textContent = `Kilidi Aç (${pickedClues.size}/3)`;
+    }
+
+    function toggleClue(idx) {
+      clueChecked = false;
+      document.getElementById("clueFb").className = "fb-box";
+      if (pickedClues.has(idx)) pickedClues.delete(idx);
+      else if (pickedClues.size < 3) pickedClues.add(idx);
+      renderClues();
+    }
+
+    function checkClues() {
+      clueChecked = true;
+      renderClues();
+      const right = Array.from(pickedClues).filter(i => CLUES[i].core).length;
+      const fb = document.getElementById("clueFb");
+      if (right === 3) {
+        fb.className = "fb-box show ok";
+        fb.innerHTML = "<strong>🔓 Kilit Açıldı!</strong> 3 temel ipucu: <strong>Tekrarlanma</strong>, <strong>Güç dengesizliği</strong> ve <strong>Zarar verme amacı</strong>. Fiziksel temas, internet kullanımı veya yüksek ses zorunlu değildir.";
+      } else {
+        fb.className = "fb-box show warn";
+        fb.innerHTML = `<strong>${right}/3 doğru.</strong> İpucu: Fiziksel temas, internet kullanımı veya kalabalık ortam olmadan da zorbalık yaşanabilir. Tekrar deneyin!`;
+      }
+    }
+
+    function resetClues() {
+      pickedClues.clear();
+      clueChecked = false;
+      document.getElementById("clueFb").className = "fb-box";
+      renderClues();
+    }
+
+    // Init
+    resetIce();
+    renderCase();
+    renderClues();
+  </script>
+</body>
+</html>

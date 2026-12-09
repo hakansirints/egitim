@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akran Zorbalığı — Etkileşimli Öğrenci Oyunu (12–16 Yaş)</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #10233f;
+      --teal: #1d8a7e;
+      --teal-soft: #e6f5f3;
+      --amber: #d98a1c;
+      --amber-soft: #fef6e4;
+      --coral: #c94a4a;
+      --coral-soft: #fdecec;
+      --purple: #6b4fa1;
+      --purple-soft: #f2eef9;
+      --blue-soft: #eaf3fd;
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #5a6577;
+      --border: #d9e2ec;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 24px 20px 20px;
+      box-shadow: 0 4px 18px rgba(16, 35, 63, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .header-title h1 { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
+    .header-title p { color: #cfe3f5; font-size: 14px; }
+
+    .score-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 22px auto 0;
+      padding: 0 18px;
+    }
+
+    /* Mission Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--teal); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 6px 16px rgba(27, 54, 93, 0.2);
+    }
+
+    .tab-num {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      opacity: 0.75;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .tab-name { font-size: 14px; font-weight: 700; display: block; }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(16, 35, 63, 0.06);
+    }
+
+    .panel.active { display: block; animation: fadeIn 0.22s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .panel-head h2 { font-size: 22px; color: var(--navy); margin-bottom: 4px; }
+    .panel-head p { color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    .btn {
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.98); }
+    .btn.secondary { background: var(--bg); color: var(--navy); border: 1px solid var(--border); }
+    .btn.teal { background: var(--teal); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Card Stage */
+    .quiz-card {
+      background: linear-gradient(180deg, #fafcfe 0%, #f1f6fb 100%);
+      border: 2px solid #cbd9e8;
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .quiz-progress {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .quiz-prompt {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .choice-btn {
+      min-width: 150px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover { border-color: var(--navy); background: var(--blue-soft); }
+    .choice-btn.selected { border-color: var(--teal); background: var(--teal-soft); color: #0f564e; }
+    .choice-btn.correct { border-color: var(--teal); background: var(--teal); color: #fff; }
+    .choice-btn.wrong { border-color: var(--coral); background: var(--coral); color: #fff; }
+
+    .feedback {
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--teal-soft); border-left: 5px solid var(--teal); color: #124842; }
+    .feedback.warn { background: var(--amber-soft); border-left: 5px solid var(--amber); color: #5b3b06; }
+    .feedback.err { background: var(--coral-soft); border-left: 5px solid var(--coral); color: #6e1d1d; }
+
+    /* Clues Grid */
+    .clue-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .clue-tile {
+      padding: 16px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .clue-tile:hover { border-color: var(--navy); }
+    .clue-tile.picked { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .clue-tile.is-right { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .clue-tile.is-wrong { background: var(--coral-soft); color: var(--coral); border-color: var(--coral); }
+
+    /* Scenario Moves */
+    .scenario-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .scen-btn {
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .scen-btn.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .moves-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .move-tile {
+      padding: 13px 16px;
+      border-radius: 11px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .move-tile:hover { border-color: var(--navy); }
+    .move-tile.picked { border-color: var(--navy); background: var(--blue-soft); color: var(--navy); }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .german-box {
+      margin-top: 12px;
+      background: #fff;
+      border: 1px solid #b7e2dc;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    .safe-note {
+      margin-top: 22px;
+      background: var(--amber-soft);
+      border: 1px solid #f0d598;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #5b3b06;
+    }
+
+    @media (max-width: 820px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .clue-grid, .scenario-selector, .moves-grid { grid-template-columns: 1fr; }
+      .quiz-prompt { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>🕵️ Akran Zorbalığı — Etkileşimli Öğrenci Oyunu</h1>
+        <p>Fark et, kendini koru, harekete geç! • 12–16 Yaş • Sınıf İçi veya Bireysel Uygulama</p>
+      </div>
+      <div class="score-pill">
+        <a href="./index.html" class="btn secondary" style="padding:6px 12px;font-size:12px;text-decoration:none;">← Ana Sayfa</a>
+        <span>Tamamlanan Görevler: <strong id="completedCount">0 / 5</strong></span>
+        <button class="btn secondary" style="padding:6px 12px;font-size:12px;" onclick="resetAll()">Tümünü Sıfırla</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="openTab('m1', this)">
+        <span class="tab-num">Görev 1</span>
+        <span class="tab-name">Şaka mı, Zorbalık mı?</span>
+      </button>
+      <button class="tab-btn" onclick="openTab('m2', this)">
+        <span class="tab-num">Görev 2</span>
+        <span class="tab-name">Zorbalık Dedektifi</span>
+      </button>
+      <button class="tab-btn" onclick="openTab('m3', this)">
+        <span class="tab-num">Görev 3</span>
+        <span class="tab-name">Görünmeyen Buzdağı</span>
+      </button>
+      <button class="tab-btn" onclick="openTab('m4', this)">
+        <span class="tab-num">Görev 4</span>
+        <span class="tab-name">Hamleni Seç!</span>
+      </button>
+      <button class="tab-btn" onclick="openTab('m5', this)">
+        <span class="tab-num">Görev 5</span>
+        <span class="tab-name">Yardım Haritamız</span>
+      </button>
+    </nav>
+
+    <!-- MISSION 1: Şaka / Anlaşmazlık / Zorbalık -->
+    <section class="panel active" id="m1">
+      <div class="panel-head">
+        <div>
+          <h2>01 | Şaka mı, Anlaşmazlık mı, Zorbalık mı?</h2>
+          <p>9 olay kartını incele ve her birini doğru kategoriye yerleştir. Tek seferlik zarar verici davranışların da ciddiye alındığını unutma!</p>
+        </div>
+        <button class="btn secondary" onclick="initM1()">Yeniden Başla</button>
+      </div>
+      <div id="m1Stage"></div>
+    </section>
+
+    <!-- MISSION 2: Zorbalık Dedektifi -->
+    <section class="panel" id="m2">
+      <div class="panel-head">
+        <div>
+          <h2>02 | Zorbalık Dedektifleri (Türler + 3 Temel İpucu)</h2>
+          <p>Önce 10 olay kartının türünü belirle (bazı olaylar birden fazla türe girebilir!), ardından 8 ipucu kartından zorbalığın 3 temel özelliğini seç.</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn secondary" id="m2SubA" onclick="switchM2('A')">A Zarfı: Türler</button>
+          <button class="btn secondary" id="m2SubB" onclick="switchM2('B')">B Zarfı: 3 İpucu</button>
+        </div>
+      </div>
+      <div id="m2StageA"></div>
+      <div id="m2StageB" style="display:none;"></div>
+    </section>
+
+    <!-- MISSION 3: Görünmeyen Buzdağı -->
+    <section class="panel" id="m3">
+      <div class="panel-head">
+        <div>
+          <h2>03 | Görünmeyen Buzdağı</h2>
+          <p>10 kartı "Suyun Üstü (Dışarıdan Gözlenebilenler)" ve "Suyun Altı (İç Dünyada Yaşanabilecek Duygular)" olarak ayır.</p>
+        </div>
+        <button class="btn secondary" onclick="initM3()">Yeniden Başla</button>
+      </div>
+      <div id="m3Stage"></div>
+    </section>
+
+    <!-- MISSION 4: Hamleni Seç -->
+    <section class="panel" id="m4">
+      <div class="panel-head">
+        <div>
+          <h2>04 | Hamleni Seç! (Güvenli Müdahale Simülasyonu)</h2>
+          <p>Bir senaryo seç ve 10 hamle kartı arasından <strong>güvenli 3 hamleyi</strong> sırayla belirle. Tek bir doğru sıra yoktur; güvenlik önceliklidir!</p>
+        </div>
+      </div>
+      <div class="scenario-selector" id="m4Scenarios"></div>
+      <div id="m4Stage"></div>
+    </section>
+
+    <!-- MISSION 5: Yardım Haritamız -->
+    <section class="panel" id="m5">
+      <div class="panel-head">
+        <div>
+          <h2>05 | Yardım Haritamız</h2>
+          <p>10 yardım kaynağını "Okulda", "Okul Dışında" ve "Uzman Kurumlar" olarak eşleştir. İlk kişi yardımcı olmazsa başka bir güvenilir yetişkine başvurulur.</p>
+        </div>
+        <button class="btn secondary" onclick="initM5()">Yeniden Başla</button>
+      </div>
+      <div id="m5Stage"></div>
+    </section>
+
+    <div class="safe-note">
+      🛡️ <strong>Hatırlatma:</strong> Yardım istemek ispiyonculuk değildir. Zorbalığın sorumluluğu maruz kalan kişiye ait değildir. Kişisel deneyim paylaşımı zorunlu değildir; ihtiyacın olduğunda okulundaki güvenilir bir yetişkinle bireysel görüşebilirsin.
+    </div>
+  </div>
+
+  <script>
+    const completed = { m1: false, m2: false, m3: false, m4: false, m5: false };
+
+    function markCompleted(key) {
+      completed[key] = true;
+      const total = Object.values(completed).filter(Boolean).length;
+      document.getElementById('completedCount').textContent = `${total} / 5`;
+    }
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    /* ================= MISSION 1 ================= */
+    const m1Data = [
+      { text: "İki arkadaş birbirine takılıyor; ikisi de eğleniyor.", ans: "Şaka", why: "Karşılıklı rıza var ve iki taraf da gerçekten eğleniyor. Biri rahatsız olduğunda durulması gerekir." },
+      { text: "İki öğrenci maçta kural konusunda tartışıyor.", ans: "Anlaşmazlık", why: "Eşit güçteki iki öğrenci arasında oyun kuralı üzerine yaşanan olağan bir fikir ayrılığıdır." },
+      { text: "Bir grup, bir öğrencinin aksanıyla her gün alay ediyor.", ans: "Zorbalık", why: "Tekrarlanan (her gün), güç dengesizliği içeren (bir grup vs. bir kişi) ve zarar verici bir davranıştır." },
+      { text: "İki arkadaş komik bir anı anlatıp birlikte gülüyor.", ans: "Şaka", why: "Birlikte paylaşım ve karşılıklı neşe vardır; kimse küçük düşürülmüyor." },
+      { text: "İki öğrenci aynı kalemi kullanmak istiyor ve tartışıyor.", ans: "Anlaşmazlık", why: "Bir eşya paylaşımı konusunda yaşanan anlık çatışmadır; güç dengesizliği veya sistematik zarar yoktur." },
+      { text: "Bir grup, bir öğrenciyi sürekli sohbet grubundan çıkarıyor.", ans: "Zorbalık", why: "Sürekli dışlama, sayıca üstünlük (güç dengesizliği) ve kasıtlı zarar verme amacı taşır." },
+      { text: "Arkadaşlar karşılıklı rızayla komik lakaplar kullanıyor.", ans: "Şaka", why: "Karşılıklı rıza vardır. Ancak taraflardan biri artık istemediğini söylerse hemen bırakılmalıdır." },
+      { text: "İki arkadaş hangi oyunu oynayacaklarına karar veremiyor.", ans: "Anlaşmazlık", why: "Normal bir fikir ayrılığıdır; uzlaşarak çözülebilir." },
+      { text: "Bir öğrenci, kendini savunamayan arkadaşını her gün itiyor.", ans: "Zorbalık", why: "Tekrarlanma (her gün), güç dengesizliği (kendini savunamayan) ve fiziksel zarar verme amacı vardır." }
+    ];
+
+    let m1Idx = 0, m1Score = 0;
+    function initM1() { m1Idx = 0; m1Score = 0; renderM1(); }
+
+    function renderM1() {
+      const box = document.getElementById('m1Stage');
+      if (m1Idx >= m1Data.length) {
+        markCompleted('m1');
+        box.innerHTML = `
+          <div class="quiz-card">
+            <div class="quiz-progress">Görev 1 Tamamlandı!</div>
+            <div class="quiz-prompt">9 olaydan ${m1Score} tanesini ilk seferde doğru ayırt ettin.</div>
+            <p style="margin-top:12px;color:var(--muted);">Unutma: Herkesin gülmesi bir davranışı eğlenceli yapmaz; bir kişi rahatsız olduğunda sınır biter. Tek seferlik zarar verici davranışlar da ciddiye alınır.</p>
+            <div class="choice-row"><button class="btn teal" onclick="initM1()">Tekrar Oyna</button></div>
+          </div>`;
+        return;
+      }
+      const item = m1Data[m1Idx];
+      box.innerHTML = `
+        <div class="quiz-card">
+          <div class="quiz-progress">Kart ${m1Idx + 1} / ${m1Data.length}</div>
+          <div class="quiz-prompt">“${item.text}”</div>
+          <div class="choice-row" id="m1Choices">
+            ${["Şaka", "Anlaşmazlık", "Zorbalık"].map(c => `<button class="choice-btn" onclick="answerM1('${c}', this)">${c}</button>`).join('')}
+          </div>
+        </div>
+        <div class="feedback" id="m1Fb"></div>
+      `;
+    }
+
+    function answerM1(choice, btn) {
+      const item = m1Data[m1Idx];
+      const fb = document.getElementById('m1Fb');
+      const buttons = document.querySelectorAll('#m1Choices .choice-btn');
+      buttons.forEach(b => b.disabled = true);
+
+      if (choice === item.ans) {
+        m1Score++;
+        btn.classList.add('correct');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = `<strong>Doğru! (${item.ans})</strong> ${item.why} <div style="margin-top:10px;"><button class="btn teal" onclick="m1Idx++;renderM1()">Sonraki Kart →</button></div>`;
+      } else {
+        btn.classList.add('wrong');
+        buttons.forEach(b => { if (b.textContent === item.ans) b.classList.add('correct'); });
+        fb.className = 'feedback show warn';
+        fb.innerHTML = `<strong>Bu olay aslında: ${item.ans}.</strong> ${item.why} <div style="margin-top:10px;"><button class="btn" onclick="m1Idx++;renderM1()">Sonraki Kart →</button></div>`;
+      }
+    }
+
+    /* ================= MISSION 2 ================= */
+    const m2TypesData = [
+      { text: "Bir öğrencinin çantasını her teneffüs saklamak.", accept: ["Fiziksel", "Birden Fazla Tür"], main: "Fiziksel", why: "Eşyalara zarar verme veya saklama fiziksel zorbalıktır (sürekli rahatsız etme yönüyle sosyal boyutu da tartışılabilir)." },
+      { text: "Bir arkadaşının aksanıyla sürekli alay etmek.", accept: ["Sözel", "Ayrımcı", "Birden Fazla Tür"], main: "Birden Fazla Tür (Sözel + Ayrımcı)", why: "Alay etme sözel zorbalıktır; dil/aksan nedeniyle hedef alma ise ayrımcı zorbalıktır. İkisi örtüşür!" },
+      { text: "Diğer öğrencilerin bir kişiyle arkadaş olmasını engellemek.", accept: ["Sosyal"], main: "Sosyal", why: "Kişiyi ilişkilerden izole etmek ve dışlamak sosyal zorbalıktır." },
+      { text: "Bir öğrencinin küçük düşürücü fotoğrafını gruplarda tekrar tekrar paylaşmak.", accept: ["Siber", "Birden Fazla Tür"], main: "Siber (Sosyal boyutla örtüşebilir)", why: "İzinsiz görüntü paylaşımı ve çevrim içi aşağılama siber zorbalıktır." },
+      { text: "Bir öğrenciyi sürekli koridorda itmek.", accept: ["Fiziksel"], main: "Fiziksel", why: "İtme, vurma gibi bedene yönelik zarar verici davranışlar fiziksel zorbalıktır." },
+      { text: "İstemediği bir lakapla sürekli seslenmek.", accept: ["Sözel"], main: "Sözel", why: "İstenmeyen lakap takma ve hakaret sözel zorbalıktır." },
+      { text: "Bir öğrenciyi kökeni nedeniyle sürekli dışlamak.", accept: ["Sosyal", "Ayrımcı", "Birden Fazla Tür"], main: "Birden Fazla Tür (Sosyal + Ayrımcı)", why: "Dışlama sosyal zorbalık, köken nedeniyle hedef alma ise ayrımcı zorbalıktır." },
+      { text: "Bir öğrenci hakkında sürekli asılsız söylentiler yaymak.", accept: ["Sosyal", "Sözel", "Birden Fazla Tür"], main: "Sosyal", why: "Asılsız söylenti yaymak kişinin itibarını ve ilişkilerini zedeleyen sosyal zorbalıktır." },
+      { text: "Sahte hesapla bir öğrenciyi sürekli rahatsız etmek.", accept: ["Siber"], main: "Siber", why: "Dijital ortamda sahte hesapla taciz etmek siber zorbalıktır." },
+      { text: "Bir öğrencinin eşyalarına sürekli zarar vermek.", accept: ["Fiziksel"], main: "Fiziksel", why: "Kişinin eşyalarına kasıtlı zarar vermek fiziksel zorbalık kapsamındadır." }
+    ];
+
+    const m2Clues = [
+      { label: "Tekrarlanma", core: true },
+      { label: "Fiziksel temas", core: false },
+      { label: "Güç dengesizliği", core: true },
+      { label: "Kalabalık ortam", core: false },
+      { label: "Zarar verme amacı", core: true },
+      { label: "Yüksek sesle konuşma", core: false },
+      { label: "İnternet kullanımı", core: false },
+      { label: "Fikir ayrılığı", core: false }
+    ];
+
+    let m2Idx = 0, m2DoneA = false, m2DoneB = false;
+    let pickedClues = new Set();
+
+    function switchM2(part) {
+      document.getElementById('m2StageA').style.display = part === 'A' ? 'block' : 'none';
+      document.getElementById('m2StageB').style.display = part === 'B' ? 'block' : 'none';
+      document.getElementById('m2SubA').className = part === 'A' ? 'btn teal' : 'btn secondary';
+      document.getElementById('m2SubB').className = part === 'B' ? 'btn teal' : 'btn secondary';
+    }
+
+    function initM2() {
+      m2Idx = 0; m2DoneA = false; m2DoneB = false; pickedClues = new Set();
+      renderM2A();
+      renderM2B();
+      switchM2('A');
+    }
+
+    function renderM2A() {
+      const box = document.getElementById('m2StageA');
+      if (m2Idx >= m2TypesData.length) {
+        m2DoneA = true;
+        if (m2DoneA && m2DoneB) markCompleted('m2');
+        box.innerHTML = `
+          <div class="quiz-card">
+            <div class="quiz-progress">A Zarfı Tamamlandı!</div>
+            <div class="quiz-prompt">10 olay kartının tamamını inceledin.</div>
+            <p style="margin-top:10px;color:var(--muted);">Şimdi B Zarfına geçerek zorbalığın 3 temel ipucunu bulabilirsin.</p>
+            <div class="choice-row">
+              <button class="btn teal" onclick="switchM2('B')">B Zarfına Geç (3 İpucu) →</button>
+              <button class="btn secondary" onclick="m2Idx=0;renderM2A()">A Zarfını Tekrarla</button>
+            </div>
+          </div>`;
+        return;
+      }
+      const item = m2TypesData[m2Idx];
+      const types = ["Fiziksel", "Sözel", "Sosyal", "Siber", "Ayrımcı", "Birden Fazla Tür"];
+      box.innerHTML = `
+        <div class="quiz-card">
+          <div class="quiz-progress">A Zarfı • Kart ${m2Idx + 1} / ${m2TypesData.length}</div>
+          <div class="quiz-prompt">“${item.text}”</div>
+          <div class="choice-row" id="m2Choices">
+            ${types.map(t => `<button class="choice-btn" style="min-width:130px;" onclick="answerM2A('${t}', this)">${t}</button>`).join('')}
+          </div>
+        </div>
+        <div class="feedback" id="m2FbA"></div>
+      `;
+    }
+
+    function answerM2A(choice, btn) {
+      const item = m2TypesData[m2Idx];
+      const fb = document.getElementById('m2FbA');
+      document.querySelectorAll('#m2Choices .choice-btn').forEach(b => b.disabled = true);
+      if (item.accept.includes(choice)) {
+        btn.classList.add('correct');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = `<strong>Harika tespit! (${item.main})</strong> ${item.why} <div style="margin-top:10px;"><button class="btn teal" onclick="m2Idx++;renderM2A()">Sonraki Kart →</button></div>`;
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show warn';
+        fb.innerHTML = `<strong>Önerilen sınıflandırma: ${item.main}.</strong> ${item.why} <div style="margin-top:10px;"><button class="btn" onclick="m2Idx++;renderM2A()">Sonraki Kart →</button></div>`;
+      }
+    }
+
+    function renderM2B() {
+      const box = document.getElementById('m2StageB');
+      box.innerHTML = `
+        <p style="font-size:15px;color:var(--navy);font-weight:600;">B Zarfındaki 8 karttan zorbalığın <strong>3 temel ipucunu</strong> seç ve kontrol et:</p>
+        <div class="clue-grid" id="clueGrid">
+          ${m2Clues.map((c, i) => `<button class="clue-tile ${pickedClues.has(i) ? 'picked' : ''}" onclick="toggleClue(${i})">${c.label}</button>`).join('')}
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="btn teal" onclick="checkClues()" ${pickedClues.size !== 3 ? 'disabled' : ''}>3 İpucunu Kontrol Et (${pickedClues.size}/3)</button>
+          <button class="btn secondary" onclick="pickedClues.clear();renderM2B()">Temizle</button>
+        </div>
+        <div class="feedback" id="m2FbB"></div>
+      `;
+    }
+
+    function toggleClue(idx) {
+      if (pickedClues.has(idx)) {
+        pickedClues.delete(idx);
+      } else if (pickedClues.size < 3) {
+        pickedClues.add(idx);
+      }
+      renderM2B();
+    }
+
+    function checkClues() {
+      const tiles = document.querySelectorAll('#clueGrid .clue-tile');
+      let rightCount = 0;
+      pickedClues.forEach(i => {
+        if (m2Clues[i].core) {
+          rightCount++;
+          tiles[i].classList.add('is-right');
+        } else {
+          tiles[i].classList.add('is-wrong');
+        }
+      });
+      const fb = document.getElementById('m2FbB');
+      if (rightCount === 3) {
+        m2DoneB = true;
+        if (m2DoneA && m2DoneB) markCompleted('m2');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = `<strong>Mükemmel! 3 temel ipucunu doğru buldun:</strong> Tekrarlanma (veya tekrarlanma olasılığı), Güç dengesizliği ve Zarar verme amacı. Fiziksel temas, internet kullanımı, yüksek ses veya kalabalık ortam zorunlu değildir.`;
+      } else {
+        fb.className = 'feedback show warn';
+        fb.innerHTML = `<strong>${rightCount}/3 doğru.</strong> İpucu: Zorbalık olması için fiziksel temas, internet veya yüksek ses şart değildir. Tekrar dene!`;
+      }
+    }
+
+    /* ================= MISSION 3: BUZDAĞI ================= */
+    const m3Data = [
+      { text: "Ağlama", ans: "Üst", why: "Dışarıdan doğrudan gözlenebilen bir davranıştır." },
+      { text: "Korku", ans: "Alt", why: "Kişinin iç dünyasında yaşadığı, dışarıdan her zaman görünmeyen bir duygudur." },
+      { text: "Utanma", ans: "Alt", why: "İç dünyada yaşanır ve çoğu zaman kişinin yardım istemesini zorlaştırır." },
+      { text: "Teneffüste yalnız kalma", ans: "Üst", why: "Okulda dışarıdan fark edilebilen bir davranış değişikliğidir." },
+      { text: "Okula gitmek istememe", ans: "Üst", why: "Ailenin veya öğretmenlerin gözlemleyebileceği bir durumdur." },
+      { text: "Çaresizlik", ans: "Alt", why: "İç dünyada yaşanan ağır bir duygudur; dışarıdan her zaman anlaşılmaz." },
+      { text: "Güvensizlik", ans: "Alt", why: "Kişinin iç dünyasında gelişen, başkalarına güvenmekte zorlanma duygusudur." },
+      { text: "Etkinliklerden uzaklaşma", ans: "Üst", why: "Sosyal ortamlardan ve grup etkinliklerinden çekilme dışarıdan gözlenebilir." },
+      { text: "Yalnızlık hissi", ans: "Alt", why: "Kalabalık içinde bile hissedilebilen, suyun altındaki bir iç duygudur." },
+      { text: "Eşyaların sık kaybolması", ans: "Üst", why: "Dışarıdan fark edilebilen somut bir belirtidir." }
+    ];
+
+    let m3Idx = 0, m3Score = 0;
+    function initM3() { m3Idx = 0; m3Score = 0; renderM3(); }
+
+    function renderM3() {
+      const box = document.getElementById('m3Stage');
+      if (m3Idx >= m3Data.length) {
+        markCompleted('m3');
+        box.innerHTML = `
+          <div class="quiz-card">
+            <div class="quiz-progress">Buzdağı Tamamlandı!</div>
+            <div class="quiz-prompt">10 karttan ${m3Score} tanesini doğru yerleştirdin.</div>
+            <p style="margin-top:12px;color:var(--muted);">Unutma: Baş/karın ağrısı ve mesajlardan sonra huzursuzluk da belirti olabilir; ancak bu belirtiler <strong>tek başına zorbalığın kanıtı değildir</strong>. Bir arkadaşımızın gülmesi de rahatsız olmadığı anlamına gelmez.</p>
+            <div class="choice-row"><button class="btn teal" onclick="initM3()">Tekrar Oyna</button></div>
+          </div>`;
+        return;
+      }
+      const item = m3Data[m3Idx];
+      box.innerHTML = `
+        <div class="quiz-card">
+          <div class="quiz-progress">Buzdağı Kartı ${m3Idx + 1} / ${m3Data.length}</div>
+          <div class="quiz-prompt">${item.text}</div>
+          <div class="choice-row" id="m3Choices">
+            <button class="choice-btn" onclick="answerM3('Üst', this)">▲ Suyun Üstü (Gözlenebilen)</button>
+            <button class="choice-btn" onclick="answerM3('Alt', this)">▼ Suyun Altı (Görünmeyen Duygu)</button>
+          </div>
+        </div>
+        <div class="feedback" id="m3Fb"></div>
+      `;
+    }
+
+    function answerM3(choice, btn) {
+      const item = m3Data[m3Idx];
+      const fb = document.getElementById('m3Fb');
+      document.querySelectorAll('#m3Choices .choice-btn').forEach(b => b.disabled = true);
+      if (choice === item.ans) {
+        m3Score++;
+        btn.classList.add('correct');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = `<strong>Doğru!</strong> ${item.why} <div style="margin-top:10px;"><button class="btn teal" onclick="m3Idx++;renderM3()">Sonraki Kart →</button></div>`;
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show warn';
+        fb.innerHTML = `<strong>Bu kart: ${item.ans === 'Üst' ? 'Suyun Üstü (Gözlenebilen)' : 'Suyun Altı (İç Duygu)'}.</strong> ${item.why} <div style="margin-top:10px;"><button class="btn" onclick="m3Idx++;renderM3()">Sonraki Kart →</button></div>`;
+      }
+    }
+
+    /* ================= MISSION 4: HAMLENİ SEÇ ================= */
+    const m4Moves = [
+      { id: "dur", label: "Güvenliyse dur de", safe: true },
+      { id: "uzaklas", label: "Güvenli bir yere uzaklaş", safe: true },
+      { id: "yardim", label: "Yardım iste", safe: true },
+      { id: "kanit", label: "Kanıtları güvenle sakla", safe: true },
+      { id: "karsilik", label: "Karşılık ver", safe: false, reason: "Fiziksel veya sert karşılık vermek olayı tırmandırabilir ve seni tehlikeye atabilir." },
+      { id: "gormezden", label: "Görmezden gel", safe: false, reason: "Tekrarlanan zorbalıkta sadece görmezden gelmek genellikle yeterli olmaz ve seni yalnız bırakabilir." },
+      { id: "yaninda", label: "Arkadaşının yanında ol", safe: true },
+      { id: "gulerek", label: "Gülerek geçiştir", safe: false, reason: "Gülerek geçiştirmek karşı tarafa bunun 'şaka' olduğu mesajını verebilir; sınır koymak ve destek almak daha güvenlidir." },
+      { id: "yetiskin", label: "Bir yetişkine bildir", safe: true },
+      { id: "engelle", label: "Paylaşımı bildir ve engelle", safe: true }
+    ];
+
+    const m4Scenarios = [
+      {
+        title: "Senaryo 1: Teneffüste Alay",
+        text: "Bir grup her teneffüs seninle alay ediyor.",
+        recommended: ["dur", "uzaklas", "yetiskin", "yardim", "kanit"],
+        german: "„Stopp, das möchte ich nicht.“ / „Das ist nicht lustig.“ / „Das passiert nicht zum ersten Mal.“",
+        note: "Güvenliyse kısa bir sınır koy, güvenli bir ortama (arkadaşlarının veya nöbetçi öğretmenin yanına) uzaklaş, olanları not et ve güvenilir bir yetişkine anlat."
+      },
+      {
+        title: "Senaryo 2: WhatsApp'ta Fotoğraf",
+        text: "WhatsApp grubunda bir arkadaşının küçük düşürücü fotoğrafları paylaşılıyor.",
+        recommended: ["kanit", "engelle", "yaninda", "yetiskin", "yardim", "dur"],
+        german: "„Das ist nicht lustig.“ / „Ich brauche Hilfe.“",
+        note: "Görüntüyü kesinlikle başkalarıyla paylaşma! Kanıtı (ekran görüntüsü/tarih) güvenle sakla, paylaşımı bildir ve engelle, arkadaşının yanında ol ve bir yetişkine (veya JUUUPORT'a) haber ver."
+      },
+      {
+        title: "Senaryo 3: Okul Çıkışında Tehdit",
+        text: "Bir arkadaşının okul çıkışında tehdit edildiğini görüyorsun.",
+        recommended: ["uzaklas", "yardim", "yetiskin", "yaninda"],
+        german: "„Ich brauche Hilfe.“ (Acil tehlikede: 110 Polis)",
+        note: "Tehlikeli bir olaya fiziksel olarak müdahale etmek zorunda değilsin! Önce güvenlik: hemen bir yetişkine/okul görevlisine haber ver, acil tehlikede 110'u ara ve güvenli olduğunda arkadaşının yanında ol."
+      },
+      {
+        title: "Senaryo 4: 'Kimseye Söyleme' İkilemi",
+        text: "Bir arkadaşın zorbalığa uğradığını anlatıyor ama kimseye söylememeni istiyor.",
+        recommended: ["yaninda", "yardim", "yetiskin", "kanit"],
+        german: "„Ich brauche Hilfe.“ / „Das passiert nicht zum ersten Mal.“",
+        note: "Arkadaşını dinle ve yanında ol; ancak güvenlik riski veya süren zorbalık varsa bunu tek başına taşıyamazsın. Ona 'Senin güvende olman önemli, birlikte güvendiğin bir yetişkine (ör. Vertrauenslehrkraft / Schulsozialarbeit) gidelim' diyerek destek ol."
+      }
+    ];
+
+    let activeScen = 0;
+    let pickedMoves = [];
+
+    function initM4() {
+      activeScen = 0;
+      pickedMoves = [];
+      renderM4();
+    }
+
+    function selectScen(i) {
+      activeScen = i;
+      pickedMoves = [];
+      renderM4();
+    }
+
+    function renderM4() {
+      const sel = document.getElementById('m4Scenarios');
+      sel.innerHTML = m4Scenarios.map((s, i) => `
+        <button class="scen-btn ${i === activeScen ? 'active' : ''}" onclick="selectScen(${i})">
+          <strong>${s.title}</strong><br>${s.text}
+        </button>
+      `).join('');
+
+      const s = m4Scenarios[activeScen];
+      const stage = document.getElementById('m4Stage');
+      stage.innerHTML = `
+        <div class="quiz-card" style="text-align:left;padding:20px 24px;">
+          <div class="quiz-progress">Seçili Senaryo</div>
+          <div style="font-size:20px;font-weight:800;color:var(--navy);">${s.text}</div>
+          <p style="font-size:14px;color:var(--muted);margin-top:6px;">Aşağıdan sırayla <strong>3 hamle</strong> seç (${pickedMoves.length}/3):</p>
+          <div class="moves-grid">
+            ${m4Moves.map(m => {
+              const order = pickedMoves.indexOf(m.id);
+              return `<button class="move-tile ${order > -1 ? 'picked' : ''}" onclick="toggleMove('${m.id}')">
+                <span>${m.label}</span>
+                ${order > -1 ? `<span class="badge-num">${order + 1}</span>` : ''}
+              </button>`;
+            }).join('')}
+          </div>
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <button class="btn teal" onclick="evalMoves()" ${pickedMoves.length !== 3 ? 'disabled' : ''}>Hamlelerimi Değerlendir</button>
+            <button class="btn secondary" onclick="pickedMoves=[];renderM4()">Seçimi Temizle</button>
+          </div>
+        </div>
+        <div class="feedback" id="m4Fb"></div>
+      `;
+    }
+
+    function toggleMove(id) {
+      const idx = pickedMoves.indexOf(id);
+      if (idx > -1) {
+        pickedMoves.splice(idx, 1);
+      } else if (pickedMoves.length < 3) {
+        pickedMoves.push(id);
+      }
+      renderM4();
+    }
+
+    function evalMoves() {
+      const s = m4Scenarios[activeScen];
+      const fb = document.getElementById('m4Fb');
+      const unsafePicked = pickedMoves.map(id => m4Moves.find(m => m.id === id)).filter(m => !m.safe);
+
+      if (unsafePicked.length === 0) {
+        markCompleted('m4');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = `
+          <strong>Harika ve güvenli bir plan!</strong> Seçtiğin 3 hamlenin tamamı güvenliği önceliklendiriyor. Unutma: tek bir doğru sıra yoktur.<br><br>
+          <strong>Önerilen yaklaşım:</strong> ${s.note}
+          <div class="german-box">🇩🇪 <strong>Kullanabileceğin Almanca Sınır / Yardım Cümleleri:</strong> ${s.german}</div>
+        `;
+      } else {
+        fb.className = 'feedback show warn';
+        fb.innerHTML = `
+          <strong>Dikkat! Seçiminde riskli veya tek başına yetersiz hamle var:</strong>
+          <ul style="margin:8px 0 8px 18px;">
+            ${unsafePicked.map(u => `<li><strong>${u.label}:</strong> ${u.reason}</li>`).join('')}
+          </ul>
+          Güvenli hamlelerle planını yeniden dene!
+          <div class="german-box">🇩🇪 <strong>İpucu Cümleleri:</strong> ${s.german}</div>
+        `;
+      }
+    }
+
+    /* ================= MISSION 5: YARDIM HARİTAMIZ ================= */
+    const m5Data = [
+      { text: "Sınıf öğretmeni (Klassenleitung)", ans: "Okulda" },
+      { text: "Vertrauenslehrkraft (Güven öğretmeni)", ans: "Okulda" },
+      { text: "Schulsozialarbeit (Okul sosyal çalışmacısı)", ans: "Okulda" },
+      { text: "Okul yönetimi (Schulleitung)", ans: "Okulda" },
+      { text: "Anne / baba", ans: "Okul Dışında" },
+      { text: "Güvenilen bir yetişkin", ans: "Okul Dışında" },
+      { text: "SIBUZ (Okul psikolojisi & destek merkezi)", ans: "Uzman Kurumlar" },
+      { text: "116 111 – Çocuk ve genç danışma hattı (Nummer gegen Kummer)", ans: "Uzman Kurumlar" },
+      { text: "JUUUPORT – Siber zorbalık desteği (juuport.de)", ans: "Uzman Kurumlar" },
+      { text: "110 – Acil tehlikede polis (Acil sağlık: 112)", ans: "Uzman Kurumlar" }
+    ];
+
+    let m5Idx = 0, m5Score = 0;
+    function initM5() { m5Idx = 0; m5Score = 0; renderM5(); }
+
+    function renderM5() {
+      const box = document.getElementById('m5Stage');
+      if (m5Idx >= m5Data.length) {
+        markCompleted('m5');
+        box.innerHTML = `
+          <div class="quiz-card">
+            <div class="quiz-progress">Yardım Haritası Tamamlandı!</div>
+            <div class="quiz-prompt">10 yardım kaynağından ${m5Score} tanesini doğru yerleştirdin.</div>
+            <p style="margin-top:12px;color:var(--muted);">Unutma: Başvurduğun ilk kişi yardımcı olmazsa, başka bir güvenilir yetişkine veya uzman kuruma başvur!</p>
+            <div class="choice-row"><button class="btn teal" onclick="initM5()">Tekrar Oyna</button></div>
+          </div>`;
+        return;
+      }
+      const item = m5Data[m5Idx];
+      box.innerHTML = `
+        <div class="quiz-card">
+          <div class="quiz-progress">Yardım Kartı ${m5Idx + 1} / ${m5Data.length}</div>
+          <div class="quiz-prompt">${item.text}</div>
+          <div class="choice-row" id="m5Choices">
+            ${["Okulda", "Okul Dışında", "Uzman Kurumlar"].map(c => `<button class="choice-btn" onclick="answerM5('${c}', this)">${c}</button>`).join('')}
+          </div>
+        </div>
+        <div class="feedback" id="m5Fb"></div>
+      `;
+    }
+
+    function answerM5(choice, btn) {
+      const item = m5Data[m5Idx];
+      const fb = document.getElementById('m5Fb');
+      document.querySelectorAll('#m5Choices .choice-btn').forEach(b => b.disabled = true);
+      if (choice === item.ans) {
+        m5Score++;
+        btn.classList.add('correct');
+        fb.className = 'feedback show ok';
+        fb.innerHTML = `<strong>Doğru!</strong> Bu kaynak <strong>${item.ans}</strong> kategorisinde yer alır. <div style="margin-top:10px;"><button class="btn teal" onclick="m5Idx++;renderM5()">Sonraki Kart →</button></div>`;
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'feedback show warn';
+        fb.innerHTML = `<strong>Doğru kategori: ${item.ans}.</strong> <div style="margin-top:10px;"><button class="btn" onclick="m5Idx++;renderM5()">Sonraki Kart →</button></div>`;
+      }
+    }
+
+    function resetAll() {
+      Object.keys(completed).forEach(k => completed[k] = false);
+      document.getElementById('completedCount').textContent = '0 / 5';
+      initM1(); initM2(); initM3(); initM4(); initM5();
+    }
+
+    // Initialize all missions
+    initM1(); initM2(); initM3(); initM4(); initM5();
+  </script>
+</body>
+</html>

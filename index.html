@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akran Zorbalığı — İnteraktif Rehberlik &amp; Online Ders Platformu (12–16 Yaş)</title>
+  <style>
+    :root {
+      --navy-deep: #0b192c;
+      --navy: #142c4e;
+      --teal: #0d9488;
+      --teal-bright: #14b8a6;
+      --teal-soft: #e6f7f5;
+      --amber: #d97706;
+      --amber-soft: #fef6e4;
+      --coral: #dc2626;
+      --coral-soft: #fef2f2;
+      --blue: #2563eb;
+      --blue-soft: #eaf2ff;
+      --purple: #6d28d9;
+      --purple-soft: #f3e8ff;
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #526071;
+      --border: #dce4ee;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(11, 25, 44, 0.07);
+      --shadow-hover: 0 18px 40px rgba(11, 25, 44, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: rgba(11, 25, 44, 0.94);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #14b8a6, #38bdf8);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: #fff; }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: radial-gradient(circle at 82% 20%, rgba(20, 184, 166, 0.28), transparent 45%),
+                  radial-gradient(circle at 14% 85%, rgba(56, 189, 248, 0.22), transparent 45%),
+                  linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #1c446b 100%);
+      color: #fff;
+      padding: 64px 22px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #99f6e4;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.8px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #5eead4, #7dd3fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: #d6e4f2;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.14s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      color: #042f2e;
+      box-shadow: 0 8px 22px rgba(20, 184, 166, 0.32);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #bfd3e8;
+    }
+
+    .hero-tags span {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    /* Hero Right Summary Panel */
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-panel h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #99f6e4;
+      margin-bottom: 14px;
+    }
+
+    .flow-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .flow-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(11, 25, 44, 0.45);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+    }
+
+    .flow-time {
+      background: rgba(20, 184, 166, 0.22);
+      color: #5eead4;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 42px 22px 64px;
+    }
+
+    .section { margin-bottom: 52px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .sec-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--teal);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-size: 27px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -0.4px;
+    }
+
+    .section-head p {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--accent, var(--teal));
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent, var(--teal));
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: var(--accent-soft, var(--teal-soft));
+    }
+
+    .card-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft, var(--teal-soft));
+      color: var(--accent, var(--teal));
+    }
+
+    .card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .meta-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .card:hover .card-cta {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* ===== EXTERNAL GAME SPOTLIGHT (INTERLAND REALITY RIVER) ===== */
+    .interland-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 48%, #0284c7 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 34px 36px;
+      display: grid;
+      grid-template-columns: 1.45fr auto;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 18px 42px rgba(15, 118, 110, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .interland-banner::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
+      right: -60px;
+      top: -100px;
+      pointer-events: none;
+    }
+
+    .interland-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .interland-banner h2 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .interland-banner p {
+      font-size: 15px;
+      color: #d7f5f1;
+      max-width: 680px;
+      line-height: 1.55;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #0f2544;
+      padding: 15px 24px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 900;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      white-space: nowrap;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-white:hover { transform: translateY(-2px) scale(1.01); }
+
+    /* ===== GOLDEN PRINCIPLES & HELP STRIP ===== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .principles {
+      display: grid;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .principles div {
+      background: #f8fafc;
+      border-left: 4px solid var(--teal);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .help-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .help-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .help-pill strong {
+      display: block;
+      font-size: 16px;
+      color: var(--coral);
+      margin-bottom: 2px;
+    }
+
+    .help-pill span {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .help-pill small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy-deep);
+      color: #94a3b8;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 13px;
+    }
+
+    footer strong { color: #e2e8f0; }
+
+    @media (max-width: 980px) {
+      .hero-inner, .cards-grid, .interland-banner, .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 34px; }
+    }
+
+    @media (max-width: 560px) {
+      .help-pills { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="nav-logo">🛡️</span>
+        <span>Akran Zorbalığı • Rehberlik Platformu</span>
+      </a>
+      <div class="nav-links">
+        <a href="#online-ders">Online Ders Modellemeleri</a>
+        <a href="#sinif-materyalleri">Sınıf &amp; Basılı Materyaller</a>
+        <a href="#interland">Gerçeklik Nehri Oyunu</a>
+        <a href="#destek">Yardım &amp; İlkeler</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">✨ 12–16 Yaş • 35 Dakikalık Rehberlik Oturumu</div>
+        <h1>Akran Zorbalığı:<br><span>Fark et, kendini koru, harekete geç!</span></h1>
+        <p class="hero-desc">
+          Rehber öğretmenlerin online canlı derslerde ve yüz yüze sınıflarda öğrencilerin aktif katılımıyla uygulayabileceği etkileşimli karar tahtaları, simülatörler, sunumlar ve basılı rehberler bir arada.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#online-ders">🚀 Online Ders Modellemelerini Aç</a>
+          <a class="btn btn-secondary" href="https://beinternetawesome.withgoogle.com/tr_all/interland/acilis/reality-river" target="_blank" rel="noopener noreferrer">🌊 Interland: Gerçeklik Nehri ↗</a>
+        </div>
+        <div class="hero-tags">
+          <span>🖥️ Zoom / Teams / Meet Uyumlu</span>
+          <span>🖱️ Sürükle-Bırak + Tek Tık Katılım</span>
+          <span>🇩🇪🇹🇷 İki Dilli Sınır Cümleleri</span>
+          <span>🔒 Güvenli Alan Pedagojisi</span>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <h3>⏱ 35 Dakikalık Oturum Akışı</h3>
+        <div class="flow-list">
+          <div class="flow-item"><span class="flow-time">5 dk</span><span>Şaka mı, anlaşmazlık mı, zorbalık mı?</span></div>
+          <div class="flow-item"><span class="flow-time">7 dk</span><span>Zorbalık Dedektifleri (5 tür &amp; 3 temel ipucu)</span></div>
+          <div class="flow-item"><span class="flow-time">5 dk</span><span>Görünmeyen Buzdağı (görünenler &amp; duygular)</span></div>
+          <div class="flow-item"><span class="flow-time">8 dk</span><span>Hamleni Seç! (güvenli adımlar &amp; sınır cümleleri)</span></div>
+          <div class="flow-item"><span class="flow-time">5 dk</span><span>Yardım Haritamız (okul içi, dışı &amp; uzmanlar)</span></div>
+          <div class="flow-item"><span class="flow-time">5 dk</span><span>Genel Değerlendirme &amp; Altın İlkeler</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- SECTION 1: ONLINE CANLI DERS MODELLEMELERİ -->
+    <section class="section" id="online-ders">
+      <div class="section-head">
+        <div>
+          <span class="sec-kicker">Bölüm 1 • Online Canlı Ders İçin Özel Tasarım</span>
+          <h2>Online Ders Etkileşim Modellemeleri</h2>
+        </div>
+        <p>Ekran paylaşımı, uzaktan kontrol veya chat katılımı için tasarlanmış, kart numaralandırmalı ve otomatik hizalamalı 3 stüdyo aracı.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Online 1 -->
+        <a class="card" href="./online_01_surukle_birak_tahtasi.html" style="--accent:#0d9488; --accent-soft:#e6f7f5;">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">🧩</div>
+              <span class="card-badge">Online Stüdyo 01</span>
+            </div>
+            <h3>Şaka mı, Anlaşmazlık mı, Zorbalık mı?</h3>
+            <p>Sürükle-bırak ve tek tıkla taşıma destekli canlı karar tahtası. Görseldeki 9 kart ve rehberdeki 9 kart seti arasında anında geçiş, 5 dk sayaç ve gerekçe kontrolü içerir.</p>
+            <div class="card-meta">
+              <span class="meta-tag">Sürükle-Bırak</span>
+              <span class="meta-tag">Çift Kart Seti</span>
+              <span class="meta-tag">5 dk Sayaç</span>
+            </div>
+          </div>
+          <div class="card-cta">
+            <span>Karar Tahtasını Aç</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Online 2 -->
+        <a class="card" href="./online_02_buzdagi_ve_dedektif_studyosu.html" style="--accent:#0284c7; --accent-soft:#e0f2fe;">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">🧊</div>
+              <span class="card-badge">Online Stüdyo 02</span>
+            </div>
+            <h3>Görünmeyen Buzdağı &amp; Zorbalık Dedektifi</h3>
+            <p>İnteraktif SVG buzdağı sahnesinde davranış ve duyguları ayırın; Dedektif sekmesinde 10 vakayı örtüşen türlerle etiketleyip 3 temel ipucu kilidini açın.</p>
+            <div class="card-meta">
+              <span class="meta-tag">SVG Buzdağı</span>
+              <span class="meta-tag">Örtüşen Türler</span>
+              <span class="meta-tag">3 İpucu Kilidi</span>
+            </div>
+          </div>
+          <div class="card-cta">
+            <span>Stüdyoyu Aç</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Online 3 -->
+        <a class="card" href="./online_03_hamleni_sec_ve_yardim_haritasi.html" style="--accent:#6d28d9; --accent-soft:#f3e8ff;">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">🎯</div>
+              <span class="card-badge">Online Stüdyo 03</span>
+            </div>
+            <h3>Hamleni Seç! &amp; Yardım Haritamız</h3>
+            <p>4 gerçekçi senaryoda 3 adımlı güvenlik planı oluşturun, senaryoya uygun Almanca sınır cümlelerini inceleyin ve 3 katmanlı yardım haritasını canlı düzenleyin.</p>
+            <div class="card-meta">
+              <span class="meta-tag">4 Senaryo</span>
+              <span class="meta-tag">Almanca Cümleler</span>
+              <span class="meta-tag">Canlı İletişim</span>
+            </div>
+          </div>
+          <div class="card-cta">
+            <span>Simülatörü Aç</span>
+            <span>→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GOOGLE INTERLAND REALITY RIVER -->
+    <section class="section" id="interland">
+      <div class="interland-banner">
+        <div>
+          <div class="interland-kicker">🌊 Dijital Güvenlik &amp; Siber Farkındalık Oyunu</div>
+          <h2>Google Interland: Gerçeklik Nehri (Reality River)</h2>
+          <p>
+            İnternette gerçek ile sahteyi ayırt etmeye hazır mısın? Siber zorbalık, sahte hesaplar, oltalama ve dijital güvenlik konularında 12–16 yaş öğrencilerin eğlenerek pratik yapabileceği etkileşimli Google Interland macerasına doğrudan katıl!
+          </p>
+        </div>
+        <a class="btn-white" href="https://beinternetawesome.withgoogle.com/tr_all/interland/acilis/reality-river" target="_blank" rel="noopener noreferrer">
+          <span>Oyunu Başlat</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SINIF İÇİ & BASILI MATERYALLER -->
+    <section class="section" id="sinif-materyalleri">
+      <div class="section-head">
+        <div>
+          <span class="sec-kicker">Bölüm 2 • Sunum, Bireysel Uygulama &amp; Yazdırılabilir Set</span>
+          <h2>Sınıf İçi &amp; Basılı Öğretim Materyalleri</h2>
+        </div>
+        <p>Akıllı tahta anlatımı, bireysel/grup değerlendirme oyunu ve ders sonrası öğrencilere dağıtılabilecek A4 afiş ile cep rehberi.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Material 1 -->
+        <a class="card" href="./01_interaktif_sinif_sunumu.html" style="--accent:#1d4ed8; --accent-soft:#eaf2ff;">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">📊</div>
+              <span class="card-badge">Sunum • 10 Slayt</span>
+            </div>
+            <h3>İnteraktif Sınıf Sunumu</h3>
+            <p>35 dakikalık tüm oturumu yöneten akıllı tahta sunumu. Her bölüm için otomatik sayaç, açılır Öğretmen Notları paneli ve etkileşimli ipucu kartları içerir.</p>
+            <div class="card-meta">
+              <span class="meta-tag">Öğretmen Notları</span>
+              <span class="meta-tag">Otomatik Sayaç</span>
+            </div>
+          </div>
+          <div class="card-cta">
+            <span>Sunumu Başlat</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Material 2 -->
+        <a class="card" href="./02_etkilesimli_ogrenci_oyunu.html" style="--accent:#d97706; --accent-soft:#fef6e4;">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">🕹️</div>
+              <span class="card-badge">5 Görevlik Oyun</span>
+            </div>
+            <h3>Etkileşimli Öğrenci Oyunu</h3>
+            <p>Belgedeki tüm kartları kapsayan 5 görevlik anlık geri bildirimli uygulama. Öğrencilerin tablet veya bilgisayardan kendi hızında pekiştirme yapması için idealdir.</p>
+            <div class="card-meta">
+              <span class="meta-tag">Bireysel / Grup</span>
+              <span class="meta-tag">Anlık Geri Bildirim</span>
+            </div>
+          </div>
+          <div class="card-cta">
+            <span>Oyunu Aç</span>
+            <span>→</span>
+          </div>
+        </a>
+
+        <!-- Material 3 -->
+        <a class="card" href="./03_yazdirilabilir_cep_rehberi_ve_afis.html" style="--accent:#dc2626; --accent-soft:#fef2f2;">
+          <div>
+            <div class="card-top">
+              <div class="card-icon">🖨️</div>
+              <span class="card-badge">A4 Baskı / PDF</span>
+            </div>
+            <h3>Sınıf Afişi &amp; Öğrenci Cep Rehberi</h3>
+            <p>2 sayfa A4 baskıya hazır infografik afiş, Almanca sınır cümleleri tablosu, doldurulabilir kişisel yardım haritası ve sessiz bireysel görüşme kuponu.</p>
+            <div class="card-meta">
+              <span class="meta-tag">PDF Kaydet</span>
+              <span class="meta-tag">Görüşme Kuponu</span>
+            </div>
+          </div>
+          <div class="card-cta">
+            <span>Baskı Setini Aç</span>
+            <span>→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ALTIN İLKELER & DESTEK HATLARI -->
+    <section class="section" id="destek">
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>🌟 Rehberlik Oturumunun 4 Altın İlkesi</h3>
+          <div class="principles">
+            <div>1. Yardım istemek ispiyonculuk değildir.</div>
+            <div>2. Zorbalığın sorumluluğu maruz kalan kişiye ait değildir.</div>
+            <div>3. Herkes güvende olma hakkına sahiptir.</div>
+            <div>4. Zorbalığı durdurmak yetişkinlerin de sorumluluğudur.</div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:12px;">
+            🛡️ Kişisel deneyim paylaşımı zorunlu değildir; isteyen öğrenciler için bireysel görüşme olanağı sunulur. İlk başvurulan yetişkin yardımcı olmazsa başka bir güvenilir yetişkine başvurulur.
+          </p>
+        </div>
+
+        <div class="info-box">
+          <h3>📞 Hızlı Destek &amp; Acil Yardım Kaynakları</h3>
+          <div class="help-pills">
+            <div class="help-pill">
+              <strong>116 111</strong>
+              <span>Nummer gegen Kummer</span>
+              <small>Çocuk &amp; genç danışma hattı (ücretsiz, anonim)</small>
+            </div>
+            <div class="help-pill">
+              <strong>juuport.de</strong>
+              <span>JUUUPORT</span>
+              <small>Siber zorbalık ve dijital sorunlar için destek</small>
+            </div>
+            <div class="help-pill">
+              <strong>SIBUZ</strong>
+              <span>&amp; Okul Destek Ekibi</span>
+              <small>Klassenleitung • Vertrauenslehrkraft • Schulsozialarbeit</small>
+            </div>
+            <div class="help-pill">
+              <strong>110 / 112</strong>
+              <span>Acil Durumlar</span>
+              <small>110: Acil tehlikede polis • 112: Acil sağlık yardımı</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>Akran Zorbalığı — Fark et, kendini koru, harekete geç!</strong> • 12–16 Yaş Rehberlik &amp; Online Eğitim Materyalleri
+  </footer>
+
+</body>
+</html>

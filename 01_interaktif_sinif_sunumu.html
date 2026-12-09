@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akran Zorbalığı — İnteraktif Sınıf Sunumu (12–16 Yaş)</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --navy-dark: #10233f;
+      --teal: #208a80;
+      --teal-soft: #e6f4f2;
+      --amber: #d98a1c;
+      --amber-soft: #fef6e4;
+      --coral: #c94a4a;
+      --coral-soft: #fcecec;
+      --purple: #6b4fa1;
+      --purple-soft: #f2eef9;
+      --blue-soft: #e9f2fc;
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6676;
+      --border: #dce3ec;
+      --shadow: 0 12px 32px rgba(16, 35, 63, 0.10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #e8eff7 0%, #f5f8fb 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      height: 60px;
+      background: var(--navy-dark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      gap: 16px;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      background: var(--teal);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .timer-box.warning { background: var(--amber); color: #111; }
+    .timer-box.done { background: var(--coral); color: #fff; }
+
+    .btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.18s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.26); }
+    .btn:active { transform: scale(0.97); }
+    .btn.active { background: var(--teal); }
+    .btn-sm { padding: 4px 9px; font-size: 12px; }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 5px;
+      background: #d3dde8;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #38b2ac);
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+
+    /* Main Stage */
+    .stage-wrap {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 32px;
+      overflow-y: auto;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 560px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 40px 48px;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .slide.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .step-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .slide-title {
+      font-size: 32px;
+      line-height: 1.2;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .slide-duration {
+      background: var(--bg);
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Hero Slide */
+    .hero-slide {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #23537a 100%);
+      color: #fff;
+      justify-content: center;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-slide::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(32, 138, 128, 0.32), transparent 70%);
+      right: -80px;
+      bottom: -120px;
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      width: fit-content;
+    }
+
+    .hero-title {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 24px;
+      color: #cce8e5;
+      font-weight: 500;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 820px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .hero-card strong { display: block; font-size: 18px; margin-bottom: 4px; }
+    .hero-card span { font-size: 14px; color: #dbe7f3; }
+
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .card ul { padding-left: 18px; }
+    .card li { margin-bottom: 6px; }
+
+    .card.teal { background: var(--teal-soft); border-color: #b7e2dc; }
+    .card.amber { background: var(--amber-soft); border-color: #f3d79d; }
+    .card.coral { background: var(--coral-soft); border-color: #f0bcbc; }
+    .card.purple { background: var(--purple-soft); border-color: #d6c8ef; }
+    .card.blue { background: var(--blue-soft); border-color: #bdd7f5; }
+
+    .callout {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 14px;
+      font-size: 16px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .callout.soft {
+      background: var(--amber-soft);
+      color: #5b3b06;
+      border-left: 5px solid var(--amber);
+    }
+
+    .callout-icon { font-size: 24px; flex-shrink: 0; }
+
+    /* Interactive Reveal Items */
+    .reveal-btn {
+      background: var(--surface);
+      border: 2px dashed #b9c8d8;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 15px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .reveal-btn:hover { border-color: var(--teal); background: #f8fcfb; }
+    .reveal-btn.revealed {
+      border-style: solid;
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .reveal-btn .answer {
+      display: none;
+      margin-top: 8px;
+      font-weight: 400;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .reveal-btn.revealed .answer { display: block; }
+
+    /* Iceberg Visual */
+    .iceberg-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .iceberg-diagram {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #9cc3df;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .iceberg-top {
+      background: linear-gradient(180deg, #e7f4ff 0%, #cce7fb 100%);
+      padding: 20px;
+      border-bottom: 4px dashed #1f6fa8;
+      position: relative;
+    }
+
+    .iceberg-bottom {
+      background: linear-gradient(180deg, #1b4f7a 0%, #102b47 100%);
+      color: #fff;
+      padding: 22px 20px;
+      flex: 1;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy);
+    }
+
+    .iceberg-bottom .chip {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* German Phrases */
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .phrase-card {
+      background: #fff;
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .phrase-card:hover { transform: translateY(-2px); background: var(--blue-soft); }
+    .phrase-de { font-weight: 800; color: var(--navy); font-size: 14px; margin-bottom: 6px; }
+    .phrase-tr { font-size: 13px; color: var(--muted); }
+
+    /* Timeline / Agenda */
+    .agenda-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .agenda-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg);
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .agenda-time {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      min-width: 64px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* Teacher Notes Drawer */
+    .notes-panel {
+      width: 340px;
+      background: #fffdf7;
+      border-left: 2px solid #e7d9b8;
+      padding: 22px;
+      overflow-y: auto;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .notes-panel.open { display: block; }
+    .notes-panel h4 {
+      color: #6b4b09;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #eadcb9;
+      padding-bottom: 8px;
+    }
+
+    .notes-panel p, .notes-panel li {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #3d3526;
+      margin-bottom: 10px;
+    }
+
+    .notes-panel ul { padding-left: 18px; }
+
+    /* Bottom Navigation */
+    .bottombar {
+      height: 58px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nav-btn.secondary { background: var(--bg); color: var(--navy); border: 1px solid var(--border); }
+
+    .slide-counter {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dot-nav { display: flex; gap: 6px; align-items: center; }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dot.active { background: var(--teal); width: 24px; border-radius: 999px; }
+
+    @media (max-width: 960px) {
+      .grid-3, .grid-4, .grid-5, .phrase-grid, .iceberg-wrap, .hero-meta, .agenda-list {
+        grid-template-columns: 1fr;
+      }
+      .slide { padding: 24px; min-height: auto; }
+      .slide-title { font-size: 24px; }
+      .hero-title { font-size: 34px; }
+      body { overflow: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <a href="./index.html" class="btn" style="text-decoration:none;">← Ana Sayfa</a>
+      <span class="brand-badge">12–16 YAŞ • 35 DK</span>
+      <span>Akran Zorbalığı — İnteraktif Sınıf Sunumu</span>
+    </div>
+    <div class="topbar-controls">
+      <div class="timer-box" id="timerBox" title="Bu bölüm için önerilen süre">
+        <span>⏱</span>
+        <span id="timerDisplay">05:00</span>
+        <button class="btn btn-sm" id="timerToggle">Başlat</button>
+        <button class="btn btn-sm" id="timerReset">Sıfırla</button>
+      </div>
+      <button class="btn" id="notesToggle">📋 Öğretmen Notları</button>
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Stage & Teacher Notes -->
+  <div class="stage-wrap">
+    <main class="stage">
+
+      <!-- SLIDE 1: KAPAK -->
+      <section class="slide hero-slide active" data-minutes="0" data-notes="
+        <h4>Oturuma Giriş</h4>
+        <ul>
+          <li>4–5 kişilik sabit gruplar oluşturun; öğrenciler yerlerinden kalkmadan çalışır.</li>
+          <li>Her gruba 5 adet A3 çalışma zemini, kesilmiş A4 kartlar, numaralı zarflar ve yapıştırıcı verilir.</li>
+          <li><strong>Güvenli Alan Kuralı:</strong> Kişisel deneyim paylaşımı zorunlu değildir; isteyen öğrenciler oturum sonrası bireysel görüşme yapabilir.</li>
+        </ul>
+      ">
+        <div>
+          <div class="hero-kicker">Rehberlik &amp; Psikolojik Danışmanlık Oturumu</div>
+          <h1 class="hero-title">Akran Zorbalığı</h1>
+          <p class="hero-sub">Fark et, kendini koru, harekete geç!</p>
+          <div class="hero-meta">
+            <div class="hero-card">
+              <strong>1. Fark Et</strong>
+              <span>Şaka, anlaşmazlık ve zorbalığı ayırt et; türlerini ve belirtilerini tanı.</span>
+            </div>
+            <div class="hero-card">
+              <strong>2. Kendini Koru</strong>
+              <span>Güvenli sınırlar koy, riskli hamlelerden kaçın, kanıtları sakla.</span>
+            </div>
+            <div class="hero-card">
+              <strong>3. Harekete Geç</strong>
+              <span>Tanık olduğunda destek ol; okul içi ve dışı yardım kaynaklarını bil.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: OTURUM AKIŞI -->
+      <section class="slide" data-minutes="0" data-notes="
+        <h4>35 Dakikalık Plan</h4>
+        <p>Üst çubuktaki geri sayım sayacı her slayta geçtiğinizde o etkinliğin önerilen süresine otomatik ayarlanır.</p>
+        <p><strong>Çalışma Düzeni:</strong> 4–5 kişilik sabit gruplar, yerinden kalkmadan çalışma.</p>
+      ">
+        <div class="slide-header">
+          <div>
+            <span class="step-tag">Yol Haritamız</span>
+            <h2 class="slide-title">Bugün 35 Dakikada Neler Yapacağız?</h2>
+          </div>
+          <span class="slide-duration">Toplam 35 dk</span>
+        </div>
+        <div class="slide-body">
+          <div class="agenda-list">
+            <div class="agenda-item">
+              <div class="agenda-time">5 dk</div>
+              <div><strong>1. Şaka mı, anlaşmazlık mı, zorbalık mı?</strong><br><span style="color:var(--muted);font-size:14px;">Olay kartlarını tartışıp 3 sütuna ayırma</span></div>
+            </div>
+            <div class="agenda-item">
+              <div class="agenda-time">7 dk</div>
+              <div><strong>2. Zorbalık Dedektifleri</strong><br><span style="color:var(--muted);font-size:14px;">5 zorbalık türü ve 3 temel ipucu</span></div>
+            </div>
+            <div class="agenda-item">
+              <div class="agenda-time">5 dk</div>
+              <div><strong>3. Görünmeyen Buzdağı</strong><br><span style="color:var(--muted);font-size:14px;">Dışarıdan görünenler ve iç dünyadaki duygular</span></div>
+            </div>
+            <div class="agenda-item">
+              <div class="agenda-time">8 dk</div>
+              <div><strong>4. Hamleni Seç!</strong><br><span style="color:var(--muted);font-size:14px;">Senaryolara güvenli müdahale &amp; sınır cümleleri</span></div>
+            </div>
+            <div class="agenda-item">
+              <div class="agenda-time">5 dk</div>
+              <div><strong>5. Yardım Haritamız</strong><br><span style="color:var(--muted);font-size:14px;">Okulda, okul dışında ve uzman destek kurumları</span></div>
+            </div>
+            <div class="agenda-item">
+              <div class="agenda-time">5 dk</div>
+              <div><strong>6. Genel Değerlendirme</strong><br><span style="color:var(--muted);font-size:14px;">Temel ilkeler ve kapanış</span></div>
+            </div>
+          </div>
+          <div class="callout soft">
+            <span class="callout-icon">🛡️</span>
+            <div><strong>Güvenli Oturum İlkesi:</strong> Kimse kendi yaşadığı zor bir olayı sınıfta anlatmak zorunda değildir. Konuşmak isteyenler için oturum sonrasında bireysel görüşme olanağı vardır.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: ETKİNLİK 1 -->
+      <section class="slide" data-minutes="5" data-notes="
+        <h4>1. Etkinlik: Şaka mı, anlaşmazlık mı, zorbalık mı? (5 dk)</h4>
+        <ul>
+          <li>3 dk grup çalışması (9 olay kartı, 3 sütunlu A3 zemin), 2 dk gerekçe değerlendirmesi.</li>
+          <li>Kartların dağılımını önceden açıklamayın.</li>
+          <li><strong>Cevap Anahtarı:</strong> Şaka: 1, 4, 7 | Anlaşmazlık: 2, 5, 8 | Zorbalık: 3, 6, 9.</li>
+          <li><strong>Vurgu:</strong> Tek seferlik zarar verici davranışlar da ciddiye alınır!</li>
+        </ul>
+      ">
+        <div class="slide-header">
+          <div>
+            <span class="step-tag">Etkinlik 01</span>
+            <h2 class="slide-title">Şaka mı, Anlaşmazlık mı, Zorbalık mı?</h2>
+          </div>
+          <span class="slide-duration">5 dk (3 dk grup + 2 dk paylaşım)</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card teal">
+              <h3>😊 Şaka</h3>
+              <p>Karşılıklı rıza vardır. İki taraf da gerçekten eğlenir; biri rahatsız olduğunda hemen durulur.</p>
+            </div>
+            <div class="card amber">
+              <h3>⚖️ Anlaşmazlık</h3>
+              <p>Eşit güçteki kişiler arasında fikir, kural veya eşya paylaşımı konusunda yaşanan normal çatışmadır.</p>
+            </div>
+            <div class="card coral">
+              <h3>🚫 Zorbalık</h3>
+              <p>Güç dengesizliği bulunan bir ilişkide tekrarlanan (veya tekrarlanma olasılığı olan), kasıtlı zarar verici davranıştır.</p>
+            </div>
+          </div>
+          <div class="grid-3">
+            <button class="reveal-btn" onclick="this.classList.toggle('revealed')">
+              💬 Bir şakanın sınırı nerede biter?
+              <div class="answer">Karşıdaki kişi rahatsız olduğu, incindiği veya "dur" dediği anda şaka biter.</div>
+            </button>
+            <button class="reveal-btn" onclick="this.classList.toggle('revealed')">
+              💬 Herkesin gülmesi davranışı eğlenceli yapar mı?
+              <div class="answer">Hayır. Hedef alınan kişi eğlenmiyorsa, başkalarının gülmesi o davranışı şaka yapmaz.</div>
+            </button>
+            <button class="reveal-btn" onclick="this.classList.toggle('revealed')">
+              💬 Tek seferlik zarar verici davranış önemsiz midir?
+              <div class="answer">Hayır! Zorbalık tanımı tekrarlanmayı içerse de, tek seferlik zarar verici davranışlar da mutlaka ciddiye alınır.</div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: ETKİNLİK 2 — TÜRLER -->
+      <section class="slide" data-minutes="7" data-notes="
+        <h4>2. Etkinlik: Zorbalık Dedektifleri (7 dk)</h4>
+        <ul>
+          <li><strong>A Zarfı (10 olay kartı):</strong> 5 türe veya 'Birden Fazla Tür' alanına yerleştirilir.</li>
+          <li>Ayrımcı zorbalık diğer türlerle sıkça örtüşür (ör. aksanla alay = Sözel + Ayrımcı; köken nedeniyle dışlama = Sosyal + Ayrımcı).</li>
+          <li><strong>Tartışma soruları:</strong> Olayların ortak özellikleri neler? Kişi neden kendisini savunmakta zorlanabilir? Hangi davranışlar kolay fark edilmez?</li>
+        </ul>
+      ">
+        <div class="slide-header">
+          <div>
+            <span class="step-tag">Etkinlik 02 • Bölüm A</span>
+            <h2 class="slide-title">Zorbalık Dedektifleri: 5 Zorbalık Türü</h2>
+          </div>
+          <span class="slide-duration">7 dk</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-5">
+            <div class="card teal">
+              <h3>Fiziksel</h3>
+              <p>İtme, vurma, eşyalara zarar verme, çantayı saklama.</p>
+            </div>
+            <div class="card amber">
+              <h3>Sözel</h3>
+              <p>Hakaret, istenmeyen lakap takma, alay etme, tehdit.</p>
+            </div>
+            <div class="card coral">
+              <h3>Sosyal</h3>
+              <p>Dışlama, arkadaş olunmasını engelleme, asılsız söylenti yayma.</p>
+            </div>
+            <div class="card blue">
+              <h3>Siber</h3>
+              <p>Çevrim içi aşağılama, izinsiz görüntü paylaşma, sahte hesapla rahatsız etme.</p>
+            </div>
+            <div class="card purple">
+              <h3>Ayrımcı</h3>
+              <p>Dil, aksan, köken, görünüş, inanç veya engel nedeniyle hedef alma.</p>
+            </div>
+          </div>
+          <div class="callout">
+            <span class="callout-icon">🔎</span>
+            <div><strong>Dedektif Notu:</strong> Bir olay birden fazla türe girebilir! Örneğin bir öğrencinin aksanıyla sürekli alay etmek hem <strong>sözel</strong> hem <strong>ayrımcı</strong> zorbalıktır.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: ETKİNLİK 2 — 3 İPUCU -->
+      <section class="slide" data-minutes="0" data-notes="
+        <h4>B Zarfı: 3 Temel İpucu</h4>
+        <ul>
+          <li><strong>Doğru 3 İpucu:</strong> Tekrarlanma (veya tekrarlanma olasılığı), Güç dengesizliği, Zarar verme amacı.</li>
+          <li><strong>Zorunlu olmayan çeldiriciler:</strong> Fiziksel temas, internet kullanımı, yüksek sesle konuşma, kalabalık ortam, fikir ayrılığı.</li>
+          <li>İpuçlarına tıklayarak sınıfla birlikte açabilirsiniz.</li>
+        </ul>
+      ">
+        <div class="slide-header">
+          <div>
+            <span class="step-tag">Etkinlik 02 • Bölüm B</span>
+            <h2 class="slide-title">Zorbalığın 3 Temel İpucu</h2>
+          </div>
+          <span class="slide-duration">B Zarfı Kontrolü</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <button class="reveal-btn" onclick="this.classList.toggle('revealed')">
+              1. İPUCU (Görmek için tıkla)
+              <div class="answer"><strong style="font-size:18px;color:var(--navy);">Tekrarlanma</strong><br>Davranışın sürekli olması veya tekrarlanma olasılığının bulunması.</div>
+            </button>
+            <button class="reveal-btn" onclick="this.classList.toggle('revealed')">
+              2. İPUCU (Görmek için tıkla)
+              <div class="answer"><strong style="font-size:18px;color:var(--navy);">Güç Dengesizliği</strong><br>Sayıca üstünlük, fiziksel güç, popülerlik veya dijital erişim nedeniyle kişinin kendini savunmakta zorlanması.</div>
+            </button>
+            <button class="reveal-btn" onclick="this.classList.toggle('revealed')">
+              3. İPUCU (Görmek için tıkla)
+              <div class="answer"><strong style="font-size:18px;color:var(--navy);">Zarar Verme Amacı</strong><br>Karşıdaki kişiyi kasıtlı olarak üzmek, küçültmek, korkutmak veya dışlamak.</div>
+            </button>
+          </div>
+          <div class="card">
+            <h3>⚠️ Zorunlu Olmayanlar (Çeldiriciler)</h3>
+            <p>Zorbalık olması için <strong>fiziksel temas</strong>, <strong>internet kullanımı</strong>, <strong>yüksek sesle konuşma</strong> veya <strong>kalabalık ortam</strong> şart değildir. Sessiz bir dışlama ya da fısıltıyla yayılan bir söylenti de zorbalıktır.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: ETKİNLİK 3 — BUZDAĞI -->
+      <section class="slide" data-minutes="5" data-notes="
+        <h4>3. Etkinlik: Görünmeyen Buzdağı (5 dk)</h4>
+        <ul>
+          <li>Öğrenciler 10 kartı Suyun Üstü (gözlenebilen davranışlar) ve Suyun Altı (iç dünyadaki duygular) olarak ayırır.</li>
+          <li><strong>Diğer olası belirtiler:</strong> Baş veya karın ağrısı, mesajlardan sonra huzursuzluk.</li>
+          <li><strong>Önemli uyarı:</strong> Bunlar tek başına zorbalığın kesin kanıtı değildir.</li>
+          <li><strong>Tartışma:</strong> Bir arkadaşımızın gülmesi rahatsız olmadığı anlamına gelir mi? Zorbalığa uğrayan biri neden anlatmak istemeyebilir?</li>
+        </ul>
+      ">
+        <div class="slide-header">
+          <div>
+            <span class="step-tag">Etkinlik 03</span>
+            <h2 class="slide-title">Görünmeyen Buzdağı</h2>
+          </div>
+          <span class="slide-duration">5 dk</span>
+        </div>
+        <div class="slide-body">
+          <div class="iceberg-wrap">
+            <div class="iceberg-diagram">
+              <div class="iceberg-top">
+                <strong style="color:var(--navy);font-size:16px;">▲ SUYUN ÜSTÜ • Gözlenebilen Davranışlar</strong>
+                <div class="chip-list">
+                  <span class="chip">Ağlama</span>
+                  <span class="chip">Teneffüste yalnız kalma</span>
+                  <span class="chip">Okula gitmek istememe</span>
+                  <span class="chip">Etkinliklerden uzaklaşma</span>
+                  <span class="chip">Eşyaların sık kaybolması</span>
+                  <span class="chip">Baş/karın ağrısı</span>
+                  <span class="chip">Mesajlardan sonra huzursuzluk</span>
+                </div>
+              </div>
+              <div class="iceberg-bottom">
+                <strong style="font-size:16px;">▼ SUYUN ALTI • İç Dünyadaki Duygular</strong>
+                <div class="chip-list">
+                  <span class="chip">Korku</span>
+                  <span class="chip">Utanma</span>
+                  <span class="chip">Çaresizlik</span>
+                  <span class="chip">Güvensizlik</span>
+                  <span class="chip">Yalnızlık hissi</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px;justify-content:center;">
+              <div class="card amber">
+                <h3>🤔 Düşünelim</h3>
+                <ul>
+                  <li>Bir arkadaşımızın gülmesi, gerçekten rahatsız olmadığı anlamına gelir mi?</li>
+                  <li>Zorbalığa uğrayan biri neden bunu anlatmak istemeyebilir?</li>
+                </ul>
+              </div>
+              <div class="callout soft">
+                <span class="callout-icon">💡</span>
+                <div>Bu belirtiler dikkat etmemiz gereken ipuçlarıdır; ancak <strong>tek başına zorbalığın kesin kanıtı değildir</strong>. En doğrusu yargılamadan, nazikçe sormak ve destek olmaktır.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: ETKİNLİK 4 — HAMLENİ SEÇ -->
+      <section class="slide" data-minutes="8" data-notes="
+        <h4>4. Etkinlik: Hamleni Seç! (8 dk)</h4>
+        <ul>
+          <li>Her gruba 1 senaryo kartı ve 10 hamle kartı verilir. Güvenli 3 hamle seçilir, sıralanır ve gerekçelendirilir.</li>
+          <li>Tek bir doğru sıra yoktur; <strong>güvenlik önceliklidir</strong>.</li>
+          <li><strong>Riskli/etkisiz hamleler:</strong> 'Karşılık ver' (şiddeti tırmandırabilir), 'Görmezden gel' ve 'Gülerek geçiştir' (tek başına yeterli değildir).</li>
+          <li>Fiziksel karşılık vermek zorunda değilsin; tehlikeli olaya tanık olarak fiziksel müdahale etmek gerekmez.</li>
+        </ul>
+      ">
+        <div class="slide-header">
+          <div>
+            <span class="step-tag">Etkinlik 04</span>
+            <h2 class="slide-title">Hamleni Seç! 4 Güvenli Adım</h2>
+          </div>
+          <span class="slide-duration">8 dk</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-4">
+            <div class="card teal">
+              <h3>1. DUR DE</h3>
+              <p><strong>Güvenliyse</strong> net ve kısa bir sınır koy: <em>"Bunu istemiyorum."</em> Fiziksel karşılık vermek zorunda değilsin.</p>
+            </div>
+            <div class="card blue">
+              <h3>2. UZAKLAŞ</h3>
+              <p>Kendini güvende hissedeceğin bir ortama, arkadaşlarının veya bir yetişkinin yanına geç.</p>
+            </div>
+            <div class="card amber">
+              <h3>3. KAYDET</h3>
+              <p>Tarih, olay ve tanıkları not et. Siber zorbalıkta ekran görüntüsünü/kanıtı <strong>sakla ama yayma</strong>; bildir ve engelle.</p>
+            </div>
+            <div class="card purple">
+              <h3>4. ANLAT</h3>
+              <p>Güvenilir bir yetişkine başvur. Yardım istemek güçlülüktür, <strong>ispiyonculuk değildir</strong>.</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>👀 Tanık (Seyirci) Olarak Ne Yapabilirsin?</h3>
+            <p>Alaya katılma • Görüntüleri paylaşma • Arkadaşının yanında dur • Güvenilir bir yetişkine haber ver • <strong>Tehlikeli bir olaya fiziksel olarak müdahale etmek zorunda değilsin.</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: ALMANCA SINIR CÜMLELERİ -->
+      <section class="slide" data-minutes="0" data-notes="
+        <h4>Almanca Sınır Cümleleri Pratiği</h4>
+        <p>Öğrencilerle cümleleri kısa ve net bir ses tonuyla (bağırmadan ama kararlı) birlikte tekrar edebilirsiniz.</p>
+        <p>Özellikle son cümle ('Das passiert nicht zum ersten Mal') yetişkine durumu aktarırken tekrarlanmayı vurgulamak için çok etkilidir.</p>
+      ">
+        <div class="slide-header">
+          <div>
+            <span class="step-tag">Etkinlik 04 • Sınır Koyma Pratiği</span>
+            <h2 class="slide-title">Okulda Kullanabileceğin Almanca Sınır Cümleleri</h2>
+          </div>
+          <span class="slide-duration">Kısa &amp; Net</span>
+        </div>
+        <div class="slide-body">
+          <p style="font-size:16px;color:var(--muted);">Güvenli olduğu durumlarda sakin, net bir ses tonuyla sınır koymak veya yetişkinden destek istemek için:</p>
+          <div class="phrase-grid">
+            <div class="phrase-card">
+              <div class="phrase-de">„Stopp, das möchte ich nicht.“</div>
+              <div class="phrase-tr">Dur, bunu istemiyorum.</div>
+            </div>
+            <div class="phrase-card">
+              <div class="phrase-de">„Das ist nicht lustig.“</div>
+              <div class="phrase-tr">Bu komik değil.</div>
+            </div>
+            <div class="phrase-card">
+              <div class="phrase-de">„Fass mich nicht an.“</div>
+              <div class="phrase-tr">Bana dokunma.</div>
+            </div>
+            <div class="phrase-card">
+              <div class="phrase-de">„Ich brauche Hilfe.“</div>
+              <div class="phrase-tr">Yardıma ihtiyacım var.</div>
+            </div>
+            <div class="phrase-card">
+              <div class="phrase-de">„Das passiert nicht zum ersten Mal.“</div>
+              <div class="phrase-tr">Bu ilk kez olmuyor.</div>
+            </div>
+          </div>
+          <div class="callout">
+            <span class="callout-icon">🗣️</span>
+            <div><strong>İpucu:</strong> Uzun tartışmalara girmek zorunda değilsin. Kısa cümleni söyle, güvenli bir yere uzaklaş ve durumu bir yetişkine anlat.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: ETKİNLİK 5 — YARDIM HARİTAMIZ -->
+      <section class="slide" data-minutes="5" data-notes="
+        <h4>5. Etkinlik: Yardım Haritamız (5 dk)</h4>
+        <ul>
+          <li>Yardım kartlarını Okulda / Okul Dışında / Uzman Kurumlar başlıklarına yapıştırın.</li>
+          <li><strong>Kritik Kural:</strong> Başvurduğun ilk kişi yardımcı olmazsa, başka bir güvenilir yetişkine başvur!</li>
+          <li>Okulunuzdaki Vertrauenslehrkraft ve Schulsozialarbeit isimlerini tahtaya yazmanız çok faydalı olur.</li>
+        </ul>
+      ">
+        <div class="slide-header">
+          <div>
+            <span class="step-tag">Etkinlik 05</span>
+            <h2 class="slide-title">Yardım Haritamız: Yalnız Değilsin!</h2>
+          </div>
+          <span class="slide-duration">5 dk</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card teal">
+              <h3>🏫 Okulda</h3>
+              <ul>
+                <li><strong>Klassenleitung</strong> (Sınıf öğretmeni)</li>
+                <li><strong>Vertrauenslehrkraft</strong> (Güven öğretmeni)</li>
+                <li><strong>Schulsozialarbeit</strong> (Okul sosyal çalışmacısı)</li>
+                <li><strong>Schulleitung</strong> (Okul yönetimi)</li>
+              </ul>
+            </div>
+            <div class="card amber">
+              <h3>🏠 Okul Dışında</h3>
+              <ul>
+                <li><strong>Anne / Baba</strong> ve aile büyükleri</li>
+                <li><strong>Güvenilen bir yetişkin</strong> (antrenör, akraba, gençlik merkezi çalışanı vb.)</li>
+              </ul>
+            </div>
+            <div class="card coral">
+              <h3>📞 Uzman Kurumlar &amp; Acil</h3>
+              <ul>
+                <li><strong>SIBUZ</strong> &amp; <strong>Schulaufsicht</strong></li>
+                <li><strong>116 111</strong> — Nummer gegen Kummer (Ücretsiz &amp; anonim)</li>
+                <li><strong>JUUUPORT</strong> (juuport.de) — Siber zorbalık desteği</li>
+                <li><strong>110</strong> Polis • <strong>112</strong> Acil Sağlık</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout soft">
+            <span class="callout-icon">🔁</span>
+            <div><strong>Unutma:</strong> Başvurduğun ilk yetişkin seni yeterince dinlemez veya yardımcı olmazsa, <strong>vazgeçme — başka bir güvenilir yetişkine başvur!</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: GENEL DEĞERLENDİRME -->
+      <section class="slide" data-minutes="5" data-notes="
+        <h4>Genel Değerlendirme ve Kapanış (5 dk)</h4>
+        <ul>
+          <li><strong>Kapanış Soruları:</strong> Bugün öğrendiğimiz 3 ipucu nedir? Bir arkadaşımıza nasıl destek olabiliriz? İlk yardım isteğimiz sonuç vermezse ne yaparız?</li>
+          <li><strong>Kapanış Mesajı:</strong> Yardım istemek ispiyonculuk değildir. Zorbalığın sorumluluğu maruz kalan kişiye ait değildir. Zorbalığı durdurmak yetişkinlerin de sorumluluğudur.</li>
+          <li>Oturum bitiminde bireysel görüşme isteyen öğrencilerin size nasıl ulaşabileceğini hatırlatın.</li>
+        </ul>
+      ">
+        <div class="slide-header">
+          <div>
+            <span class="step-tag">Kapanış</span>
+            <h2 class="slide-title">Genel Değerlendirme &amp; Aklımızda Kalanlar</h2>
+          </div>
+          <span class="slide-duration">5 dk</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card blue">
+              <h3>❓ Soru 1</h3>
+              <p>Bugün öğrendiğimiz <strong>3 temel zorbalık ipucu</strong> nedir?</p>
+            </div>
+            <div class="card teal">
+              <h3>❓ Soru 2</h3>
+              <p>Zorbalığa uğrayan bir arkadaşımıza <strong>güvenli şekilde</strong> nasıl destek olabiliriz?</p>
+            </div>
+            <div class="card amber">
+              <h3>❓ Soru 3</h3>
+              <p>İlk yardım isteğimiz sonuç vermezse <strong>ne yaparız</strong>?</p>
+            </div>
+          </div>
+          <div class="callout" style="flex-direction:column;align-items:flex-start;gap:8px;">
+            <div style="font-size:18px;font-weight:800;">🌟 4 Altın İlke</div>
+            <div>• <strong>Yardım istemek ispiyonculuk değildir.</strong></div>
+            <div>• <strong>Zorbalığın sorumluluğu maruz kalan kişiye ait değildir.</strong></div>
+            <div>• <strong>Herkes güvende olma hakkına sahiptir.</strong></div>
+            <div>• <strong>Zorbalığı durdurmak yetişkinlerin de sorumluluğudur.</strong></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Teacher Notes Drawer -->
+    <aside class="notes-panel" id="notesPanel">
+      <div id="notesContent"></div>
+    </aside>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <footer class="bottombar">
+    <button class="nav-btn secondary" id="prevBtn">← Önceki</button>
+    <div style="display:flex;align-items:center;gap:16px;">
+      <div class="dot-nav" id="dotNav"></div>
+      <span class="slide-counter" id="slideCounter">1 / 10</span>
+    </div>
+    <button class="nav-btn" id="nextBtn">Sonraki →</button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const dotNav = document.getElementById('dotNav');
+    const notesPanel = document.getElementById('notesPanel');
+    const notesContent = document.getElementById('notesContent');
+    const notesToggle = document.getElementById('notesToggle');
+
+    // Timer state
+    const timerBox = document.getElementById('timerBox');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerToggle = document.getElementById('timerToggle');
+    const timerReset = document.getElementById('timerReset');
+
+    let current = 0;
+    let remainingSeconds = 300;
+    let defaultSeconds = 300;
+    let timerInterval = null;
+
+    // Create dots
+    slides.forEach((_, idx) => {
+      const d = document.createElement('button');
+      d.className = 'dot' + (idx === 0 ? ' active' : '');
+      d.title = `Slayt ${idx + 1}`;
+      d.onclick = () => goToSlide(idx);
+      dotNav.appendChild(d);
+    });
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerToggle.textContent = 'Başlat';
+    }
+
+    function setTimerForSlide(minutes) {
+      stopTimer();
+      defaultSeconds = minutes > 0 ? minutes * 60 : 300;
+      remainingSeconds = defaultSeconds;
+      updateTimerUI();
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(remainingSeconds);
+      timerBox.classList.remove('warning', 'done');
+      if (remainingSeconds === 0) {
+        timerBox.classList.add('done');
+      } else if (remainingSeconds <= 60) {
+        timerBox.classList.add('warning');
+      }
+    }
+
+    timerToggle.onclick = () => {
+      if (timerInterval) {
+        stopTimer();
+      } else {
+        if (remainingSeconds === 0) remainingSeconds = defaultSeconds;
+        timerToggle.textContent = 'Duraklat';
+        timerInterval = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds--;
+            updateTimerUI();
+          } else {
+            stopTimer();
+          }
+        }, 1000);
+      }
+    };
+
+    timerReset.onclick = () => {
+      stopTimer();
+      remainingSeconds = defaultSeconds;
+      updateTimerUI();
+    };
+
+    notesToggle.onclick = () => {
+      notesPanel.classList.toggle('open');
+      notesToggle.classList.toggle('active');
+    };
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+
+      // Update nav
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+      slideCounter.textContent = `${current + 1} / ${slides.length}`;
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+
+      Array.from(dotNav.children).forEach((d, idx) => {
+        d.classList.toggle('active', idx === current);
+      });
+
+      // Update notes
+      notesContent.innerHTML = slides[current].dataset.notes || '<p>Bu slayt için ek not yok.</p>';
+
+      // Update timer
+      const mins = parseInt(slides[current].dataset.minutes || '0', 10);
+      setTimerForSlide(mins);
+    }
+
+    prevBtn.onclick = () => goToSlide(current - 1);
+    nextBtn.onclick = () => goToSlide(current + 1);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') goToSlide(current + 1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') goToSlide(current - 1);
+    });
+
+    // Init
+    goToSlide(0);
+  </script>
+</body>
+</html>
