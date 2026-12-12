@@ -139,7 +139,7 @@ const TOUR=[
 
 // ---------- Sahne ----------
 let renderer;
-try{if(!window.THREE)throw 0;renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true})}
+try{if(!window.THREE)throw 0;renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,logarithmicDepthBuffer:true})}
 catch(e){$('#load').textContent='3B görünüm bu cihazda açılamadı (WebGL gerekli).';throw e}
 $('#load').remove();
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -156,7 +156,7 @@ const sun=new THREE.DirectionalLight(0xfff6e8,.65);
 sun.position.set(22,34,36);sun.target.position.set(4,0,16);
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-36,right:36,top:36,bottom:-36,near:1,far:120});
-sun.shadow.bias=-.0006;scene.add(sun,sun.target);
+sun.shadow.bias=-.0003;sun.shadow.normalBias=.03;scene.add(sun,sun.target);
 
 // Doku üretimi
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -191,11 +191,11 @@ const ceilMat=new THREE.MeshStandardMaterial({color:0xf7f7f4,roughness:1,emissiv
 for(const r of rooms){
  if(r.t==='stair')continue;
  const w=r.x1-r.x0,d=r.z1-r.z0,cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,[tk,rep,rough]=FT[r.t];
- B(w,.3,d,cx,cz,0xb9b3a7,-.3,false);
+ B(w,.28,d,cx,cz,0xb9b3a7,-.3,false);
  const geo=new THREE.PlaneGeometry(w,d),uv=geo.attributes.uv;
  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/rep,uv.getY(i)*d/rep);
  const f=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:TX[tk],roughness:rough,color:r.t==='tech'?0xb0b4b8:0xffffff}));
- f.rotation.x=-PI/2;f.position.set(cx,.002,cz);f.receiveShadow=true;f.userData.r=r.alias?byId(r.alias):r;
+ f.rotation.x=-PI/2;f.position.set(cx,.004,cz);f.receiveShadow=true;f.userData.r=r.alias?byId(r.alias):r;
  scene.add(f);floors.push(f);
  const c=new THREE.Mesh(new THREE.PlaneGeometry(w,d),ceilMat);c.rotation.x=PI/2;c.position.set(cx,H-.005,cz);ceil.add(c);
  const nx=Math.max(1,Math.round(w/2.1)),nz=Math.max(1,Math.round(d/2.1));
@@ -358,16 +358,16 @@ function plane(x0,z0,x1,z1,m,y,rp){
 }
 plane(-90,-70,100,110,0x9db283,GY);
 const asph=new THREE.MeshStandardMaterial({map:TX.asphalt,roughness:.95});
-plane(-11,-70,-3.5,110,asph,GY+.01,4);plane(-90,34,-11,41,asph,GY+.01,4);plane(-3.5,34,100,41,asph,GY+.01,4);
-plane(7.4,6.5,18.6,27,asph,GY+.01,4);plane(14,27,18.6,34,asph,GY+.012,4);
+plane(-11,-70,-3.5,110,asph,GY+.03,4);plane(-90,34,-11,41,asph,GY+.03,4);plane(-3.5,34,100,41,asph,GY+.03,4);
+plane(7.4,6.5,18.6,27,asph,GY+.03,4);plane(14,27.01,18.6,34,asph,GY+.03,4);
 const SWC=0xd3cfc6,WHT=0xf4f4f0;
 for(const[x0,z0,x1,z1]of[[-3.5,-70,0,34],[-3.5,41,0,110],[-14,-70,-11,34],[-14,41,-11,110],[0,28.6,14,34],[0,-3,18.6,0],[0,41,40,43],[-90,32,-14,34]])
  B(x1-x0,.15,z1-z0,(x0+x1)/2,(z0+z1)/2,SWC,GY,false);
-for(let z=-66;z<108;z+=6)if(z<31||z>44)B(.15,.01,3,-7.25,z,WHT,GY+.011,false);
-for(let x=-86;x<98;x+=6)if(x<-15||x>0)B(3,.01,.15,x,37.5,WHT,GY+.011,false);
-for(let i=0;i<7;i++)B(.5,.012,3,-10.4+i*1.1,31.6,WHT,GY+.012,false);
-for(let i=0;i<6;i++)B(3,.012,.5,-1.8,34.6+i*1.15,WHT,GY+.012,false);
-for(const z of[8,10.6,13.2,15.8,18.4,21,23.6])B(5,.01,.1,15.9,z,WHT,GY+.012,false);
+for(let z=-66;z<108;z+=6)if(z<31||z>44)B(.15,.01,3,-7.25,z,WHT,GY+.05,false);
+for(let x=-86;x<98;x+=6)if(x<-15||x>0)B(3,.01,.15,x,37.5,WHT,GY+.05,false);
+for(let i=0;i<7;i++)B(.5,.01,3,-10.4+i*1.1,31.6,WHT,GY+.05,false);
+for(let i=0;i<6;i++)B(3,.01,.5,-1.8,34.6+i*1.15,WHT,GY+.05,false);
+for(const z of[8,10.6,13.2,15.8,18.4,21,23.6])B(5,.01,.1,15.9,z,WHT,GY+.05,false);
 
 // Zemin kat kütlesi (temsili) ve cephe
 for(const[x0,z0,x1,z1]of[[0,0,17.8,5.5],[0,5.5,6.5,8.5],[5.2,8.5,6.5,9.9],[0,9.9,6.5,28.6],[6.5,5.5,7.4,6.5]]){
@@ -790,6 +790,7 @@ function frame(t){
   }
   me.y+=(1.6+groundY(me.x,me.z)-me.y)*Math.min(1,dt*10);
   camera.position.set(me.x,me.y,me.z);camera.rotation.set(me.pitch,me.yaw,0);
+  if(camera.near!==.05){camera.near=.05;camera.updateProjectionMatrix()}
   const rm=roomAt(me.x,me.z),inside=!!rm||(me.x>0&&me.x<5.2&&me.z>8.5&&me.z<9.9);
   if(inside!==lastIn){lastIn=inside;sun.intensity=inside?.3:.8;hemi.intensity=inside?.95:.85;ceil.visible=inside}
   showInfo(rm||(inside?cur:OUT));drawMM();
@@ -798,6 +799,7 @@ function frame(t){
   const sp=Math.sin(oc.ph);
   camera.position.set(oc.tx+oc.r*sp*Math.sin(oc.th),oc.r*Math.cos(oc.ph),oc.tz+oc.r*sp*Math.cos(oc.th));
   camera.lookAt(oc.tx,0,oc.tz);
+  const nr=Math.max(.3,oc.r*.015);if(Math.abs(camera.near-nr)>.05){camera.near=nr;camera.updateProjectionMatrix()}
  }
  outdoor(dt);renderer.render(scene,camera);requestAnimationFrame(frame);
 }
